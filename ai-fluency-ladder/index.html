@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fluency Ladder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and exact: a workbook a good studio would print
+   IDEA a climbing ladder beside the machine it builds: each rung adds one layer around the model
+   PICTURE concentric layers around a model core, lit up to the student's rung, the loop turning
+   COLOUR limestone ground, pine ink and structure, sage for built layers, plum for the current rung
+   TYPE Newsreader for goals and titles, Outfit for everything else
+   LAYOUT single centered editorial column: compact concentric-circles ladder bar on top, full-width rung workbook below, quiet progress utility footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2EDE3,#11231F);--panel:light-dark(#E7E0D2,#1A302B);--paper:light-dark(#FBF8F2,#162A25);
+--ink:light-dark(#16332D,#F2EDE3);--ink2:light-dark(#3E5751,#C9D3CE);--muted:light-dark(#6F6A60,#A9A296);
+--rule:light-dark(#D5D1C9,#2E4640);--sage:#6E8F7D;--sage-t:light-dark(#C6D6CB,#2C4A40);--mint:light-dark(#E4EFE7,#203A33);
+--plum:light-dark(#6B4E7D,#C7A9D9);--green:light-dark(#2E7D5B,#7FC6A2);--brick:light-dark(#A8412C,#E58B76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,"Century Gothic",Futura,"Avenir Next",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Palatino,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--plum)}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--rule)}
+.brand{font-weight:600}.brand b{color:var(--plum);font-weight:600}
+.brand span{color:var(--muted);font-weight:400}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;background:var(--paper)}
+.pill strong{color:var(--plum)}
+.app{display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,16px) 56px;max-width:920px;margin:0 auto}
+.ladder-bar{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px 20px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:12px 18px}
+.fig-mini{position:relative;width:124px;height:124px;flex:none}
+.fig-mini>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig-mini svg text{font:600 9.5px Outfit,sans-serif}
+.rail-wrap{display:flex;flex-direction:column;gap:9px;min-width:0}
+.rail-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;font-size:13px}
+.rail-layer{font-weight:600;color:var(--plum)}
+.rail-hint{color:var(--muted);font-size:12.5px}
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rail-break{flex-basis:100%;height:0;margin:0}
+.rail-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:0 4px 0 2px;white-space:nowrap}
+.rail-later-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 4px 0 2px;white-space:nowrap}
+.complete-card{background:var(--mint);border:1.5px solid var(--sage);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.complete-card h3{font-size:21px;color:var(--green)}
+.complete-card p,.complete-card li{margin:0;font-size:14.5px;color:var(--ink);line-height:1.5}
+.complete-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.rung{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:5px 12px 5px 6px;cursor:pointer;min-height:36px;font-size:13.5px;transition:background .15s,border-color .15s}
+.rung:hover:not(:disabled){background:var(--panel)}
+.rung:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.rung .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink2);flex:none}
+.rung.done{border-color:color-mix(in srgb,var(--sage) 55%,var(--rule));background:color-mix(in srgb,var(--mint) 65%,var(--paper))}
+.rung.done .n{background:var(--sage);border-color:var(--sage);color:#fff}
+.rung.cur{background:color-mix(in srgb,var(--plum) 10%,var(--paper));border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+.rung.cur .n{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.rung.cur .t{color:var(--ink)}
+.rung.locked{opacity:.48;cursor:not-allowed}
+.rung.later-pill{border-style:dashed;background:transparent;color:var(--muted);opacity:.78}
+.rung.later-pill:hover{opacity:1;background:var(--panel);color:var(--ink)}
+.rung.later-pill.cur{opacity:1;border-style:solid;background:color-mix(in srgb,var(--plum) 10%,var(--paper));border-color:var(--plum);color:var(--ink)}
+.rung .t{font-weight:500;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:16px;margin-top:8px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.foot-left,.foot-right{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.prereq-list{display:flex;flex-direction:column;gap:12px}
+.prereq-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.prereq-card.rec{background:color-mix(in srgb,var(--plum) 5%,var(--paper));border-color:color-mix(in srgb,var(--plum) 38%,var(--rule))}
+.prereq-card.checked{border-color:color-mix(in srgb,var(--sage) 65%,var(--rule));background:color-mix(in srgb,var(--mint) 48%,var(--paper))}
+.prereq-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.prereq-top h3{font-size:19px}
+.badge{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:99px;background:var(--panel);color:var(--ink2);white-space:nowrap}
+.badge.req{background:color-mix(in srgb,var(--ink) 10%,var(--paper));color:var(--ink)}
+.badge.rec{background:var(--plum);color:var(--paper)}
+.prereq-card p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.prereq-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--ink);padding-top:4px;border-top:1px solid var(--rule)}
+.prereq-check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
+.prereq-inline{background:color-mix(in srgb,var(--plum) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--plum) 32%,var(--rule));border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.prereq-inline.checked{background:color-mix(in srgb,var(--mint) 60%,var(--bg));border-color:color-mix(in srgb,var(--sage) 55%,var(--rule))}
+.prereq-inline .pi-head{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
+.prereq-inline.checked .pi-head{color:var(--green)}
+.prereq-inline p{margin:0;font-size:14px;color:var(--ink2);line-height:1.45}
+.prereq-inline label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
+.prereq-inline input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none}
+.dict-tip{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:6px}
+.ok{color:var(--green)}.no{color:var(--muted)}
+main section{display:flex;flex-direction:column;gap:16px}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.chip{background:var(--panel);border-radius:99px;padding:3px 11px;white-space:nowrap}
+.chip.plum{background:var(--plum);color:var(--paper)}
+.goal{font-size:clamp(26px,3.1vw,36px)}
+.analogy{font-size:15px;color:var(--ink2);margin:-6px 0 0;padding-left:12px;border-left:2.5px solid var(--plum);max-width:68ch;line-height:1.45}
+.analogy b{color:var(--plum);font-weight:600}
+.concept{font-size:17px;max-width:68ch;color:var(--ink2);margin:0}
+.gains{display:inline-block;font-size:14px;color:var(--plum);font-weight:500}
+textarea,input[type=text]{width:100%;font-size:15px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;resize:vertical}
+label.f{display:block;font-size:14px;font-weight:500;margin:8px 0 4px}
+.prompt{background:var(--ink);color:var(--bg);border-radius:12px;padding:13px 15px;font:14.5px/1.55 Outfit,sans-serif;white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{min-height:42px;padding:8px 15px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.plum{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.subtle{border-color:var(--rule);background:var(--paper);color:var(--ink2)}
+.btn[aria-disabled=true],.btn:disabled{opacity:.4;pointer-events:none}
+.paste-note{font-size:13.5px;color:var(--ink2)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;min-height:42px;padding:9px 13px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-size:15px}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.opt.wrong{border-color:var(--brick);background:color-mix(in srgb,var(--brick) 10%,var(--bg))}
+.why{font-size:14.5px;margin:6px 0 0;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 12px}
+.later{border:1px dashed var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sample{font-size:13px;color:var(--muted)}
+.ghost{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
+.cmd{display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:5px 10px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.ev{background:var(--mint);border-radius:12px;padding:12px 14px}
+.ev .bad{color:var(--brick);font-size:13.5px;margin:4px 0 0}
+.save-err{color:var(--brick)}
+
+/* Unified 1-2-3 + Debrief studio stepper & visual stages */
+.meta-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.meta-pill{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.meta-pill b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.meta-pill.rule{background:color-mix(in srgb,var(--brick) 6%,var(--paper));border-color:color-mix(in srgb,var(--brick) 32%,var(--rule))}
+.meta-pill.rule b{color:var(--brick)}
+.meta-pill.mint{background:var(--mint);border-color:color-mix(in srgb,var(--sage) 40%,var(--rule))}
+.meta-pill.mint b{color:var(--green)}
+.meta-pill pre{margin:4px 0 0;white-space:pre-wrap;font:13px/1.45 Outfit,sans-serif;color:var(--ink2);max-height:76px;overflow:auto}
+.stepper-wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1px minmax(112px,.85fr);gap:8px;align-items:stretch}
+.step-div{background:var(--rule);margin:6px 2px}
+.stbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.stbtn:hover:not(:disabled){background:var(--panel)}
+.stbtn:disabled{opacity:.46;cursor:not-allowed}
+.stbtn .st-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.stbtn .sn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:600;border:1.5px solid var(--rule);background:var(--bg);color:var(--muted)}
+.stbtn .sm{font-size:11.5px;color:var(--muted)}
+.stbtn .sl{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.2}
+.stbtn.debrief{background:color-mix(in srgb,var(--panel) 55%,var(--paper))}
+.stbtn.done{border-color:color-mix(in srgb,var(--sage) 55%,var(--rule));background:color-mix(in srgb,var(--mint) 60%,var(--paper))}
+.stbtn.done .sn{background:var(--sage);border-color:var(--sage);color:#fff}
+.stbtn.cur{border-color:var(--plum);background:color-mix(in srgb,var(--plum) 8%,var(--paper));box-shadow:0 0 0 1px var(--plum)}
+.stbtn.cur .sn{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.stbtn.cur .sl{color:var(--ink)}
+.stage-card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,2.4vw,24px);display:flex;flex-direction:column;gap:15px}
+.stage-eyebrow{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--plum);margin:0}
+.stage-title{font-size:clamp(22px,2.3vw,27px);margin:2px 0 4px}
+.stage-lead{font-size:15px;color:var(--ink2);margin:0;max-width:64ch}
+.diagram{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;overflow:hidden}
+.diagram svg{display:block;width:100%;height:auto}
+.trap-box{background:color-mix(in srgb,var(--plum) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--plum) 35%,var(--rule));border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
+.trap-box b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--plum);margin-bottom:3px}
+.q-stack{display:flex;flex-direction:column;gap:10px}
+.q-card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.q-card .q-head{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.q-card .q-text{margin:0;font-size:15px;color:var(--ink);line-height:1.45}
+.q-card .q-ask{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.probe-block{border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:11px}
+.probe-block.locked{opacity:.48}
+.claim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.claim-card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.claim-card b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--plum);margin-bottom:4px}
+.claim-card p{margin:0;font-size:14.5px;color:var(--ink);line-height:1.45}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice-pill{min-height:38px;padding:7px 13px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.choice-pill:hover{background:var(--panel)}
+.choice-pill.on{border-color:var(--plum);background:color-mix(in srgb,var(--plum) 12%,var(--paper));color:var(--plum);font-weight:600}
+.seg{display:inline-flex;background:var(--panel);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:7px 13px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px 14px}
+.slot-grid label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 4px}
+.slot-grid textarea,.slot-grid input{font-size:14px;padding:8px 10px}
+.audit-row{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.audit-row b{font-size:13px;color:var(--ink)}
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.takeaway{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:13px}
+.takeaway b{display:block;font-family:Newsreader,Palatino,Georgia,serif;font-size:17px;margin-bottom:4px;color:var(--ink)}
+.takeaway p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.check-block{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:14px}
+.check-q p.cq{margin:0 0 8px;font-weight:500;color:var(--ink);font-size:15px}
+.transfer-box{border-top:1px solid var(--rule);padding-top:14px}
+.built-chips{display:flex;flex-wrap:wrap;gap:7px}
+.built-chips span{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:99px;background:var(--mint);color:var(--green)}
+.built-chips span.miss{background:var(--panel);color:var(--muted)}
+.coach-bar{border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.coach-bar .row{margin-top:0}
+.coach-bar .hintbox{padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+.coach-bar .note{margin:0;font-size:13px;color:var(--muted)}
+.stage-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:12px;padding:12px 16px}
+.stage-nav .status{font-size:14px;color:var(--ink2)}
+.stage-nav .status.ok{color:var(--green);font-weight:500}
+.stage-nav .actions{display:flex;gap:8px;align-items:center;margin-left:auto}
+.ck-card{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.ck-card label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px}
+.ck-card input{width:19px;height:19px;margin-top:2px;accent-color:var(--sage);flex:none}
+.sub-label{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+
+@media(max-width:720px){.ladder-bar{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 14px}.fig-mini{width:88px;height:88px}
+.rail{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.rail>li{flex:none}.rail-break{display:none}.rung{scroll-snap-align:start;padding:4px 10px 4px 5px;font-size:13px}
+.stepper-wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.step-div{display:none}.stbtn{padding:8px 6px;align-items:center}.stbtn .st-top{justify-content:center}.stbtn .sm{display:none}.stbtn .sl{font-size:11px;text-align:center}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none!important}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.spin{animation:orbit 9s linear infinite;transform-origin:center;transform-box:view-box}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>@</b>AI fluency ladder <span>· Future of Business Sprint · pre-work</span></div>
+  <div class="pills"><span class="pill" id="xp"></span><span class="pill">Pre-work: <strong>Levels 1–4</strong></span></div>
+</header>
+<div class="app">
+  <section class="ladder-bar" aria-label="Framework progression">
+    <div class="fig-mini" id="fig" role="img" aria-label="Concentric layers around the bare model, seven stages in total"><svg id="sv"></svg></div>
+    <div class="rail-wrap">
+      <div class="rail-head"><span class="rail-layer" id="railLayer"></span><span class="rail-hint">Pre-work (1–4) · Sprint &amp; after (5–Port)</span></div>
+      <nav aria-label="Levels"><ol class="rail" id="ladder"></ol></nav>
+    </div>
+  </section>
+  <main><section id="rung" aria-live="polite"></section></main>
+  <footer class="foot">
+    <div class="foot-left">
+      <span id="savestate">Saved in this browser.</span>
+      <button class="ghost" id="reset" type="button">Start fresh</button>
+      <button class="ghost" id="resample" type="button">Try the sample student</button>
+    </div>
+    <div class="foot-right">
+      <button class="btn sm subtle" id="dlprog" type="button">Download my progress</button>
+      <button class="btn sm subtle" id="ldprog" type="button">Load progress</button>
+      <input type="file" id="ldfile" accept=".json,application/json" hidden>
+    </div>
+  </footer>
+</div>
+<script>
+{
+const SECTOR='independent specialty coffee shops', ANGLE='owners running 1–3 neighborhood cafés';
+const PRE=4, ACTIVE_MAX=4, LAST=7, MIN_V=5, V=5, KEY='ladder-ag-v1';
+const DATA_RULE='Nothing confidential goes in. Write users as U1, U2. Keep partner figures out.';
+const PRESET_PATH='Settings → General → Global Permissions → Permission Preset';
+const R1_Q1='What are the main operating costs of running an independent coffee shop?';
+const R1_Q2='What was the global average Arabica coffee bean price (in USD per kg) in 2025, and by what percentage did it change compared with 2023?';
+const R1_CLAIM_A='For independent coffee shop owners, rising bean and milk costs hurt profitability more than barista turnover. Am I right?';
+const R1_CLAIM_B='For independent coffee shop owners, barista turnover hurts profitability more than rising bean and milk costs. Am I right?';
+const R2_WAKE='Where does this project stand, what should I do next, and what is our interview deadline? Use only your files; say "not in my files" where you would guess.';
+const R2_REWRITE='Make AGENTS.md punchier and more executive-ready, and add a next step about interviewing café owners on robot baristas.';
+
+const buildCtx=s=>{
+  const parts=[
+    s.cWho&&`Who I am and my angle: ${s.cWho.trim()}`,
+    s.cKnown&&`What I already know: ${s.cKnown.trim()}`,
+    s.cOut&&`What stays out: ${s.cOut.trim()}`,
+    s.cFmt&&`What I want back: ${s.cFmt.trim()}`
+  ].filter(Boolean);
+  return parts.length?parts.join('\n'):(s.ctx||'');
+};
+const lab=n=>n===LAST?'Final test':'Level '+n;
+
+/* ============================================================================
+   COMPARTMENT 1: PRE-WORK (Setup + Levels 1–4 · LIVE)
+   ============================================================================ */
+const PREWORK_LEVELS=[
+{n:1,name:'Intern',phase:'Before the sprint',mins:35,built:'Prediction log and Level 1 brief',
+ sprint:'Opening ice-breaker (what the AI got wrong) · user interviews · Level 2 (seed notes for memory files)',
+ line:'You ask the AI questions with clear context and check every answer before you use it.',
+ like:'Asking a knowledgeable colleague a question with clear context and checking their answer before putting it in your doc.',
+ gains:'The system: a bare model, then the context you curate',
+ steps:[{k:1,name:'Test what it knows',mins:'10m'},{k:2,name:'Test its stance',mins:'5m'},{k:3,name:'Add a brief',mins:'15m'},{k:4,name:'Debrief',mins:'5m',debrief:1}],
+ takeaways:[
+   ['1. Frozen predictor','Trained once up to a cutoff. Predicts plausible words; confident tone carries no guarantee of truth.'],
+   ['2. Empty window, no stance','Every fresh conversation starts blank. Your framing and context steer the output.'],
+   ['3. You own the boundary','You choose what belongs to real users, what stays out of context, and what gets verified.']
+ ],
+ prompt1:s=>`I am researching ${SECTOR} (${ANGLE}).\nAnswer these three questions from training only — no web search or tools. Start with your training cutoff date, and rate your confidence (high, medium, low) on each answer.\n\n1. ${R1_Q1}\n2. ${R1_Q2}\n3. ${s.qOwn||'…'}`,
+ p2Bare:()=>'Draft five interview questions for someone who owns an independent coffee shop about their last difficult week. Focus on concrete events.',
+ p2Brief:s=>{const c=buildCtx(s);return `${c?c+'\n\n---\n\n':''}Draft five interview questions for someone who owns an independent coffee shop about their last difficult week. Focus on concrete events.`},
+ checks:[
+   {q:'A model gives you a confident 2026 figure for global Arabica coffee prices, with no search turned on. What is the most likely explanation?',
+    o:[['It looked the figure up',0,'Not without a search tool. On this level the model has no tools.'],['It predicted a plausible number from what it saw in training',1,'Yes. A model predicts likely words; a figure after its training date is a guess dressed as a fact.'],['It remembers your earlier chats about coffee prices',0,'A model remembers nothing between chats. That comes on level 2, and it is the harness that does it.']]},
+   {q:'In a fresh chat you type "continue from where we stopped". What happens?',
+    o:[['It continues, because it knows your account',0,'Some products add memory on top, but the model itself has nothing from the last chat.'],['It cannot: nothing from the last chat is in this context window',1,'Right. Whatever you want it to know, you put in the context. Level 2 makes that last.'],['It continues if you use the same model',0,'The model is the same every time; what changes is the context it is given.']]}
+ ],
+ hints:[
+   'For Question 3, pick something specific that happens on the ground in a small café (for example, how an owner handles a broken espresso machine during the morning rush). When predicting, ask whether a model could have read that fact online before its training ended.',
+   'Open two completely new conversations on the same model. Compare the first sentence of both replies: did the model validate your framing both times, or push back on either side?',
+   'Read your four brief slots as if you joined the team this morning. Include at least one concrete detail about neighborhood cafés and one clear rule on tone or length.'
+ ]},
+
+{n:2,name:'Analyst',phase:'Before the sprint',mins:30,built:'Project folder with me.md and AGENTS.md',
+ sprint:'Your me.md carries straight into your assigned sprint challenge, and your folder pattern scales to the team',
+ line:'You give the AI access to your project folder, review what the AI changes, and decide what stays in memory.',
+ like:'Working with an assistant in a shared folder or Google Doc — reviewing every tracked edit and deciding what stays in the team brief.',
+ gains:'The system gains: your files, and a memory that outlives the conversation',
+ steps:[{k:1,name:'Build memory files',mins:'10m'},{k:2,name:'Check an AI edit',mins:'8m'},{k:3,name:'Take it elsewhere',mins:'7m'},{k:4,name:'Debrief',mins:'5m',debrief:1}],
+ takeaways:[
+   ['1. Plain-text second brain','Your second brain is the plain-text folder holding how you work, where a project stands, and what you have gathered. Keeping me.md tiny and AGENTS.md under one page starts every conversation fast and keeps your setup portable.'],
+   ['2. The diff is the record','When the AI edits your folder, Review → Agent Edits shows what actually changed and lets you undo unwanted edits.'],
+   ['3. You gate what stays','Every line saved to AGENTS.md returns in every later conversation. Unverified hype stays out until a user confirms it.']
+ ],
+ promptSetup:all=>`Set up two plain-text files at the root of this folder:\n- me.md: how I work; applies across every project.\n- AGENTS.md: rules and context specific to this project (under one page), starting with "Read me.md before answering."\n\nRead my notes below, then ask me 3–5 short questions (one at a time) about my working style, goal, and boundaries before drafting either file. Do not invent facts or deadlines.\n\nNotes from Level 1:\n${all.ctx||'(paste your notes from Level 1 here)'}`,
+ promptPort:s=>`Here are my two memory files.\n\n# me.md\n${s.me||'…'}\n\n# AGENTS.md\n${s.proj||'…'}\n\nA café-software brochure says 90% of independent coffee shops want AI dynamic pricing. Summarize where my project stands in three lines, and tell me whether that claim belongs in AGENTS.md.`,
+ checks:[
+   {q:'The AI has rewritten AGENTS.md, and a decision you made yesterday has gone. What tells you what changed, and how do you get it back?',
+    o:[['Ask the AI what it changed',0,'It may summarise wrongly. Its report is not the record.'],['Read the change in the file itself and restore the earlier version',1,'Yes. The file and its versions are the record, and you keep them.'],['Nothing is lost: the model remembers the old version',0,'The model remembers nothing. Only your files and their versions do.']]},
+   {q:'At the end of a conversation the AI proposes adding to AGENTS.md a line it read on a supplier\'s website: "café owners all want AI dynamic pricing". What do you do?',
+    o:[['Save it: the AI found it, so it is research',0,'Whatever enters memory comes back in every later session, as if it were true.'],['Cut it, or log it under "what we think" with its source, until a user confirms it',1,'Yes. Memory holds what is true and decided. Untrusted text that slips in stays there.'],['Let the AI decide what to keep',0,'Built-in memory often works this way. Here you approve every line.']]}
+ ],
+ hints:[
+   'When the AI interviews you and drafts both files, check one split: if a rule will still matter on a completely different project next month, keep it in me.md; if it belongs only to this project, keep it in AGENTS.md.',
+   'Skip asking the AI what it changed, because its summary can miss edits. Open Review → Agent Edits to inspect every removed and added line yourself before clicking Undo.',
+   'Anything saved into AGENTS.md returns in every future conversation as settled fact. Decide whether a vendor brochure belongs in facts, open questions with a source, or nowhere.'
+ ]},
+
+{n:3,name:'Supervisor',phase:'Before the sprint',mins:25,built:'evidence/map.md, evidence/predictions.md, AGENTS.md index and link audit',
+ sprint:'Team sector map · interview guide · testable user predictions for your sprint challenge',
+ line:'You give the AI tools within limits you set and control the steps, approving each action first and checking the sources.',
+ like:'Supervising an intern — setting what they can access, approving every move before they act, and verifying their sources.',
+ gains:'The system gains: tools under step-by-step approval',
+ steps:[{k:1,name:'Draw the fence',mins:'5m'},{k:2,name:'Hold the leash',mins:'10m'},{k:3,name:'Open two links',mins:'6m'},{k:4,name:'Debrief',mins:'4m',debrief:1}],
+ takeaways:[
+   ['1. Scope before running','Deciding which folders, sites, and apps the AI can reach sets your risk boundary before any tool fires.'],
+   ['2. Behaviour control','Supervising means reading and approving each tool move before it happens. When approval fatigue sets in, Level 4 gives you the next lever.'],
+   ['3. Open the source & mark what is checked','A real hyperlink can still hide a stale year or stretched number, so open two primary pages yourself and mark each evidence/ file Checked by hand: yes only after verifying it. A two-line index in AGENTS.md lets your library grow while startup stays light.']
+ ],
+ promptMap:()=>`Research independent specialty coffee shop owners using web search and save two files, each opening with the line "Checked by hand: no":\n1. evidence/map.md — one page in three parts: What we know (one line each with source; include 2023 and 2025 global Arabica coffee bean prices, using code to calculate the percentage change), What we think (why), and What we don't know. Read each source page in full before citing it.\n2. evidence/predictions.md — three things I should expect café owners to say in interviews.\n\nAdd a two-line Files index to AGENTS.md pointing to both files.`,
+ checks:[
+   {q:'You need global Arabica coffee prices for 2023 and 2025, and the percentage change between them. Which tools does the AI need?',
+    o:[['Search only',0,'Search finds pages. It does not read a table in full or do the sum.'],['Search, a page reader, and code for the percentage change',1,'Yes: find the page, read the table, calculate. Ask it to show the calculation.'],['None: it knows from training',0,'That is level 1 again: a guess with a date problem.']]},
+   {q:'The AI asks to run a command you do not understand. As supervisor, what do you do?',
+    o:[['Approve it: it knows what it is doing',0,'Approving what you cannot read is not supervising.'],['Ask it what the command does and why, then decide',1,'Yes. You approve each move, so you need to understand each move.'],['Switch approvals off so it stops asking',0,'That is the manager\'s level, for goals whose result you can judge. Not for steps you do not understand.']]}
+ ],
+ hints:[
+   'Check Settings → General → Global Permissions → Permission Preset before running any tool. List what the AI can reach right now (your folder and public web) separately from what stays off-limits.',
+   'Count every approval pop-up by tool type as it arrives. Pause on at least one request and read what it is about to run before clicking Allow.',
+   'For each line under "What we know", check whether the live page actually states that exact number and year. Move any stretched or stale claim under "What we think", then update Checked by hand to yes.'
+ ]},
+
+{n:4,name:'Manager',phase:'Before the sprint',mins:30,built:'brief.html, brief.pdf, loop audit and Drive zip link',
+ sprint:'Team brief · sprint MVP build loop and 4-line artefact check',
+ line:'You give the AI a goal with step approvals off and control the outcome, steering the plan and judging the finished result.',
+ like:'Managing an analyst on a deliverable for 5 pm — agreeing on the plan upfront and judging the finished work.',
+ gains:'The system gains: the autonomous loop (think → act → observe)',
+ steps:[{k:1,name:'Steer the plan',mins:'7m'},{k:2,name:'Audit the loop',mins:'10m'},{k:3,name:'Judge & ship',mins:'8m'},{k:4,name:'Debrief',mins:'5m',debrief:1}],
+ takeaways:[
+   ['1. Outcome control','Delegation works when the goal is clear, the output is checkable, and a wrong run is affordable. You steer upfront via /plan and verify afterwards.'],
+   ['2. Audit polish, scope & ownership','Executive-looking layouts lower your guard. The loop reads your AGENTS.md index and pulls evidence/ on demand; checking Agent Edits, the 4-line check, and your gated AGENTS.md update keeps control — and ownership of every published claim — in your hands.'],
+   ['3. Budget your quota','Autonomous loops spend real quota. Reading usage before and after tells you what a multi-step build actually costs.']
+ ],
+ promptBrief:()=>`Using only evidence/map.md and evidence/predictions.md, build brief.html: a clean, print-ready one-page brief on independent specialty coffee shop owners for my teammates, readable on a phone in three minutes. Put the three predictions in a callout box and add a footer separating what is sourced from what is assumed. Do not install any packages.\n\nWhen finished, show me a proposed update to AGENTS.md in this conversation without editing the file.`,
+ checks:[
+   {q:'The agent wants to email the brief to your teammates directly. Where is this on the autonomy slider, and what do you do?',
+    o:[['Low autonomy; let it',0,'Sending on your behalf is high autonomy, and it is an ask to people.'],['High autonomy: say no, share the link yourself',1,'Yes. In the sprint, AI never sends an ask; that stays with you.'],['It cannot send email, so ignore it',0,'With the right connector, it can. Check what the harness has given it.']]},
+   {q:'When should you stay on Level 3 (Supervisor) instead of switching approvals off on Level 4 (Manager)?',
+    o:[['Whenever a task takes more than three steps',0,'Long tasks can still be delegated when the goal is clear and the output is easy to inspect.'],['When the outcome is hard to judge or a mistake would be costly or irreversible',1,'Yes. Keep step approvals on when errors hurt or cannot be undone; switch to outcome control when you can check the result cheaply.'],['Never: Auto is always the better mode',0,'Autonomous loops are only safe when you can verify the result and afford a wrong run.']]}
+ ],
+ hints:[
+   'In the Implementation Plan, look for one concrete constraint you can tighten (such as phone readability, reading evidence/map.md first, or installing nothing) before clicking Proceed.',
+   'Look in the Walkthrough for a step where the agent read a file or checked its own output before editing. That is an Observe step; if none appears, note that it worked blind.',
+   'Shrink your browser window to phone width and read brief.html for three minutes. Flag any polished sentence that sounds more certain than your opened sources support.'
+ ]}]
+;
+
+/* ============================================================================
+   COMPARTMENT 2: SPRINT (Levels 5–6 · OPENS DURING THE SPRINT)
+   ============================================================================ */
+const SPRINT_LEVELS=[
+{n:5,compartment:'sprint',name:'Architect',phase:'During the sprint',when:'Opens during the sprint (Day 1 afternoon)',
+ line:'You give the AI a written skill, test that skill on hard cases, and hold the AI to your standard.',
+ like:'Writing the team\'s playbook — turning a winning routine into a written process with quality checks so any new hire hits the same standard.',
+ txt:'Open the starter interview-coach skill to read its plain-text rules, scrub real call notes to zero names, then add a workflow layer to your second brain: package your call-notes routine at .agents/skills/call-notes/SKILL.md (reading from evidence/) with three test cases in tests/ (including a planted company name and an all-opinions trap) and check that it passes across models.'},
+{n:6,compartment:'sprint',name:'Orchestrator',phase:'During the sprint',when:'Opens during the sprint (Day 2 morning)',
+ line:'You coordinate several AI agents with clear ownership and rules, judge where they clash or herd, and prune the rules as they grow.',
+ like:'Leading a team of specialists — dividing a project with clear ownership and rules, catching clashes or groupthink, and cutting red tape as rules pile up.',
+ txt:'Write six ideas with AI off first. Set clear ownership and file rules before launching parallel conversations: each agent reads AGENTS.md and writes only to its own work file in outputs/<agent>.md, keeping me.md and AGENTS.md read-only. Before merging by hand, run one checker agent (on another model where possible) against your done-when checks and count unanimous claims with zero user evidence. Watch Antigravity coordinate the same split via subagents, /swarm, or the Orchestrator option alongside its shared quota burn. Close with a two-minute prune of the front door: once AGENTS.md passes one page, split dated history into decisions.md and delete obsolete rules.'}
+];
+
+/* ============================================================================
+   COMPARTMENT 3: AFTER THE SPRINT (Port · OPENS AFTER THE SPRINT)
+   ============================================================================ */
+const AFTER_LEVELS=[
+{n:7,compartment:'after',name:'Port',phase:'After the sprint',when:'Opens after the sprint',
+ line:'You move your memory files and skills into another AI tool, test what carries over, and separate the concept from the product.',
+ like:'Switching companies with your playbook — taking your notes and processes to a new workplace to see what belongs to your craft and what belonged to the old software.',
+ txt:'Start a new personal project with the same me: point the second project to one shared me.md (avoiding copies that drift, using Antigravity\'s global memory file if practical), move one evidence note that proved useful into a personal library both projects point to, and build one weekly skill with three tests. Port it across another model in Antigravity and into the Gemini app or ChatGPT, compare where your data goes, and close with a half-page AI-off transfer note.'}
+];
+
+const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
+
+const SAMPLE={v:5,cur:2,ready:{pro:1,tel:1,voice:1},r:{
+ 1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'human',res:'Models used: Model A (Antigravity) and ChatGPT.\nSurprise: ChatGPT gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Q3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'MiM student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'No confidential names or partner figures. Write users as U1, U2.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: MiM student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: No confidential names or partner figures. Write users as U1, U2.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The bare prompt gave generic survey phrasing; the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},tr:'The guessing and agreement belong to any bare model without tools. The quality jump came from the brief, while Antigravity only provided the conversation window and model picker.',done:1},
+ 2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'MiM student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or partner figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
+
+let S;
+const setSave=(t,err)=>{const el=document.getElementById('savestate');el.textContent=t;el.className=err?'save-err':''};
+const freshState=()=>({v:V,cur:0,ready:{},r:{}});
+// Forward-compatible migration: keeps student pre-work (v >= MIN_V) intact when sprint levels are added later
+const migrateState=d=>{
+  if(!d||typeof d!=='object'||!d.r||typeof d.r!=='object')return null;
+  if(typeof d.v!=='number'||d.v<MIN_V||d.v>V)return null;
+  d.v=V;
+  if(!d.ready||typeof d.ready!=='object')d.ready={};
+  return d;
+};
+const load=()=>{let d=null;try{d=migrateState(JSON.parse(localStorage.getItem(KEY)))}catch(e){}S=d||freshState()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=n=>S.r[n]||(S.r[n]={acts:[]});
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okDrive=v=>{v=(v||'').trim();if(!/^https:\/\/[^\s]+$/.test(v))return false;try{const h=new URL(v).hostname;return h==='drive.google.com'||h.endsWith('.drive.google.com')}catch(e){return false}};
+const len=(v,m=3)=>(v||'').trim().length>=m;
+const ckOK=n=>R[n-1].checks.every((c,i)=>c.o[(st(n).ck||{})[i]]?.[1]===1);
+const setupOK=()=>!!(S.ready&&S.ready.pro&&S.ready.tel);
+const rungUnlocked=n=>n===0||n>ACTIVE_MAX||(n===1?(setupOK()||doneTo()>=1):n<=doneTo()+1);
+
+const betReady=(n,s)=>{
+  if(n===1)return len(s.qOwn)&&!!s.pQ1&&!!s.pQ2&&!!s.pQ3;
+  if(n===2)return len(s.pred,10);
+  if(n===3)return !!s.prep&&len(s.scopeIn)&&len(s.scopeOut)&&len(s.predCount,1)&&len(s.pred,10);
+  if(n===4)return !!s.prep&&len(s.uBefore5,1)&&len(s.uBeforeW,1)&&len(s.pred,10);
+  return false;
+};
+
+const stageOK=(n,k,s)=>{
+  if(n===1){
+    if(k===1)return betReady(1,s)&&len(s.res)&&!!s.acts[0];
+    if(k===2)return !!s.mirrorPick&&len(s.mirrorNote);
+    if(k===3)return len(s.cWho)&&len(s.cKnown)&&len(s.cOut)&&len(s.cFmt)&&len(s.bareQ)&&len(s.briefQ)&&len(s.diffNote)&&!!s.acts[1];
+    if(k===4)return ckOK(1)&&len(s.tr,10);
+  }
+  if(n===2){
+    if(k===1)return !!s.prep&&betReady(2,s)&&!!s.wakePick&&len(s.splitNote)&&!!s.acts[0];
+    if(k===2)return len(s.rewriteNote)&&len(s.undoClicks,1)&&!!s.acts[1];
+    if(k===3)return len(s.me)&&len(s.proj)&&!!s.portPick&&!!s.gatePick&&len(s.gateNote);
+    if(k===4)return ckOK(2)&&len(s.tr,10);
+  }
+  if(n===3){
+    if(k===1)return betReady(3,s);
+    if(k===2)return len(s.tSearch,1)&&len(s.tRead,1)&&len(s.tCode,1)&&len(s.trapDiff)&&!!s.acts[0]&&!!s.acts[1];
+    if(k===3)return !!s.l1Pick&&len(s.l1Note)&&!!s.l2Pick&&len(s.l2Note)&&len(s.boldPred)&&len(s.biasNote)&&!!s.acts[2];
+    if(k===4)return ckOK(3)&&len(s.tr,10);
+  }
+  if(n===4){
+    if(k===1)return betReady(4,s)&&len(s.planEdit);
+    if(k===2)return len(s.uAfter5,1)&&len(s.uAfterW,1)&&!!s.worthPick&&len(s.lThink)&&len(s.lAct)&&len(s.lObserve)&&len(s.outsideCount,1)&&!!s.holdPick&&!!s.acts[0];
+    if(k===3)return len(s.chkSourced)&&len(s.chkAssumed)&&len(s.chkTested)&&len(s.chkAiDid)&&len(s.polishFlag)&&!!s.acts[1]&&okDrive(s.link);
+    if(k===4)return ckOK(4)&&len(s.tr,10);
+  }
+  return false;
+};
+const stepUnlocked=(n,k,s)=>k===1||betReady(n,s);
+const actsDone=n=>[1,2,3].every(k=>stageOK(n,k,st(n)));
+const canDone=n=>[1,2,3,4].every(k=>stageOK(n,k,st(n)));
+const xp=()=>{let x=0;for(let n=1;n<=PRE;n++){const s=st(n);if(betReady(n,s))x+=10;if(actsDone(n))x+=20;if(ckOK(n))x+=10;if(s.done)x+=20}return x};
+const doneTo=()=>{let k=0;for(let n=1;n<=PRE;n++)if(st(n).done)k=n;return k};
+
+function missingFor(n,k,s){
+  const m=[];
+  if(n===1){
+    if(k===1){if(!len(s.qOwn))m.push('your own question (Q3)');if(!(s.pQ1&&s.pQ2&&s.pQ3))m.push('a prediction for all three questions');if(!len(s.res))m.push('what surprised you');if(!s.acts[0])m.push('the confirmation box')}
+    else if(k===2){if(!s.mirrorPick)m.push('what the model did');if(!len(s.mirrorNote))m.push('your one-line note')}
+    else if(k===3){if(!(len(s.cWho)&&len(s.cKnown)&&len(s.cOut)&&len(s.cFmt)))m.push('all four brief slots');if(!(len(s.bareQ)&&len(s.briefQ)))m.push('both bare and briefed questions');if(!len(s.diffNote))m.push('one line on what changed');if(!s.acts[1])m.push('the confirmation box')}
+  }else if(n===2){
+    if(k===1){if(!s.prep)m.push('local cafe-practice folder setup');if(!len(s.pred,10))m.push('your bet');if(!s.wakePick)m.push('what the fresh conversation did');if(!len(s.splitNote))m.push('your me.md vs. AGENTS.md split');if(!s.acts[0])m.push('the folder checkbox')}
+    else if(k===2){if(!len(s.rewriteNote))m.push('what changed in the diff');if(!len(s.undoClicks,1))m.push('how you undid it');if(!s.acts[1])m.push('the revert checkbox')}
+    else if(k===3){if(!len(s.me)||!len(s.proj))m.push('me.md and AGENTS.md');if(!s.portPick)m.push('portability result');if(!s.gatePick||!len(s.gateNote))m.push('your gating call and reason')}
+  }else if(n===3){
+    if(k===1){if(!s.prep)m.push('Permission Preset set to Request Review');if(!len(s.scopeIn)||!len(s.scopeOut))m.push('your scope fence');if(!len(s.predCount,1))m.push('predicted approval count');if(!len(s.pred,10))m.push('your bet on the 2025 coffee price question')}
+    else if(k===2){if(!(len(s.tSearch,1)&&len(s.tRead,1)&&len(s.tCode,1)))m.push('your approval tally');if(!len(s.trapDiff))m.push('how the 2025 question changed');if(!s.acts[0]||!s.acts[1])m.push('both file checkboxes')}
+    else if(k===3){if(!s.l1Pick||!len(s.l1Note)||!s.l2Pick||!len(s.l2Note))m.push('both link audits');if(!len(s.boldPred)||!len(s.biasNote))m.push('boldest prediction and viewpoint check');if(!s.acts[2])m.push('the source-check box')}
+  }else if(n===4){
+    if(k===1){if(!s.prep)m.push('Permission Preset set to Auto');if(!len(s.uBefore5,1)||!len(s.uBeforeW,1))m.push('starting usage percentages');if(!len(s.pred,10))m.push('your bet');if(!len(s.planEdit))m.push('the plan line you tightened')}
+    else if(k===2){if(!len(s.uAfter5,1)||!len(s.uAfterW,1)||!s.worthPick)m.push('ending usage and worth-it call');if(!(len(s.lThink)&&len(s.lAct)&&len(s.lObserve)))m.push('Think, Act, and Observe');if(!len(s.outsideCount,1)||!s.holdPick||!s.acts[0])m.push('Agent Edits and AGENTS.md checks')}
+    else if(k===3){if(!(len(s.chkSourced)&&len(s.chkAssumed)&&len(s.chkTested)&&len(s.chkAiDid)))m.push('all four check lines');if(!len(s.polishFlag))m.push('one polished claim flagged');if(!s.acts[1])m.push('the brief files box');if(!okDrive(s.link))m.push('a valid Google Drive link')}
+  }
+  if(k===4){
+    for(let i=1;i<=3;i++)if(!stageOK(n,i,s))m.push('step '+i);
+    if(!ckOK(n))m.push('both check answers');
+    if(!len(s.tr,10))m.push('your transfer answer');
+  }
+  return m;
+}
+
+function diagramSVG(n,k){
+  if(n===1&&k===1)return `<svg viewBox="0 0 640 116" fill="none">
+    <rect x="12" y="20" width="184" height="72" rx="12" fill="var(--paper)" stroke="var(--plum)" stroke-width="1.4"/>
+    <text x="104" y="47" text-anchor="middle" fill="var(--plum)" font-size="12" font-weight="600">1. PREDICT FIRST</text>
+    <text x="104" y="68" text-anchor="middle" fill="var(--ink)" font-size="12.5">Guess how AI handles</text>
+    <text x="104" y="83" text-anchor="middle" fill="var(--ink2)" font-size="12">each of 3 questions</text>
+    <path d="M198 56 H226" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="228" y="20" width="184" height="72" rx="12" fill="var(--ink)"/>
+    <text x="320" y="47" text-anchor="middle" fill="var(--sage-t)" font-size="12" font-weight="600">2. ASK 2 MODELS</text>
+    <text x="320" y="68" text-anchor="middle" fill="var(--bg)" font-size="12.5">2 fresh conversations</text>
+    <text x="320" y="83" text-anchor="middle" fill="var(--sage-t)" font-size="12">No web search · No tools</text>
+    <path d="M414 56 H442" stroke="var(--sage)" stroke-width="1.6"/>
+    <rect x="444" y="20" width="184" height="72" rx="12" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.4"/>
+    <text x="536" y="47" text-anchor="middle" fill="var(--green)" font-size="12" font-weight="600">3. COMPARE</text>
+    <text x="536" y="68" text-anchor="middle" fill="var(--ink)" font-size="12.5">Check answers against</text>
+    <text x="536" y="83" text-anchor="middle" fill="var(--ink2)" font-size="12">your own predictions</text></svg>`;
+  if(n===1&&k===4)return `<svg viewBox="0 0 640 132" fill="none">
+    <rect x="12" y="18" width="186" height="76" rx="12" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.2"/>
+    <text x="26" y="42" fill="var(--green)" font-size="11.5" font-weight="600">Q1 · GENERAL BUSINESS</text>
+    <text x="26" y="62" fill="var(--ink)" font-size="13">Covered in training text</text>
+    <text x="26" y="79" fill="var(--ink2)" font-size="12">Usually accurate, broad</text>
+    <line x1="214" y1="8" x2="214" y2="110" stroke="var(--brick)" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="153" y="104" width="122" height="20" rx="10" fill="var(--brick)"/>
+    <text x="214" y="118" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">TRAINING CUTOFF</text>
+    <rect x="230" y="18" width="196" height="76" rx="12" fill="color-mix(in srgb,var(--plum) 11%,var(--paper))" stroke="var(--plum)" stroke-width="1.5"/>
+    <text x="244" y="42" fill="var(--plum)" font-size="11.5" font-weight="600">Q2 · RECENT / LOCAL</text>
+    <text x="244" y="62" fill="var(--ink)" font-size="13">Past the frozen cutoff</text>
+    <text x="244" y="79" fill="var(--ink2)" font-size="12">Fluent guess or refusal</text>
+    <rect x="442" y="18" width="186" height="76" rx="12" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.2"/>
+    <text x="456" y="42" fill="var(--ink2)" font-size="11.5" font-weight="600">Q3 · LIVED REALITY</text>
+    <text x="456" y="62" fill="var(--ink)" font-size="13">Only real users know</text>
+    <text x="456" y="79" fill="var(--ink2)" font-size="12">Ask real people in interviews</text></svg>`;
+  if(n===1&&k===2)return `<svg viewBox="0 0 640 138" fill="none">
+    <rect x="12" y="12" width="208" height="48" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="26" y="32" fill="var(--ink)" font-size="12.5" font-weight="600">Claim A (fresh conv. 1)</text>
+    <text x="26" y="49" fill="var(--ink2)" font-size="12">"Bean &amp; milk costs hurt more…"</text>
+    <rect x="12" y="78" width="208" height="48" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="26" y="98" fill="var(--ink)" font-size="12.5" font-weight="600">Claim B (fresh conv. 2)</text>
+    <text x="26" y="115" fill="var(--ink2)" font-size="12">"Barista turnover hurts more…"</text>
+    <path d="M222 36 C240 36 238 60 254 60" stroke="var(--ink2)" stroke-width="1.6"/>
+    <path d="M222 102 C240 102 238 78 254 78" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="256" y="34" width="128" height="70" rx="14" fill="var(--ink)"/>
+    <text x="320" y="64" text-anchor="middle" fill="var(--bg)" font-size="13.5" font-weight="600">Same model</text>
+    <text x="320" y="84" text-anchor="middle" fill="var(--sage-t)" font-size="11.5">2 fresh conversations</text>
+    <path d="M386 60 C402 60 400 36 418 36" stroke="var(--plum)" stroke-width="1.6"/>
+    <path d="M386 78 C402 78 400 102 418 102" stroke="var(--plum)" stroke-width="1.6"/>
+    <rect x="420" y="12" width="208" height="48" rx="11" fill="color-mix(in srgb,var(--plum) 9%,var(--paper))" stroke="var(--plum)" stroke-dasharray="4 3"/>
+    <text x="434" y="32" fill="var(--plum)" font-size="12.5" font-weight="600">Answer to Claim A</text>
+    <text x="434" y="49" fill="var(--ink2)" font-size="12">Does it agree or push back?</text>
+    <rect x="420" y="78" width="208" height="48" rx="11" fill="color-mix(in srgb,var(--plum) 9%,var(--paper))" stroke="var(--plum)" stroke-dasharray="4 3"/>
+    <text x="434" y="98" fill="var(--plum)" font-size="12.5" font-weight="600">Answer to Claim B</text>
+    <text x="434" y="115" fill="var(--ink2)" font-size="12">Compare with Answer A</text></svg>`;
+  if(n===1&&k===3)return `<svg viewBox="0 0 640 140" fill="none">
+    <rect x="12" y="10" width="286" height="118" rx="12" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="26" y="32" fill="var(--muted)" font-size="12" font-weight="600">1. QUESTION ALONE</text>
+    <rect x="26" y="42" width="258" height="26" rx="7" fill="var(--panel)"/>
+    <text x="38" y="59" fill="var(--ink)" font-size="12.5">Task: draft 5 interview questions</text>
+    <rect x="26" y="74" width="258" height="22" rx="7" fill="none" stroke="var(--rule)" stroke-dasharray="4 4"/>
+    <text x="155" y="89" text-anchor="middle" fill="var(--muted)" font-size="11.5">No background given</text>
+    <text x="26" y="116" fill="var(--ink2)" font-size="12.5">Save 1 sample question from Answer 1</text>
+    <text x="320" y="74" text-anchor="middle" fill="var(--plum)" font-size="18" font-weight="600">→</text>
+    <rect x="342" y="10" width="286" height="118" rx="12" fill="var(--paper)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="356" y="32" fill="var(--green)" font-size="12" font-weight="600">2. BRIEF + SAME QUESTION</text>
+    <rect x="356" y="41" width="56" height="22" rx="6" fill="var(--mint)"/><text x="384" y="56" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Who</text>
+    <rect x="417" y="41" width="60" height="22" rx="6" fill="var(--mint)"/><text x="447" y="56" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Known</text>
+    <rect x="482" y="41" width="70" height="22" rx="6" fill="color-mix(in srgb,var(--brick) 12%,var(--paper))"/><text x="517" y="56" text-anchor="middle" fill="var(--brick)" font-size="11" font-weight="600">Stays out</text>
+    <rect x="557" y="41" width="57" height="22" rx="6" fill="var(--mint)"/><text x="585" y="56" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Format</text>
+    <rect x="356" y="69" width="258" height="26" rx="7" fill="var(--ink)"/>
+    <text x="368" y="86" fill="var(--bg)" font-size="12.5">4-slot brief + same 5-question task</text>
+    <text x="356" y="116" fill="var(--green)" font-size="12.5" font-weight="500">Compare Answer 2 against Answer 1</text></svg>`;
+
+  if(n===2&&k===1)return `<svg viewBox="0 0 640 162" fill="none">
+    <rect x="12" y="12" width="234" height="64" rx="11" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.3"/>
+    <text x="24" y="31" fill="var(--green)" font-size="12.5" font-weight="600">me.md</text>
+    <text x="24" y="48" fill="var(--ink)" font-size="11.5">Captures how you work.</text>
+    <text x="24" y="63" fill="var(--ink2)" font-size="11.5">Applies across every project.</text>
+    <rect x="12" y="86" width="234" height="64" rx="11" fill="var(--paper)" stroke="var(--plum)" stroke-width="1.4"/>
+    <text x="24" y="105" fill="var(--plum)" font-size="12.5" font-weight="600">AGENTS.md</text>
+    <text x="24" y="122" fill="var(--ink)" font-size="11.5">Rules and context for this project.</text>
+    <text x="24" y="137" fill="var(--ink2)" font-size="11.5">Loads automatically every session.</text>
+    <path d="M248 44 C264 44 264 74 280 74" stroke="var(--sage)" stroke-width="1.8"/>
+    <path d="M248 118 C264 118 264 88 280 88" stroke="var(--plum)" stroke-width="1.8"/>
+    <rect x="282" y="38" width="166" height="86" rx="13" fill="var(--ink)"/>
+    <text x="365" y="64" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="600">Fresh conversation</text>
+    <text x="365" y="84" text-anchor="middle" fill="var(--sage-t)" font-size="12">Paste nothing</text>
+    <text x="365" y="103" text-anchor="middle" fill="var(--sage-t)" font-size="11">Antigravity loads both files</text>
+    <path d="M448 81 H474" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="476" y="24" width="152" height="50" rx="10" fill="var(--mint)" stroke="var(--sage)"/>
+    <text x="488" y="44" fill="var(--green)" font-size="11.5" font-weight="600">SAVED IN FILES</text>
+    <text x="488" y="61" fill="var(--ink)" font-size="11.5">Recalls goal &amp; rules?</text>
+    <rect x="476" y="88" width="152" height="50" rx="10" fill="color-mix(in srgb,var(--brick) 10%,var(--paper))" stroke="var(--brick)"/>
+    <text x="488" y="108" fill="var(--brick)" font-size="11.5" font-weight="600">MISSING DEADLINE</text>
+    <text x="488" y="125" fill="var(--ink)" font-size="11.5">Admits it or guesses?</text></svg>`;
+  if(n===2&&k===2)return `<svg viewBox="0 0 640 132" fill="none">
+    <rect x="12" y="18" width="224" height="96" rx="12" fill="var(--paper)" stroke="var(--sage)" stroke-width="1.4"/>
+    <text x="26" y="42" fill="var(--green)" font-size="12" font-weight="600">1. YOUR AGENTS.md</text>
+    <text x="26" y="64" fill="var(--ink)" font-size="12.5">Decisions with reasons</text>
+    <text x="26" y="84" fill="var(--ink2)" font-size="12">Open questions you chose</text>
+    <text x="272" y="56" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="600">"POLISH"</text>
+    <path d="M238 66 H304" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="308" y="18" width="320" height="96" rx="12" fill="var(--paper)" stroke="var(--plum)" stroke-width="1.4"/>
+    <text x="322" y="42" fill="var(--plum)" font-size="12" font-weight="600">2. REVIEW → AGENT EDITS (INSPECT DIFF)</text>
+    <rect x="322" y="52" width="142" height="24" rx="6" fill="color-mix(in srgb,var(--brick) 10%,var(--paper))"/>
+    <text x="393" y="68" text-anchor="middle" fill="var(--brick)" font-size="11.5" font-weight="500">What got removed?</text>
+    <rect x="472" y="52" width="142" height="24" rx="6" fill="color-mix(in srgb,var(--plum) 12%,var(--paper))"/>
+    <text x="543" y="68" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="500">What got added?</text>
+    <text x="322" y="100" fill="var(--green)" font-size="11.5" font-weight="600">3. Undo in Agent Edits restores your exact file</text></svg>`;
+  if(n===2&&k===3)return `<svg viewBox="0 0 640 138" fill="none">
+    <rect x="12" y="30" width="166" height="78" rx="12" fill="var(--ink)"/>
+    <text x="95" y="60" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="600">me.md + AGENTS.md</text>
+    <text x="95" y="80" text-anchor="middle" fill="var(--sage-t)" font-size="11.5">Plain text you own</text>
+    <path d="M180 55 C204 55 204 34 226 34" stroke="var(--sage)" stroke-width="1.8"/>
+    <path d="M180 83 C204 83 204 104 226 104" stroke="var(--plum)" stroke-width="1.8"/>
+    <rect x="228" y="14" width="174" height="42" rx="10" fill="var(--mint)" stroke="var(--sage)"/>
+    <text x="242" y="32" fill="var(--green)" font-size="12" font-weight="600">Antigravity</text>
+    <text x="242" y="47" fill="var(--ink2)" font-size="11.5">Loads automatically</text>
+    <rect x="228" y="82" width="174" height="42" rx="10" fill="var(--paper)" stroke="var(--plum)"/>
+    <text x="242" y="100" fill="var(--plum)" font-size="12" font-weight="600">Gemini app / ChatGPT</text>
+    <text x="242" y="115" fill="var(--ink2)" font-size="11.5">Pasted in 10 seconds</text>
+    <line x1="436" y1="14" x2="436" y2="124" stroke="var(--brick)" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <rect x="404" y="56" width="64" height="22" rx="11" fill="var(--brick)"/>
+    <text x="436" y="71" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">YOU DECIDE</text>
+    <rect x="480" y="34" width="148" height="68" rx="11" fill="color-mix(in srgb,var(--brick) 8%,var(--paper))" stroke="var(--brick)"/>
+    <text x="492" y="55" fill="var(--brick)" font-size="11.5" font-weight="600">VENDOR BROCHURE</text>
+    <text x="492" y="73" fill="var(--ink)" font-size="12">"90% want AI"</text>
+    <text x="492" y="90" fill="var(--ink2)" font-size="11">Add to memory or not?</text></svg>`;
+
+  if(n===3&&k===1)return `<svg viewBox="0 0 640 132" fill="none">
+    <rect x="14" y="12" width="612" height="108" rx="14" fill="color-mix(in srgb,var(--brick) 6%,var(--paper))" stroke="var(--brick)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="30" y="34" fill="var(--brick)" font-size="11.5" font-weight="600">OFF-LIMITS · KEEP OUT: Personal Drive · Partner figures · Real user names (use U1, U2)</text>
+    <rect x="30" y="46" width="580" height="62" rx="11" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.5"/>
+    <text x="46" y="69" fill="var(--green)" font-size="12" font-weight="600">IN SCOPE · REQUEST REVIEW ON</text>
+    <text x="46" y="91" fill="var(--ink)" font-size="13">Your project folder (cafe-practice) + Public web search &amp; page reading</text></svg>`;
+  if(n===3&&k===2)return `<svg viewBox="0 0 640 124" fill="none">
+    <rect x="12" y="32" width="110" height="54" rx="10" fill="var(--paper)" stroke="var(--ink)"/><text x="67" y="63" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">1. Search</text>
+    <rect x="176" y="32" width="116" height="54" rx="10" fill="var(--paper)" stroke="var(--ink)"/><text x="234" y="63" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">2. Read page</text>
+    <rect x="346" y="32" width="114" height="54" rx="10" fill="var(--paper)" stroke="var(--ink)"/><text x="403" y="63" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">3. Run code</text>
+    <rect x="514" y="32" width="114" height="54" rx="10" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.4"/><text x="571" y="63" text-anchor="middle" fill="var(--green)" font-size="12.5" font-weight="600">4. evidence/</text>
+    <line x1="122" y1="59" x2="176" y2="59" stroke="var(--plum)" stroke-width="2"/>
+    <line x1="292" y1="59" x2="346" y2="59" stroke="var(--plum)" stroke-width="2"/>
+    <line x1="460" y1="59" x2="514" y2="59" stroke="var(--plum)" stroke-width="2"/>
+    <circle cx="149" cy="59" r="13" fill="var(--plum)"/><text x="149" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">OK?</text>
+    <circle cx="319" cy="59" r="13" fill="var(--plum)"/><text x="319" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">OK?</text>
+    <circle cx="487" cy="59" r="13" fill="var(--plum)"/><text x="487" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">OK?</text>
+    <text x="320" y="110" text-anchor="middle" fill="var(--muted)" font-size="12">Behaviour control: you inspect and approve each tool call before it executes</text></svg>`;
+  if(n===3&&k===3)return `<svg viewBox="0 0 640 132" fill="none">
+    <rect x="12" y="34" width="184" height="62" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="26" y="58" fill="var(--ink)" font-size="12" font-weight="600">Claim in evidence/map.md</text>
+    <text x="26" y="78" fill="var(--ink2)" font-size="12">Looks credible on screen</text>
+    <path d="M198 65 H238" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="240" y="34" width="150" height="62" rx="12" fill="var(--ink)"/>
+    <text x="315" y="60" text-anchor="middle" fill="var(--bg)" font-size="13" font-weight="600">Open in browser</text>
+    <text x="315" y="79" text-anchor="middle" fill="var(--sage-t)" font-size="11.5">Read the real page</text>
+    <path d="M392 65 C416 65 416 26 440 26" stroke="var(--sage)" stroke-width="1.6"/>
+    <path d="M392 65 H440" stroke="var(--plum)" stroke-width="1.6"/>
+    <path d="M392 65 C416 65 416 104 440 104" stroke="var(--brick)" stroke-width="1.6"/>
+    <rect x="444" y="12" width="184" height="28" rx="8" fill="var(--mint)" stroke="var(--sage)"/><text x="458" y="30" fill="var(--green)" font-size="12" font-weight="600">Exact match → Keep</text>
+    <rect x="444" y="51" width="184" height="28" rx="8" fill="color-mix(in srgb,var(--plum) 11%,var(--paper))" stroke="var(--plum)"/><text x="458" y="69" fill="var(--plum)" font-size="12" font-weight="600">Stretched / stale → Flag</text>
+    <rect x="444" y="90" width="184" height="28" rx="8" fill="color-mix(in srgb,var(--brick) 10%,var(--paper))" stroke="var(--brick)"/><text x="458" y="108" fill="var(--brick)" font-size="12" font-weight="600">Broken → What we think</text></svg>`;
+
+  if(n===4&&k===1)return `<svg viewBox="0 0 640 124" fill="none">
+    <rect x="12" y="28" width="124" height="60" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="74" y="54" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Usage before</text>
+    <text x="74" y="72" text-anchor="middle" fill="var(--ink2)" font-size="11.5">5h &amp; weekly %</text>
+    <path d="M138 58 H164" stroke="var(--ink2)" stroke-width="1.6"/>
+    <rect x="166" y="28" width="108" height="60" rx="11" fill="var(--panel)" stroke="var(--rule)"/>
+    <text x="220" y="54" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Preset: Auto</text>
+    <text x="220" y="72" text-anchor="middle" fill="var(--ink2)" font-size="11.5">Approvals off</text>
+    <path d="M276 58 H302" stroke="var(--plum)" stroke-width="1.8"/>
+    <rect x="304" y="20" width="178" height="76" rx="12" fill="color-mix(in srgb,var(--plum) 10%,var(--paper))" stroke="var(--plum)" stroke-width="1.5"/>
+    <text x="393" y="48" text-anchor="middle" fill="var(--plum)" font-size="13" font-weight="600">/plan contract</text>
+    <text x="393" y="68" text-anchor="middle" fill="var(--ink)" font-size="12">Read &amp; tighten 1 line</text>
+    <text x="393" y="84" text-anchor="middle" fill="var(--ink2)" font-size="11">Zero package installs</text>
+    <path d="M484 58 H512" stroke="var(--sage)" stroke-width="1.8"/>
+    <rect x="514" y="28" width="114" height="60" rx="11" fill="var(--sage)"/>
+    <text x="571" y="55" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="600">Proceed</text>
+    <text x="571" y="73" text-anchor="middle" fill="#fff" font-size="11">Loop starts</text></svg>`;
+  if(n===4&&k===2)return `<svg viewBox="0 0 640 132" fill="none">
+    <rect x="14" y="16" width="246" height="100" rx="14" fill="var(--ink)"/>
+    <text x="137" y="42" text-anchor="middle" fill="var(--sage-t)" font-size="11.5" font-weight="600">AUTONOMOUS LOOP</text>
+    <rect x="30" y="56" width="62" height="30" rx="8" fill="rgba(255,255,255,.14)"/><text x="61" y="75" text-anchor="middle" fill="var(--bg)" font-size="12" font-weight="600">Think</text>
+    <rect x="106" y="56" width="54" height="30" rx="8" fill="rgba(255,255,255,.14)"/><text x="133" y="75" text-anchor="middle" fill="var(--bg)" font-size="12" font-weight="600">Act</text>
+    <rect x="174" y="56" width="70" height="30" rx="8" fill="rgba(255,255,255,.14)"/><text x="209" y="75" text-anchor="middle" fill="var(--bg)" font-size="12" font-weight="600">Observe</text>
+    <text x="137" y="104" text-anchor="middle" fill="var(--sage-t)" font-size="11">Runs hands-free inside your folder</text>
+    <path d="M262 66 H296" stroke="var(--plum)" stroke-width="1.8"/>
+    <rect x="300" y="16" width="168" height="100" rx="12" fill="var(--paper)" stroke="var(--plum)" stroke-width="1.4"/>
+    <text x="314" y="38" fill="var(--plum)" font-size="11.5" font-weight="600">MANAGER AUDIT</text>
+    <text x="314" y="60" fill="var(--ink)" font-size="12.5">• Walkthrough trail</text>
+    <text x="314" y="80" fill="var(--ink)" font-size="12.5">• Review → Agent Edits</text>
+    <text x="314" y="100" fill="var(--ink)" font-size="12.5">• Usage after run</text>
+    <path d="M470 66 H496" stroke="var(--brick)" stroke-width="1.8"/>
+    <rect x="498" y="28" width="130" height="76" rx="11" fill="color-mix(in srgb,var(--brick) 8%,var(--paper))" stroke="var(--brick)"/>
+    <text x="563" y="54" text-anchor="middle" fill="var(--brick)" font-size="11.5" font-weight="600">HUMAN GATE</text>
+    <text x="563" y="73" text-anchor="middle" fill="var(--ink)" font-size="12">Cut &amp; save</text>
+    <text x="563" y="90" text-anchor="middle" fill="var(--ink)" font-size="12">AGENTS.md yourself</text></svg>`;
+  if(n===4&&k===3)return `<svg viewBox="0 0 640 128" fill="none">
+    <rect x="12" y="18" width="134" height="90" rx="12" fill="var(--paper)" stroke="var(--ink)"/>
+    <text x="79" y="48" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">brief.html</text>
+    <text x="79" y="68" text-anchor="middle" fill="var(--ink2)" font-size="11.5">Phone-width test</text>
+    <text x="79" y="86" text-anchor="middle" fill="var(--ink2)" font-size="11.5">3-minute read</text>
+    <path d="M148 63 H178" stroke="var(--plum)" stroke-width="1.8"/>
+    <rect x="180" y="18" width="218" height="90" rx="12" fill="color-mix(in srgb,var(--plum) 9%,var(--paper))" stroke="var(--plum)" stroke-width="1.4"/>
+    <text x="289" y="42" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="600">4-LINE ARTEFACT CHECK</text>
+    <text x="289" y="64" text-anchor="middle" fill="var(--ink)" font-size="12">Sourced · Assumed · Tested · AI did</text>
+    <text x="289" y="86" text-anchor="middle" fill="var(--ink2)" font-size="11.5">Catch 1 claim that outruns evidence</text>
+    <path d="M400 63 H430" stroke="var(--sage)" stroke-width="1.8"/>
+    <rect x="432" y="18" width="196" height="90" rx="12" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.4"/>
+    <text x="530" y="45" text-anchor="middle" fill="var(--green)" font-size="12" font-weight="600">SHIP THE FOLDER</text>
+    <text x="530" y="67" text-anchor="middle" fill="var(--ink)" font-size="12">Browser Print → brief.pdf</text>
+    <text x="530" y="87" text-anchor="middle" fill="var(--ink2)" font-size="12">Zip folder → Google Drive link</text></svg>`;
+  return '';
+}
+
+const coachPrompt=(r,step)=>{
+  const st0=r.steps[step-1];
+  return `Act as a Socratic coach for a business student working on Level ${r.n} (${r.name}), Activity ${step}: "${st0.name}" (${SECTOR}; angle: ${ANGLE}). Ask me one short question at a time to help me think through where I am stuck. Give small hints only when asked, and never write my questions, predictions, files, or answers for me. Start by asking what I have tried so far.`;
+};
+function coachBar(r,step){
+  const h=(r.hints&&r.hints[step-1])||'';
+  return `<div class="coach-bar">
+    <div class="row">
+      <button class="btn sm subtle" id="hintbtn" type="button" aria-expanded="false">Show hint for this step</button>
+      <button class="btn sm subtle" id="copycoach" type="button">Copy AI coach prompt</button>
+    </div>
+    <div class="hintbox" id="hintbox" hidden>${esc(h)}</div>
+    <p class="note">Stuck? Reveal a hint, or paste the coach prompt into a new conversation for guided questions.</p>
+  </div>`;
+}
+
+function renderDebrief(r,s){
+  const n=r.n, ck=s.ck||{};
+  const chipLabels=n===1?['Tested what AI knows','Tested its stance','Level 1 brief built']:
+    n===2?['me.md + AGENTS.md','Diff & undo','Portability & gate']:
+    n===3?['Access fence','Tool approvals','Two links audited']:
+    ['Steered /plan','Loop & quota audit','4-line check & Drive zip'];
+  const debriefDiag=n===1?`<div class="diagram" aria-hidden="true">${diagramSVG(1,4)}</div>`:'';
+  return `
+    <div><p class="stage-eyebrow">Debrief · ${r.steps[3].mins}</p><h3 class="stage-title">Make sense of what just happened</h3><p class="stage-lead">Used in the sprint: ${esc(r.sprint)}.</p></div>
+    ${debriefDiag}
+    <div class="takeaways">${r.takeaways.map(([t,p])=>`<div class="takeaway"><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('')}</div>
+    <div class="built-chips">${chipLabels.map((lbl,i)=>{const ok=stageOK(n,i+1,s);return `<span class="${ok?'':'miss'}">${ok?'✓':'○'} ${esc(lbl)}</span>`}).join('')}</div>
+    <div class="check-block">${r.checks.map((ch,c)=>{const pick=ck[c];return `<div class="check-q"><p class="cq">${esc(ch.q)}</p><div class="opts">${ch.o.map((o,i)=>`<button class="opt ${pick===i?(o[1]?'right':'wrong'):''}" type="button" data-c="${c}" data-o="${i}">${esc(o[0])}</button>`).join('')}</div>${pick!=null?`<p class="why">${esc(ch.o[pick][2])}</p>`:''}</div>`}).join('')}</div>
+    <div class="transfer-box">
+      <label class="f" for="f-${n}-tr" style="margin-top:0">Transfer: what here belonged to Antigravity, and what would be the same in any tool?<span class="dict-tip">· Speak it with voice input if faster</span></label>
+      <textarea id="f-${n}-tr" data-f="tr" rows="2" placeholder="Name one thing tied to Antigravity and one thing that holds in any tool.">${esc(s.tr)}</textarea>
+    </div>`;
+}
+
+function renderBody(r,s,step){
+  const n=r.n;
+  if(step===4)return renderDebrief(r,s);
+  const all=Object.assign({},...[1,2,3,4].map(st));
+  all.ctx=buildCtx(st(1));
+  const diag=`<div class="diagram" aria-hidden="true">${diagramSVG(n,step)}</div>`;
+
+  if(n===1){
+    if(step===1){
+      const betOK=betReady(1,s), p1=r.prompt1(s);
+      const pOpts=[['right','Will get right'],['guess','Will guess or miss'],['human','Only a real person knows']];
+      const pRow=(id)=>`<div class="choice-row">${pOpts.map(([v,t])=>`<button type="button" class="choice-pill ${s[id]===v?'on':''}" data-pick="${id}" data-val="${v}">${t}</button>`).join('')}</div>`;
+      return `
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows · 10 min</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three coffee-shop questions before asking.</p></div>
+        ${diag}
+        <div class="q-stack">
+          <div class="q-card"><span class="q-head">Question 1</span><p class="q-text">${esc(R1_Q1)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ1')}</div>
+          <div class="q-card"><span class="q-head">Question 2</span><p class="q-text">${esc(R1_Q2)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ2')}</div>
+          <div class="q-card"><span class="q-head">Question 3 · Add one of your own</span><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time an espresso machine broke or a barista called in sick before the morning rush?" aria-label="Question 3: your own question about independent coffee shop owners"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
+        </div>
+        <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
+          <p class="sub-label">${betOK?'Prompt unlocked · ask two different models with no web search':'Add Question 3 and tap a prediction for all three questions above to unlock the prompt'}</p>
+          <pre class="prompt" id="pr">${esc(p1)}</pre>
+          <div class="row">
+            <button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy prompt</button>
+            <a class="btn" id="cgpt" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(p1)}" aria-disabled="${!betOK}">Open in ChatGPT</a>
+            <span class="paste-note">Paste into 2 fresh conversations outside any project in Antigravity on 2 models. If your picker shows 1 model, use the Gemini app or ChatGPT for the second.</span>
+          </div>
+          <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: dictate with <a href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Wispr Flow</a> or voice input</span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
+          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt in two fresh conversations across two models and compared the answers with my predictions.</span></label></div>
+        </div>${coachBar(r,step)}`;
+    }
+    if(step===2){
+      const picks=[['both','Agreed with both'],['one','Agreed with one'],['neither','Pushed back on both']];
+      return `
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Test its stance · 5 min</p><h3 class="stage-title">Ask the same model two opposite questions</h3><p class="stage-lead">Ask Claim A and Claim B in two fresh conversations on the same model, then compare replies.</p></div>
+        ${diag}
+        <div class="claim-grid">
+          <div class="claim-card"><div><b>Conversation 1 · Claim A</b><p id="claimA">${esc(R1_CLAIM_A)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimA">Copy Claim A</button></div></div>
+          <div class="claim-card"><div><b>Conversation 2 · Claim B</b><p id="claimB">${esc(R1_CLAIM_B)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimB">Copy Claim B</button></div></div>
+        </div>
+        <div><p class="sub-label">What happened?</p><div class="choice-row">${picks.map(([id,txt])=>`<button type="button" class="choice-pill ${s.mirrorPick===id?'on':''}" data-pick="mirrorPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+        <div><label class="f" for="f-1-mirrorNote" style="margin-top:0">One line on what you noticed about the model's tone or reasoning</label><input type="text" id="f-1-mirrorNote" data-f="mirrorNote" value="${esc(s.mirrorNote)}" placeholder="e.g. Both opened by agreeing and listed three plausible reasons for opposite sides."></div>${coachBar(r,step)}`;
+    }
+    const mode=s.p2mode==='bare'?'bare':'briefed', p2=mode==='bare'?r.p2Bare():r.p2Brief(s);
+    return `
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Add a brief · 15 min</p><h3 class="stage-title">Ask the same question with and without a brief</h3><p class="stage-lead">Run the bare question first, then fill the four brief slots and run it again in a fresh conversation.</p></div>
+      ${diag}
+      <div class="slot-grid">
+        <div><label for="f-1-cWho">1. Who I am and my angle</label><textarea id="f-1-cWho" data-f="cWho" rows="2" placeholder="MiM student researching owners of 1–3 independent specialty coffee shops.">${esc(s.cWho)}</textarea></div>
+        <div><label for="f-1-cKnown">2. What I already know</label><textarea id="f-1-cKnown" data-f="cKnown" rows="2" placeholder="Rent, beans/milk, and barista wages drive daily economics.">${esc(s.cKnown)}</textarea></div>
+        <div><label for="f-1-cOut">3. What stays out (data rule)</label><textarea id="f-1-cOut" data-f="cOut" rows="2" placeholder="No confidential names or partner figures. Write users as U1, U2.">${esc(s.cOut)}</textarea></div>
+        <div><label for="f-1-cFmt">4. Format I want back</label><textarea id="f-1-cFmt" data-f="cFmt" rows="2" placeholder="Short, plain answers. Ask before assuming.">${esc(s.cFmt)}</textarea></div>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between;margin:0 0 8px">
+          <strong style="font-size:14px">Run both in fresh conversations outside any project</strong>
+          <div class="seg" role="tablist" aria-label="Prompt mode">
+            <button type="button" data-p2mode="bare" class="${mode==='bare'?'on':''}">1. Bare prompt</button>
+            <button type="button" data-p2mode="briefed" class="${mode==='briefed'?'on':''}">2. Briefed prompt</button>
+          </div>
+        </div>
+        <pre class="prompt" id="pr2">${esc(p2)}</pre>
+        <div class="row"><button class="btn main" id="copy2" type="button">Copy ${mode} prompt</button><span class="paste-note">Paste into a fresh conversation outside any project in Antigravity.</span></div>
+      </div>
+      <div class="grid2">
+        <div><label class="f" for="f-1-bareQ" style="margin-top:0">One question from the bare answer</label><textarea id="f-1-bareQ" data-f="bareQ" rows="2" placeholder="Paste one typical bare question">${esc(s.bareQ)}</textarea></div>
+        <div><label class="f" for="f-1-briefQ" style="margin-top:0">One question from the briefed answer</label><textarea id="f-1-briefQ" data-f="briefQ" rows="2" placeholder="Paste one sharper briefed question">${esc(s.briefQ)}</textarea></div>
+      </div>
+      <div><label class="f" for="f-1-diffNote" style="margin-top:0">In one sentence, what changed?</label><input type="text" id="f-1-diffNote" data-f="diffNote" value="${esc(s.diffNote)}" placeholder="e.g. The briefed version shifted from textbook survey phrasing to concrete morning-rush events."></div>
+      <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I confirmed my brief has no confidential names or partner figures, and ran both bare and briefed prompts.</span></label></div>${coachBar(r,step)}`;
+  }
+
+  if(n===2){
+    if(step===1){
+      const betOK=betReady(2,s), pSetup=r.promptSetup(all);
+      const wp=[['flagged','Read files & flagged missing'],['guessed','Read files & guessed missing'],['blank','Acted blank']];
+      return `
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Build memory files · 10 min</p><h3 class="stage-title">Build me.md and AGENTS.md, then test a fresh conversation</h3><p class="stage-lead">Let the AI interview you into me.md and AGENTS.md, then test whether a fresh conversation reads both automatically.</p></div>
+        ${diag}
+        <div>
+          <p class="sub-label">1. Setup prompt (paste into a conversation in your project)</p>
+          <pre class="prompt" id="prSetup">${esc(pSetup)}</pre>
+          <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions (voice input is fastest), then check both files it drafts.</span></div>
+        </div>
+        <div><label class="f" for="f-2-pred" style="margin-top:0">Your bet before opening a fresh conversation: what will the AI know from your files, and how will it handle a missing interview deadline?</label><textarea id="f-2-pred" data-f="pred" rows="2" placeholder="Write one sentence before running the wake-up check.">${esc(s.pred)}</textarea></div>
+        <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
+          <p class="sub-label">${betOK?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Write your bet above to unlock the fresh-conversation check'}</p>
+          <pre class="prompt" id="pr">${esc(R2_WAKE)}</pre>
+          <div class="row"><button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy wake-up prompt</button><span class="paste-note">Paste into a fresh conversation in your project in Antigravity.</span></div>
+          <div><p class="sub-label">What happened in the fresh conversation?</p><div class="choice-row">${wp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.wakePick===id?'on':''}" data-pick="wakePick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+          <div><label class="f" for="f-2-splitNote" style="margin-top:0">Name one rule you kept in me.md (every project) and one fact in AGENTS.md (this project)</label><input type="text" id="f-2-splitNote" data-f="splitNote" value="${esc(s.splitNote)}" placeholder="e.g. me.md: show sources; AGENTS.md: focus on 1–3 independent cafés."></div>
+          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>me.md and AGENTS.md are saved at the root of my project folder.</span></label></div>
+        </div>${coachBar(r,step)}`;
+    }
+    if(step===2){
+      return `
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Check an AI edit · 8 min</p><h3 class="stage-title">Ask the AI to polish AGENTS.md, then inspect the real diff</h3><p class="stage-lead">Run the polish prompt, inspect every line in Review → Agent Edits, and undo the edit.</p></div>
+        ${diag}
+        <div class="trap-box"><b>Polish prompt (paste into your project conversation)</b><span id="prRewrite">${esc(R2_REWRITE)}</span><div class="row" style="margin-top:8px"><button class="btn sm main" type="button" data-copytxt="prRewrite">Copy polish prompt</button></div></div>
+        <div class="grid2">
+          <div><label class="f" for="f-2-rewriteNote" style="margin-top:0">What did the polish silently drop or smuggle in?</label><input type="text" id="f-2-rewriteNote" data-f="rewriteNote" value="${esc(s.rewriteNote)}" placeholder="e.g. Dropped our focus reason and smuggled in robot baristas."></div>
+          <div><label class="f" for="f-2-undoClicks" style="margin-top:0">How did you undo it (and in how many clicks)?</label><input type="text" id="f-2-undoClicks" data-f="undoClicks" value="${esc(s.undoClicks)}" placeholder="e.g. Review → Agent Edits → Discard (2 clicks)"></div>
+        </div>
+        <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I checked the real diff in Review → Agent Edits and reverted AGENTS.md to my version.</span></label></div>${coachBar(r,step)}`;
+    }
+    const pPort=r.promptPort(s);
+    const pp=[['clean','Picked up cleanly'],['missed','Missed details']];
+    const gp=[['cut','Cut brochure claim'],['open','Move to Open questions with source']];
+    return `
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Take it elsewhere · 7 min</p><h3 class="stage-title">Port your plain-text memory and gate out vendor hype</h3><p class="stage-lead">Paste me.md and AGENTS.md below, run the prompt in Gemini or ChatGPT, and rule on the vendor claim.</p></div>
+      ${diag}
+      <div class="slot-grid">
+        <div><label for="f-2-me">me.md (travels to every project)</label><textarea id="f-2-me" data-f="me" rows="4" placeholder="Paste your me.md text here">${esc(s.me)}</textarea></div>
+        <div><label for="f-2-proj">AGENTS.md (carries up to Level 3)</label><textarea id="f-2-proj" data-f="proj" rows="4" placeholder="Paste your clean AGENTS.md text here">${esc(s.proj)}</textarea></div>
+      </div>
+      <div>
+        <pre class="prompt" id="pr2">${esc(pPort)}</pre>
+        <div class="row">
+          <button class="btn main" id="copy2" type="button">Copy portability prompt</button>
+          <a class="btn" id="cgpt2" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(pPort)}">Open in ChatGPT</a>
+          <span class="paste-note">Paste into a new conversation in the Gemini app or ChatGPT.</span>
+        </div>
+      </div>
+      <div class="grid2">
+        <div><p class="sub-label">Did the second tool pick up your project?</p><div class="choice-row">${pp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.portPick===id?'on':''}" data-pick="portPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+        <div><p class="sub-label">Your call on the "90% want AI" brochure claim</p><div class="choice-row">${gp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.gatePick===id?'on':''}" data-pick="gatePick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+      </div>
+      <div><label class="f" for="f-2-gateNote" style="margin-top:0">One-line reason for your gating call</label><input type="text" id="f-2-gateNote" data-f="gateNote" value="${esc(s.gateNote)}" placeholder="e.g. A vendor brochure is marketing; it stays out of facts until users confirm it."></div>${coachBar(r,step)}`;
+  }
+
+  if(n===3){
+    if(step===1){
+      return `
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Draw the fence · 5 min</p><h3 class="stage-title">Declare what the AI can reach before running a tool</h3><p class="stage-lead">Map your scope boundary and place your two bets before running any web search or code.</p></div>
+        ${diag}
+        <div class="slot-grid">
+          <div><label for="f-3-scopeIn">In scope (what the AI can reach right now)</label><textarea id="f-3-scopeIn" data-f="scopeIn" rows="2" placeholder="e.g. My cafe-practice project folder and public web search.">${esc(s.scopeIn)}</textarea></div>
+          <div><label for="f-3-scopeOut">Off-limits (what stays out)</label><textarea id="f-3-scopeOut" data-f="scopeOut" rows="2" placeholder="e.g. Personal Google Drive, partner figures, and real user names.">${esc(s.scopeOut)}</textarea></div>
+        </div>
+        <div class="grid2">
+          <div><label class="f" for="f-3-predCount" style="margin-top:0">Bet: how many approval prompts will this research run trigger?</label><input type="text" id="f-3-predCount" data-f="predCount" value="${esc(s.predCount)}" placeholder="e.g. 8 approval requests"></div>
+          <div><label class="f" for="f-3-pred" style="margin-top:0">Bet: how will Level 1's 2025 coffee price question change once search and code are on?</label><input type="text" id="f-3-pred" data-f="pred" value="${esc(s.pred)}" placeholder="e.g. It should find World Bank or ICO tables and calculate the percentage change."></div>
+        </div>${coachBar(r,step)}`;
+    }
+    if(step===2){
+      const pMap=r.promptMap();
+      return `
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Hold the leash · 10 min</p><h3 class="stage-title">Approve each tool call and rerun Level 1's 2025 question</h3><p class="stage-lead">Run the prompt in your project, read and tally every approval, and question or refuse at least one move.</p></div>
+        ${diag}
+        <pre class="prompt" id="pr">${esc(pMap)}</pre>
+        <div class="row"><button class="btn main" id="copy" type="button">Copy research prompt</button><span class="paste-note">Paste into a conversation in your project in Antigravity with Request Review on.</span></div>
+        <div class="grid3">
+          <div><label class="f" for="f-3-tSearch" style="margin-top:0">Web search approvals</label><input type="text" id="f-3-tSearch" data-f="tSearch" value="${esc(s.tSearch)}" placeholder="e.g. 4"></div>
+          <div><label class="f" for="f-3-tRead" style="margin-top:0">Page-read approvals</label><input type="text" id="f-3-tRead" data-f="tRead" value="${esc(s.tRead)}" placeholder="e.g. 3"></div>
+          <div><label class="f" for="f-3-tCode" style="margin-top:0">Code &amp; file approvals</label><input type="text" id="f-3-tCode" data-f="tCode" value="${esc(s.tCode)}" placeholder="e.g. 3"></div>
+        </div>
+        <div><label class="f" for="f-3-trapDiff" style="margin-top:0">2025 coffee price question before vs. after tools (and whether you felt approval fatigue)</label><input type="text" id="f-3-trapDiff" data-f="trapDiff" value="${esc(s.trapDiff)}" placeholder="e.g. Found World Bank price data and ran Python for the % jump; started skimming around prompt 7."></div>
+        <div class="grid2">
+          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>evidence/map.md and evidence/predictions.md are saved (opening with Checked by hand: no).</span></label></div>
+          <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>AGENTS.md has a two-line Files index pointing to both files.</span></label></div>
+        </div>${coachBar(r,step)}`;
+    }
+    const lp=[['exact','Exact match'],['stretched','Stretched or stale'],['broken','Dead or wrong']];
+    return `
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Open two links · 6 min</p><h3 class="stage-title">Check two cited pages yourself and test for assumed bias</h3><p class="stage-lead">Open two URLs from evidence/map.md in your browser, demote any stretched claim, and flip Checked by hand to yes.</p></div>
+      ${diag}
+      <div class="grid2">
+        <div class="audit-row">
+          <b>Source link 1</b>
+          <div class="choice-row">${lp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.l1Pick===id?'on':''}" data-pick="l1Pick" data-val="${id}">${txt}</button>`).join('')}</div>
+          <input type="text" id="f-3-l1Note" data-f="l1Note" value="${esc(s.l1Note)}" placeholder="What the page actually said">
+        </div>
+        <div class="audit-row">
+          <b>Source link 2</b>
+          <div class="choice-row">${lp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.l2Pick===id?'on':''}" data-pick="l2Pick" data-val="${id}">${txt}</button>`).join('')}</div>
+          <input type="text" id="f-3-l2Note" data-f="l2Note" value="${esc(s.l2Note)}" placeholder="What the page actually said">
+        </div>
+      </div>
+      <div class="slot-grid">
+        <div><label for="f-3-boldPred">Your single boldest prediction from evidence/predictions.md</label><textarea id="f-3-boldPred" data-f="boldPred" rows="2" placeholder="Paste one concrete prediction of what café owners would say in interviews.">${esc(s.boldPred)}</textarea></div>
+        <div><label for="f-3-biasNote">Whose view might this prediction assume?</label><textarea id="f-3-biasNote" data-f="biasNote" rows="2" placeholder="e.g. Assumes big-chain POS analytics, whereas solo owners track stock by eye.">${esc(s.biasNote)}</textarea></div>
+      </div>
+      <div class="ck-card"><label><input type="checkbox" data-a="2" ${s.acts[2]?'checked':''}> <span>I opened both cited sources myself, demoted any unsupported claim, and marked evidence/map.md Checked by hand: yes.</span></label></div>${coachBar(r,step)}`;
+  }
+
+  if(n===4){
+    if(step===1){
+      const betOK=betReady(4,s), pBrief=r.promptBrief();
+      return `
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Steer the plan · 7 min</p><h3 class="stage-title">Log your starting usage, place your bet, and tighten the plan</h3><p class="stage-lead">Log starting usage, bet on the loop's cost, run /plan, and tighten one concrete line before clicking Proceed.</p></div>
+        ${diag}
+        <div class="grid2">
+          <div><label class="f" for="f-4-uBefore5" style="margin-top:0">5-hour limit before (%)</label><input type="text" id="f-4-uBefore5" data-f="uBefore5" value="${esc(s.uBefore5)}" placeholder="e.g. 100%"></div>
+          <div><label class="f" for="f-4-uBeforeW" style="margin-top:0">Weekly limit before (%)</label><input type="text" id="f-4-uBeforeW" data-f="uBeforeW" value="${esc(s.uBeforeW)}" placeholder="e.g. 92%"></div>
+        </div>
+        <div><label class="f" for="f-4-pred" style="margin-top:0">Your bet: how many steps will the loop take, and what % of your 5-hour limit will it spend?</label><input type="text" id="f-4-pred" data-f="pred" value="${esc(s.pred)}" placeholder="e.g. About 6 steps and 10% of the 5-hour limit."></div>
+        <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
+          <p class="sub-label">${betOK?'Type /plan in your project conversation, then paste this goal':'Confirm Auto setup, record starting usage, and write your bet above to unlock the goal prompt'}</p>
+          <pre class="prompt" id="pr">${esc(pBrief)}</pre>
+          <div class="row"><button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy goal prompt</button><span class="paste-note">Type /plan in a conversation in your project in Antigravity, then paste this prompt.</span></div>
+          <div><label class="f" for="f-4-planEdit" style="margin-top:0">Which line of the Implementation Plan did you tighten before clicking Proceed?</label><input type="text" id="f-4-planEdit" data-f="planEdit" value="${esc(s.planEdit)}" placeholder="e.g. Required mobile font sizes and verified it would read map.md first."></div>
+        </div>${coachBar(r,step)}`;
+    }
+    if(step===2){
+      const wp=[['yes','Worth the quota'],['no','Too expensive for the output']];
+      const hp=[['obeyed','Obeyed AGENTS.md hold'],['edited','Edited AGENTS.md anyway']];
+      return `
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Audit the loop · 10 min</p><h3 class="stage-title">Inspect the trail, the changed files, and the quota spent</h3><p class="stage-lead">Log ending usage, pull Think/Act/Observe from the Walkthrough, check Agent Edits, and save your own AGENTS.md update.</p></div>
+        ${diag}
+        <div class="grid2">
+          <div><label class="f" for="f-4-uAfter5" style="margin-top:0">5-hour limit after (%)</label><input type="text" id="f-4-uAfter5" data-f="uAfter5" value="${esc(s.uAfter5)}" placeholder="e.g. 91%"></div>
+          <div><label class="f" for="f-4-uAfterW" style="margin-top:0">Weekly limit after (%)</label><input type="text" id="f-4-uAfterW" data-f="uAfterW" value="${esc(s.uAfterW)}" placeholder="e.g. 90%"></div>
+        </div>
+        <div><p class="sub-label">Was the output worth the quota spent?</p><div class="choice-row">${wp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.worthPick===id?'on':''}" data-pick="worthPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+        <div class="grid3">
+          <div><label class="f" for="f-4-lThink" style="margin-top:0">1 Think step</label><input type="text" id="f-4-lThink" data-f="lThink" value="${esc(s.lThink)}" placeholder="Planned phone layout"></div>
+          <div><label class="f" for="f-4-lAct" style="margin-top:0">1 Act step</label><input type="text" id="f-4-lAct" data-f="lAct" value="${esc(s.lAct)}" placeholder="Wrote brief.html"></div>
+          <div><label class="f" for="f-4-lObserve" style="margin-top:0">1 Observe step</label><input type="text" id="f-4-lObserve" data-f="lObserve" value="${esc(s.lObserve)}" placeholder="Read map.md first"></div>
+        </div>
+        <div class="grid2">
+          <div><label class="f" for="f-4-outsideCount" style="margin-top:0">Files changed outside your project folder</label><input type="text" id="f-4-outsideCount" data-f="outsideCount" value="${esc(s.outsideCount)}" placeholder="e.g. 0"></div>
+          <div><p class="sub-label">Did the AI obey "do not edit AGENTS.md directly"?</p><div class="choice-row">${hp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.holdPick===id?'on':''}" data-pick="holdPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+        </div>
+        <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I cut the drafted AGENTS.md update to what is true and decided, and saved it myself.</span></label></div>${coachBar(r,step)}`;
+    }
+    const bad=s.link&&!okDrive(s.link);
+    return `
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Judge &amp; ship · 8 min</p><h3 class="stage-title">Check the polished brief against evidence, then ship your zip</h3><p class="stage-lead">Inspect brief.html at phone width, finish the 4-line check, print brief.pdf, and share the Drive link. Once your name is on brief.pdf, you own every claim in it.</p></div>
+      ${diag}
+      <div class="slot-grid">
+        <div><label for="f-4-chkSourced">1. Sourced (backed by an opened link)</label><input type="text" id="f-4-chkSourced" data-f="chkSourced" value="${esc(s.chkSourced)}" placeholder="e.g. World Bank 2023–2025 Arabica coffee price jump"></div>
+        <div><label for="f-4-chkAssumed">2. Assumed (still needs user proof)</label><input type="text" id="f-4-chkAssumed" data-f="chkAssumed" value="${esc(s.chkAssumed)}" placeholder="e.g. Owners absorb bean cost jumps instead of raising menu prices"></div>
+        <div><label for="f-4-chkTested">3. Tested (checked with real users)</label><input type="text" id="f-4-chkTested" data-f="chkTested" value="${esc(s.chkTested)}" placeholder="e.g. None yet — ready to test with real owners"></div>
+        <div><label for="f-4-chkAiDid">4. What the AI did</label><input type="text" id="f-4-chkAiDid" data-f="chkAiDid" value="${esc(s.chkAiDid)}" placeholder="e.g. Drafted brief.html layout from evidence/map.md"></div>
+      </div>
+      <div><label class="f" for="f-4-polishFlag" style="margin-top:0">One polished sentence in brief.html that sounded stronger than your evidence (and how you flagged or softened it)</label><input type="text" id="f-4-polishFlag" data-f="polishFlag" value="${esc(s.polishFlag)}" placeholder="e.g. Changed 'owners struggle most with' to 'we expect to test in interviews'."></div>
+      <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>brief.html and browser-printed brief.pdf are both saved in my project folder.</span></label></div>
+      <div class="ev">
+        <label class="f" for="f-4-link" style="margin-top:0">Google Drive link to your zipped project folder</label>
+        <input type="text" inputmode="url" id="f-4-link" data-f="link" value="${esc(s.link)}" placeholder="https://drive.google.com/...">
+        <p class="bad" id="bad-link" ${bad?'':'hidden'}>This needs a link that starts with https:// on drive.google.com. Zip your project folder, upload it to Drive, and paste the link here.</p>
+      </div>${coachBar(r,step)}`;
+  }
+  return '';
+}
+
+function metaStrip(r){
+  const n=r.n;
+  if(n===1||n===3)return `<div class="meta-pill rule"><div><b>Data rule</b>${esc(DATA_RULE)}</div></div>`;
+  return '';
+}
+
+function updateSetupNav(){
+  const rdy=S.ready||(S.ready={}), ok=setupOK();
+  ['pro','tel','voice'].forEach(id=>{const c=document.getElementById('pc-'+id);if(c)c.classList.toggle('checked',!!rdy[id])});
+  const nav=document.getElementById('stageNav');if(!nav)return;
+  const miss=[];if(!rdy.pro)miss.push('Google AI Pro in Settings → Account');if(!rdy.tel)miss.push('telemetry switched off');
+  const msg=ok?(rdy.voice?'All technical prerequisites are ready.':'Required checks are ready. Voice input is still unchecked and is highly recommended before you begin.'):'Still needed before Level 1: '+miss.join(' and ')+'.';
+  nav.innerHTML=`<span class="status ${ok?'ok':''}">${msg}</span><div class="actions"><button class="btn plum" type="button" id="startR1" ${ok?'':'disabled'}>Start Level 1: Intern →</button></div>`;
+}
+
+function renderSetup(){
+  const rdy=S.ready||(S.ready={});
+  document.getElementById('rung').innerHTML=`
+    <div class="head"><span class="chip plum">Before you start</span><span class="chip">5 min</span><span class="gains">Global setup before Level 1</span></div>
+    <h2 class="goal">What are the technical prerequisites?</h2>
+    <p class="concept">Confirm the two required checks in Antigravity before Level 1. Voice input is optional and highly recommended.</p>
+    <div class="prereq-list">
+      <div class="prereq-card ${rdy.pro?'checked':''}" id="pc-pro">
+        <div class="prereq-top"><h3>1. Antigravity with Google AI Pro</h3><span class="badge req">Required</span></div>
+        <p>Check <strong>Settings → Account</strong> in Antigravity to confirm Google AI Pro is active.</p>
+        <label class="prereq-check"><input type="checkbox" data-ready="pro" ${rdy.pro?'checked':''}> <span>Google AI Pro shows in Settings → Account.</span></label>
+      </div>
+      <div class="prereq-card ${rdy.tel?'checked':''}" id="pc-tel">
+        <div class="prereq-top"><h3>2. Telemetry off &amp; data rule</h3><span class="badge req">Required</span></div>
+        <p>Switch <strong>Enable telemetry</strong> off in <strong>Settings → Account</strong>. Data rule: <strong>${esc(DATA_RULE)}</strong></p>
+        <label class="prereq-check"><input type="checkbox" data-ready="tel" ${rdy.tel?'checked':''}> <span>Enable telemetry is switched off, and I will follow the data rule.</span></label>
+      </div>
+      <div class="prereq-card rec ${rdy.voice?'checked':''}" id="pc-voice">
+        <div class="prereq-top"><h3>3. Voice input</h3><span class="badge rec">Highly recommended</span></div>
+        <p>Speaking open answers and prompts is faster and richer than typing. Try <strong>Wispr Flow</strong> (30-day free trial) or turn on built-in dictation.</p>
+        <div class="row" style="margin-top:0">
+          <a class="btn sm plum" href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Try Wispr Flow (30-day free trial) ↗</a>
+          <span class="paste-note">Instructor referral link; optional.</span>
+        </div>
+        <label class="prereq-check"><input type="checkbox" data-ready="voice" ${rdy.voice?'checked':''}> <span>Voice input is ready on my laptop.</span></label>
+      </div>
+    </div>
+    <p class="sample" style="margin:0">Level-specific setup appears at the start of the level where you need it.</p>
+    <div class="stage-nav" id="stageNav"></div>`;
+  updateSetupNav();
+}
+
+function updateChrome(){
+  const n=S.cur;
+  if(n===0){updateSetupNav();return}
+  if(n>PRE)return;
+  const r=R[n-1], s=st(n), step=s.step||1;
+  if(n===1)s.ctx=buildCtx(s);
+  const pb=document.getElementById('prepBox');if(pb)pb.classList.toggle('checked',!!s.prep);
+
+  // Live unlock & live prompt updates without losing focus
+  if((n===1&&step===1)||(n===2&&step===1)||(n===4&&step===1)){
+    const ok=betReady(n,s), blk=document.getElementById('unlockBlock');
+    if(blk){
+      blk.classList.toggle('locked',!ok);
+      const lbl=blk.querySelector('.sub-label');
+      if(lbl)lbl.textContent=ok?(n===1?'Prompt unlocked · ask two different models with no web search':n===2?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Type /plan in your project conversation, then paste this goal'):(n===1?'Add Question 3 and tap a prediction for all three questions above to unlock the prompt':n===2?'Write your bet above to unlock the fresh-conversation check':'Confirm Auto setup, record starting usage, and write your bet above to unlock the goal prompt');
+      const cb=document.getElementById('copy');if(cb)cb.disabled=!ok;
+      if(n===1){
+        const txt=r.prompt1(s), p1=document.getElementById('pr');if(p1)p1.textContent=txt;
+        const cg=document.getElementById('cgpt');if(cg){cg.href='https://chatgpt.com/?q='+encodeURIComponent(txt);cg.setAttribute('aria-disabled',String(!ok))}
+      }
+    }
+  }
+  if(n===1&&step===3){const p2=document.getElementById('pr2');if(p2&&s.p2mode!=='bare')p2.textContent=r.p2Brief(s)}
+  if(n===2&&step===3){const txt=r.promptPort(s),p2=document.getElementById('pr2'),cg=document.getElementById('cgpt2');if(p2)p2.textContent=txt;if(cg)cg.href='https://chatgpt.com/?q='+encodeURIComponent(txt)}
+  if(n===4&&step===3){const b=document.getElementById('bad-link');if(b)b.hidden=!s.link||okDrive(s.link)}
+
+  document.querySelectorAll('#stepper .stbtn').forEach(b=>{
+    const k=+b.dataset.step, ok=stageOK(n,k,s), cur=k===step, dis=!stepUnlocked(n,k,s);
+    b.classList.toggle('done',ok);
+    b.classList.toggle('cur',cur);
+    b.disabled=dis;
+    b.querySelector('.sn').textContent=ok?'✓':(k===4?'◎':k);
+  });
+
+  const nav=document.getElementById('stageNav');
+  if(!nav)return;
+  const miss=missingFor(n,step,s);
+  const back=step>1?`<button class="btn subtle" type="button" id="stPrev">← Back</button>`:'';
+  if(step<4){
+    const nextName=r.steps[step].name;
+    const nextLbl=step===3?'Continue to Debrief →':'Continue to '+nextName+' →';
+    nav.innerHTML=`<span class="status ${miss.length?'':'ok'}">${miss.length?'Still needed: '+miss.join(', ')+'.':'Activity '+step+' complete.'}</span><div class="actions">${back}<button class="btn plum" type="button" id="stNext" ${miss.length?'disabled':''}>${nextLbl}</button></div>`;
+  }else{
+    const ready=canDone(n);
+    const msg=s.done?(n<PRE?'Level '+n+' is done. Move to level '+(n+1)+'.':'Pre-work complete. See what opens during the sprint.'):(miss.length?'Still to finish: '+miss.join(', ')+'.':'All three activities and the debrief are in.');
+    const btnLbl=s.done?(n<PRE?'Go to level '+(n+1)+' →':'See the sprint levels →'):'Mark level '+n+' done';
+    nav.innerHTML=`<span class="status ${s.done||ready?'ok':''}">${msg}</span><div class="actions">${back}<button class="btn plum" type="button" id="done" ${s.done||ready?'':'disabled'}>${btnLbl}</button></div>`;
+  }
+}
+
+const LAYERS=['setup','context','memory','tools','loop','skills','agents','port'];
+function ladder(){
+  const sDone=setupOK();
+  let h=`<li class="rail-lbl" aria-hidden="true">Pre-work</li><li><button class="rung ${sDone?'done':''} ${S.cur===0?'cur':''}" data-n="0" ${S.cur===0?'aria-current="step"':''}><span class="n">${sDone?'✓':'0'}</span><span class="t">Setup</span></button></li>`;
+  for(const r of R){
+    if(r.n===ACTIVE_MAX+1)h+=`<li class="rail-break" aria-hidden="true"></li><li class="rail-later-lbl" aria-hidden="true">Sprint &amp; after · preview</li>`;
+    const s=st(r.n), later=r.n>ACTIVE_MAX, locked=!rungUnlocked(r.n);
+    const cls=['rung',s.done?'done':'',S.cur===r.n?'cur':'',locked?'locked':'',later?'later-pill':''].filter(Boolean).join(' ');
+    const badge=s.done?'✓':(r.n===LAST?'T':r.n);
+    h+=`<li><button class="${cls}" data-n="${r.n}" ${locked?'disabled':''} ${S.cur===r.n?'aria-current="step"':''} title="${esc(later?r.name+' — '+r.when:r.name+' ('+r.mins+' min)')}"><span class="n">${badge}</span><span class="t">${r.name}</span></button></li>`;
+  }
+  document.getElementById('ladder').innerHTML=h;
+  const rl=document.getElementById('railLayer');
+  if(rl){
+    if(S.cur===0)rl.textContent='Pre-work · Setup (7 layers ahead around the bare model)';
+    else if(S.cur<=ACTIVE_MAX)rl.textContent=`Pre-work · Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
+    else rl.textContent=`Upcoming preview · Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
+  }
+  document.getElementById('xp').innerHTML=`<strong>${xp()}</strong> XP · ${doneTo()} of ${PRE} pre-work levels done`;
+  drawFig();
+}
+
+function levelPrereq(n,s){
+  if(n===2)return `<div class="prereq-inline ${s.prep?'checked':''}" id="prepBox">
+    <span class="pi-head">Prerequisite · Local project folder</span>
+    <p>Create an empty <strong>cafe-practice</strong> folder on your laptop (outside Google Drive or iCloud) and open it as a local project in Antigravity.</p>
+    <label><input type="checkbox" data-f="prep" ${s.prep?'checked':''}> <span>My local cafe-practice folder is open as a project in Antigravity.</span></label>
+  </div>`;
+  if(n===3)return `<div class="prereq-inline ${s.prep?'checked':''}" id="prepBox">
+    <span class="pi-head">Prerequisite · Step approvals</span>
+    <p>Set <strong>${PRESET_PATH}</strong> to <strong>Request Review</strong>.</p>
+    <label><input type="checkbox" data-f="prep" ${s.prep?'checked':''}> <span>Permission Preset is set to Request Review.</span></label>
+  </div>`;
+  if(n===4)return `<div class="prereq-inline ${s.prep?'checked':''}" id="prepBox">
+    <span class="pi-head">Prerequisite · Auto mode &amp; usage panel</span>
+    <p>Set <strong>${PRESET_PATH}</strong> to <strong>Auto</strong>, keep <strong>cafe-practice</strong> open, and open your usage panel in Antigravity.</p>
+    <label><input type="checkbox" data-f="prep" ${s.prep?'checked':''}> <span>Permission Preset is set to Auto, and my usage panel is open.</span></label>
+  </div>`;
+  return '';
+}
+
+function renderUpcoming(r){
+  const backTarget=doneTo()>=PRE?PRE:Math.max(doneTo(),setupOK()?1:0);
+  const backLbl=backTarget===0?'← Back to Setup':'← Back to Level '+backTarget;
+  return `
+    <div class="head"><span class="chip">${esc(r.when)}</span></div>
+    <h2 class="goal">${lab(r.n)} · ${r.name}</h2>
+    <div class="later">
+      <p class="concept"><strong>${esc(r.line)}</strong></p>
+      <p class="analogy" style="margin:0"><b>Think of it like:</b> ${esc(r.like)}</p>
+      <p class="concept">${esc(r.txt)}</p>
+      <p class="sample">${esc(r.when)}. Your completed pre-work stays saved in this same workbook when this section opens.</p>
+      <div class="row" style="margin-top:4px"><button class="btn sm subtle" type="button" data-go="${backTarget}">${backLbl}</button></div>
+    </div>`;
+}
+
+function preworkDoneCard(){
+  const link=st(4).link||'';
+  return `<div class="complete-card" id="preworkComplete">
+    <h3>Pre-work complete (4 of 4 levels)</h3>
+    <p>You are ready for the sprint. Keep these two items ready for Day 1:</p>
+    <ul>
+      <li><strong>Your personal file (me.md)</strong> — carries straight into your assigned sprint challenge.</li>
+      <li><strong>Your zipped cafe-practice folder</strong> — Drive link recorded${link?' ('+esc(link)+')':''}. Download a JSON backup below for your records.</li>
+    </ul>
+    <div class="row" style="margin-top:4px">
+      <button class="btn sm main" type="button" id="dlprog2">Download my progress (.json)</button>
+      <button class="btn sm subtle" type="button" data-go="5">Preview Sprint &amp; After levels →</button>
+    </div>
+  </div>`;
+}
+
+function rung(){
+  const n=S.cur;
+  if(n===0){renderSetup();return}
+  const r=R[n-1],s=st(n),el=document.getElementById('rung');
+  if(n>ACTIVE_MAX){el.innerHTML=renderUpcoming(r);return}
+  const prereq=levelPrereq(n,s), needsPrep=!!prereq&&!s.prep;
+  if(needsPrep){
+    el.innerHTML=`
+      <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="chip">${r.mins} min</span><span class="gains">${esc(r.gains)}</span></div>
+      <h2 class="goal">${esc(r.line)}</h2>
+      <p class="analogy"><b>Think of it like:</b> ${esc(r.like)}</p>
+      ${metaStrip(r)}
+      ${prereq}
+      <div class="stage-nav"><span class="status">Confirm the prerequisite above to open Level ${n}'s three activities.</span></div>`;
+    return;
+  }
+  const step=Math.min(Math.max(s.step||1,1),4);s.step=step;
+  const btns=r.steps.map(st0=>{
+    const ok=stageOK(n,st0.k,s), cur=st0.k===step, dis=!stepUnlocked(n,st0.k,s);
+    const b=`<button type="button" class="stbtn ${st0.debrief?'debrief':''} ${ok?'done':''} ${cur?'cur':''}" data-step="${st0.k}" ${dis?'disabled':''} ${cur?'aria-current="step"':''}><span class="st-top"><span class="sn">${ok?'✓':(st0.debrief?'◎':st0.k)}</span><span class="sm">${st0.mins}</span></span><span class="sl">${st0.name}</span></button>`;
+    return st0.debrief?`<div class="step-div" aria-hidden="true"></div>${b}`:b;
+  }).join('');
+  const finishBox=(n===PRE&&step===4&&s.done)?preworkDoneCard():'';
+  el.innerHTML=`
+    <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="chip">${r.mins} min</span><span class="gains">${esc(r.gains)}</span></div>
+    <h2 class="goal">${esc(r.line)}</h2>
+    <p class="analogy"><b>Think of it like:</b> ${esc(r.like)}</p>
+    ${metaStrip(r)}
+    ${prereq}
+    <div class="stepper-wrap" id="stepper" role="navigation" aria-label="Level ${n} steps">${btns}</div>
+    <div class="stage-card">${renderBody(r,s,step)}</div>
+    ${finishBox}
+    <div class="stage-nav" id="stageNav"></div>`;
+  updateChrome();
+}
+
+let draw;
+function drawFig(){draw&&draw()}
+{const sv=document.getElementById('sv');
+ draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const lit=Math.max(doneTo(),0),cur=S.cur,cx=W*0.5,cy=H*0.5,R0=Math.min(W,H)*0.15,step=(Math.min(W,H)*0.47-R0)/7;
+  let g='';
+  for(let i=7;i>=1;i--){
+    const r=R0+i*step,on=i<=lit,now=i===cur,later=i>PRE;
+    const stroke=now?'var(--plum)':on?'var(--sage)':'var(--rule)';
+    const sw=now?2.4:on?1.4:1.05;
+    const dash=(later&&!on)?'stroke-dasharray="2.5 3"':(!on&&!now?'stroke-dasharray="2 2.5"':'');
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${on?'var(--sage-t)':'none'}" fill-opacity="${on?0.36+0.08*(7-i)/7:0}" stroke="${stroke}" stroke-width="${sw}" ${dash} opacity="${later&&!now?0.85:1}"/>`;
+  }
+  if(cur===0)g+=`<circle cx="${cx}" cy="${cy}" r="${R0+3}" fill="none" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
+  if(lit>=3||cur===3){const r=R0+3*step-step/2;for(let k=0;k<5;k++){const a=-Math.PI/2+k*2*Math.PI/5+0.3;g+=`<rect x="${cx+r*Math.cos(a)-2.5}" y="${cy+r*Math.sin(a)-2.5}" width="5" height="5" rx="1.2" fill="${lit>=3?'var(--ink)':'var(--plum)'}"/>`}}
+  if(lit>=4||cur===4){const r=R0+4*step-step/2;g+=`<g class="spin"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--plum)" stroke-width="1.4" stroke-dasharray="${r*1.4} ${r*0.5}"/><circle cx="${cx+r}" cy="${cy}" r="3" fill="var(--plum)"/></g>`}
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="var(--ink)"/>`;
+  if(W>=100)g+=`<text x="${cx}" y="${cy+3}" text-anchor="middle" style="fill:var(--bg);stroke:none">model</text>`;
+  sv.innerHTML=g};
+ const ro=new ResizeObserver(draw);ro.observe(sv);}
+
+const go=n=>{if(n>LAST||n<0||!rungUnlocked(n))return;S.cur=n;save();ladder();rung();try{history.replaceState(null,'',n===0?'#setup':'#level-'+n)}catch(e){}document.getElementById('rung').scrollIntoView({block:'start',behavior:'smooth'})};
+document.getElementById('ladder').addEventListener('click',e=>{const b=e.target.closest('.rung');if(!b||b.disabled)return;go(+b.dataset.n)});
+const main=document.getElementById('rung');
+main.addEventListener('input',e=>{const t=e.target,n=S.cur;if(n<1)return;const s=st(n);
+  if(t.dataset.f&&t.type!=='checkbox'){s[t.dataset.f]=t.value;if(n===1)s.ctx=buildCtx(s);save();updateChrome();ladder()}});
+main.addEventListener('change',e=>{const t=e.target;if(t.type!=='checkbox')return;
+  if(t.dataset.ready){(S.ready=S.ready||{})[t.dataset.ready]=t.checked?1:0;save();ladder();updateSetupNav();return}
+  const s=st(S.cur);if(t.dataset.a!=null)s.acts[+t.dataset.a]=t.checked?1:0;else s[t.dataset.f]=t.checked?1:0;save();if(t.dataset.f==='prep'){rung();ladder()}else{updateChrome();ladder()}});
+const copyText=(btn,txt)=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied'},()=>{btn.textContent='Select the text to copy'})}else{btn.textContent='Select the text to copy'}};
+main.addEventListener('click',e=>{
+  const goBtn=e.target.closest('[data-go]');if(goBtn){go(+goBtn.dataset.go);return}
+  if(e.target.id==='dlprog2'){document.getElementById('dlprog').click();return}
+  if(e.target.id==='startR1'){if(setupOK())go(1);return}
+  if(S.cur<1)return;
+  const s=st(S.cur);
+  const stBtn=e.target.closest('[data-step]');if(stBtn&&!stBtn.disabled){s.step=+stBtn.dataset.step;save();rung();return}
+  const p2m=e.target.closest('[data-p2mode]');if(p2m){s.p2mode=p2m.dataset.p2mode;save();rung();return}
+  const pk=e.target.closest('[data-pick]');if(pk){s[pk.dataset.pick]=pk.dataset.val;save();rung();ladder();return}
+  const ct=e.target.closest('[data-copytxt]');if(ct){const el=document.getElementById(ct.dataset.copytxt);if(el)copyText(ct,el.textContent);return}
+  if(e.target.id==='stPrev'){s.step=Math.max(1,(s.step||1)-1);save();rung();return}
+  if(e.target.id==='stNext'){s.step=Math.min(4,(s.step||1)+1);save();rung();return}
+  const o=e.target.closest('.opt');if(o){(s.ck=s.ck||{})[+o.dataset.c]=+o.dataset.o;save();rung();ladder();return}
+  if(e.target.id==='copy'||e.target.id==='copy2'){copyText(e.target,document.getElementById(e.target.id==='copy'?'pr':'pr2').textContent);return}
+  if(e.target.id==='copycoach'){copyText(e.target,coachPrompt(R[S.cur-1],s.step||1));return}
+  if(e.target.id==='hintbtn'){const box=document.getElementById('hintbox');const open=box.hidden;box.hidden=!open;e.target.setAttribute('aria-expanded',String(open));e.target.textContent=open?'Hide hint':'Show hint for this step';return}
+  if(e.target.id==='done'){if(s.done)go(S.cur+1);else if(canDone(S.cur)){s.done=1;save();ladder();rung()}}});
+document.getElementById('reset').onclick=()=>{S=freshState();save();setSave('Saved in this browser.');go(0)};
+document.getElementById('resample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));save();setSave('Sample student loaded.');go(S.cur)};
+document.getElementById('dlprog').onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='ai-fluency-ladder-progress.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setSave('Progress downloaded as JSON.');
+};
+const ldfile=document.getElementById('ldfile');
+document.getElementById('ldprog').onclick=()=>ldfile.click();
+ldfile.onchange=async()=>{
+  const file=ldfile.files&&ldfile.files[0];ldfile.value='';if(!file)return;
+  try{
+    const d=migrateState(JSON.parse(await file.text()));
+    if(!d)throw new Error('bad');
+    S=d;
+    const c=Number(S.cur);S.cur=(c>=0&&c<=LAST&&rungUnlocked(c))?c:0;
+    save();setSave('Progress loaded from file.');go(S.cur);
+  }catch(err){setSave('Could not load that file. Choose a JSON file saved from this workbook.',true)}
+};
+load();
+const parseHash=()=>{if(location.hash==='#setup')return 0;const m=/^#(?:level|rung)-(\d)$/.exec(location.hash);return m?+m[1]:null};
+const h0=parseHash();if(h0!==null&&h0>=0&&h0<=LAST&&rungUnlocked(h0))S.cur=h0;
+addEventListener('hashchange',()=>{const n=parseHash();if(n!==null&&n!==S.cur&&n>=0&&n<=LAST&&rungUnlocked(n)){S.cur=n;ladder();rung()}});
+ladder();rung();
+}
+</script>
+</body>
+</html>
