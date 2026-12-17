@@ -26,14 +26,15 @@ h1,h2,h3{font-family:Newsreader,Palatino,Georgia,serif;font-weight:600;letter-sp
 button,input,textarea{font:inherit;color:inherit}
 a{color:var(--plum)}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--rule)}
-.brand{font-weight:600}.brand b{color:var(--plum);font-weight:600}
+.brand{font-weight:600;font-size:15.5px}
 .brand span{color:var(--muted);font-weight:400}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-.pill{border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;background:var(--paper)}
-.pill strong{color:var(--plum)}
-.app{display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,16px) 56px;max-width:920px;margin:0 auto}
-.ladder-bar{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px 20px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:12px 18px}
-.fig-mini{position:relative;width:124px;height:124px;flex:none}
+.byline{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.byline a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+.byline a:hover{color:var(--plum);border-color:var(--plum)}
+.app{display:flex;flex-direction:column;gap:20px;padding:24px max(4vw,16px) 56px;max-width:920px;margin:0 auto}
+.ladder-bar{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px 18px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:12px 18px}
+.ladder-bar[hidden]{display:none}
+.fig-mini{position:relative;width:112px;height:112px;flex:none}
 .fig-mini>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig-mini svg text{font:600 9.5px Outfit,sans-serif}
 .rail-wrap{display:flex;flex-direction:column;gap:9px;min-width:0}
@@ -208,20 +209,22 @@ label.f{display:block;font-size:14px;font-weight:500;margin:8px 0 4px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>@</b>AI fluency ladder <span>· Future of Business Sprint · pre-work</span></div>
-  <div class="pills"><span class="pill" id="xp"></span><span class="pill">Pre-work: <strong>Levels 1–4</strong></span></div>
+  <div class="brand">AI fluency ladder <span>· Future of Business Sprint</span></div>
+  <div class="byline">Designed by <a href="https://profjulien.ai" target="_blank" rel="noopener">Prof Julien Salanave</a></div>
 </header>
 <div class="app">
-  <section class="ladder-bar" aria-label="Framework progression">
+  <section class="ladder-bar" id="ladderBar" aria-label="Framework progression" hidden>
     <div class="fig-mini" id="fig" role="img" aria-label="Concentric layers around the bare model, seven stages in total"><svg id="sv"></svg></div>
     <div class="rail-wrap">
-      <div class="rail-head"><span class="rail-layer" id="railLayer"></span><span class="rail-hint">Pre-work (1–4) · Sprint &amp; after (5–Port)</span></div>
+      <div class="rail-head"><span class="rail-layer" id="railLayer"></span><span class="rail-hint" id="railProg"></span></div>
       <nav aria-label="Levels"><ol class="rail" id="ladder"></ol></nav>
     </div>
   </section>
   <main><section id="rung" aria-live="polite"></section></main>
   <footer class="foot">
     <div class="foot-left">
+      <span>Designed by <a href="https://profjulien.ai" target="_blank" rel="noopener">Prof Julien Salanave</a></span>
+      <span>·</span>
       <span id="savestate">Saved in this browser.</span>
       <button class="ghost" id="reset" type="button">Start fresh</button>
       <button class="ghost" id="resample" type="button">Try the sample student</button>
@@ -993,8 +996,7 @@ function updateSetupNav(){
 function renderSetup(){
   const rdy=S.ready||(S.ready={});
   document.getElementById('rung').innerHTML=`
-    <div class="head"><span class="chip plum">Before you start</span><span class="chip">5 min</span><span class="gains">Global setup before Level 1</span></div>
-    <h2 class="goal">What are the technical prerequisites?</h2>
+    <div><p class="stage-eyebrow">Before you start · 5 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
     <p class="concept">Confirm the two required checks in Antigravity before Level 1. Voice input is optional and highly recommended.</p>
     <div class="prereq-list">
       <div class="prereq-card ${rdy.pro?'checked':''}" id="pc-pro">
@@ -1074,24 +1076,26 @@ function updateChrome(){
 
 const LAYERS=['setup','context','memory','tools','loop','skills','agents','port'];
 function ladder(){
+  const bar=document.getElementById('ladderBar');
+  if(bar)bar.hidden=S.cur===0;
   const sDone=setupOK();
-  let h=`<li class="rail-lbl" aria-hidden="true">Pre-work</li><li><button class="rung ${sDone?'done':''} ${S.cur===0?'cur':''}" data-n="0" ${S.cur===0?'aria-current="step"':''}><span class="n">${sDone?'✓':'0'}</span><span class="t">Setup</span></button></li>`;
+  let h=`<li><button class="rung ${sDone?'done':''} ${S.cur===0?'cur':''}" data-n="0" ${S.cur===0?'aria-current="step"':''}><span class="n">${sDone?'✓':'0'}</span><span class="t">Setup</span></button></li>`;
   for(const r of R){
-    if(r.n===ACTIVE_MAX+1)h+=`<li class="rail-break" aria-hidden="true"></li><li class="rail-later-lbl" aria-hidden="true">Sprint &amp; after · preview</li>`;
+    if(r.n===ACTIVE_MAX+1)h+=`<li class="rail-break" aria-hidden="true"></li><li class="rail-later-lbl" aria-hidden="true">Sprint &amp; after</li>`;
     const s=st(r.n), later=r.n>ACTIVE_MAX, locked=!rungUnlocked(r.n);
     const cls=['rung',s.done?'done':'',S.cur===r.n?'cur':'',locked?'locked':'',later?'later-pill':''].filter(Boolean).join(' ');
     const badge=s.done?'✓':(r.n===LAST?'T':r.n);
     h+=`<li><button class="${cls}" data-n="${r.n}" ${locked?'disabled':''} ${S.cur===r.n?'aria-current="step"':''} title="${esc(later?r.name+' — '+r.when:r.name+' ('+r.mins+' min)')}"><span class="n">${badge}</span><span class="t">${r.name}</span></button></li>`;
   }
   document.getElementById('ladder').innerHTML=h;
-  const rl=document.getElementById('railLayer');
+  const rl=document.getElementById('railLayer'), rp=document.getElementById('railProg');
   if(rl){
-    if(S.cur===0)rl.textContent='Pre-work · Setup (7 layers ahead around the bare model)';
-    else if(S.cur<=ACTIVE_MAX)rl.textContent=`Pre-work · Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
-    else rl.textContent=`Upcoming preview · Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
+    if(S.cur===0)rl.textContent='Setup';
+    else if(S.cur<=ACTIVE_MAX)rl.textContent=`Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
+    else rl.textContent=`Preview · Layer ${S.cur} of 7 · ${LAYERS[S.cur]} (${R[S.cur-1].name})`;
   }
-  document.getElementById('xp').innerHTML=`<strong>${xp()}</strong> XP · ${doneTo()} of ${PRE} pre-work levels done`;
-  drawFig();
+  if(rp)rp.textContent=`${doneTo()} of ${PRE} pre-work levels done`;
+  if(S.cur>0)drawFig();
 }
 
 function levelPrereq(n,s){
