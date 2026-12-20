@@ -771,7 +771,7 @@ function renderBody(r,s,step){
         <div class="q-stack">
           <div class="q-card"><span class="q-head">Question 1</span><p class="q-text">${esc(R1_Q1)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ1')}</div>
           <div class="q-card"><span class="q-head">Question 2</span><p class="q-text">${esc(R1_Q2)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ2')}</div>
-          <div class="q-card"><span class="q-head">Question 3 · Add one of your own</span><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time an espresso machine broke or a barista called in sick before the morning rush?" aria-label="Question 3: your own question about independent coffee shop owners"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
+          <div class="q-card"><span class="q-head">Question 3</span><p class="q-text">Add a question that only a real café owner could answer through an interview.</p><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time a barista called in sick before the morning rush?" aria-label="Question 3: a question that only a real café owner could answer through an interview"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
         </div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
           <p class="sub-label">${betOK?'Prompt unlocked · ask two different models with no web search':'Add Question 3 and tap a prediction for all three questions above to unlock the prompt'}</p>
