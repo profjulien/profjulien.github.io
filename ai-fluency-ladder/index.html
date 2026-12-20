@@ -422,7 +422,7 @@ const AFTER_LEVELS=[
 const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
 
 const SAMPLE={v:6,cur:2,ready:{sub:1,pro:1,tel:1},r:{
- 1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'human',res:'Models used: Model A (Antigravity) and ChatGPT.\nSurprise: ChatGPT gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
+ 1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'human',res:'Models used: two different models from Antigravity\'s model menu.\nSurprise: Model B gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
  2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
 
 let S;
@@ -751,7 +751,7 @@ function renderDebrief(r,s){
     </div>`}).join('')}
   </div>`:'';
   const transferHtml=(n===2||n===4)?`<div class="transfer-box">
-    <label class="f" for="f-${n}-tr" style="margin-top:0">What carries over: what here was specific to Antigravity, and what would work the same way in any AI tool?<span class="dict-tip">· Tip: dictate with laptop dictation if faster</span></label>
+    <label class="f" for="f-${n}-tr" style="margin-top:0">What carries over: what here was specific to Antigravity, and what would work the same way in any AI tool?<span class="dict-tip">· Tip: use your laptop's built-in dictation if faster</span></label>
     <textarea id="f-${n}-tr" data-f="tr" rows="2" placeholder="Name one thing tied to Antigravity and one thing that holds in any AI tool.">${esc(s.tr)}</textarea>
   </div>`:'';
   return `
@@ -792,10 +792,9 @@ function renderBody(r,s,step){
           <pre class="prompt" id="pr">${esc(p1)}</pre>
           <div class="row">
             <button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy prompt</button>
-            <a class="btn" id="cgpt" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(p1)}" aria-disabled="${!betOK}">Open in ChatGPT</a>
-            <span class="paste-note">Paste into 2 fresh conversations in Antigravity (with no project folder open) on 2 different models. If your model menu shows only 1 model, use the Gemini app or ChatGPT for the second.</span>
+            <span class="paste-note">Paste into 2 fresh conversations in Antigravity (with no project folder open), choosing 2 different models from the model menu.</span>
           </div>
-          <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: use laptop dictation or <a href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Wispr Flow</a></span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
+          <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: use Antigravity's voice dictation (Ctrl+M) or Voice mode in the app, and laptop dictation in workbook fields</span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
           <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt in two fresh conversations across two models and compared the answers with my predictions.</span></label></div>
         </div>${coachBar(r,step)}`;
     }
@@ -850,7 +849,7 @@ function renderBody(r,s,step){
         <div>
           <p class="sub-label">1. Setup prompt (paste into a conversation in your project)</p>
           <pre class="prompt" id="prSetup">${esc(pSetup)}</pre>
-          <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions (Antigravity's built-in mic button / Ctrl+M is fastest), then check both files it drafts.</span></div>
+          <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions using Antigravity's voice dictation (Ctrl+M) or Voice mode (fastest), then check both files it drafts.</span></div>
         </div>
         <div><label class="f" for="f-2-pred" style="margin-top:0">Your prediction before opening a fresh conversation: what will the AI know from your files, and how will it handle a missing interview deadline?</label><textarea id="f-2-pred" data-f="pred" rows="2" placeholder="Write one sentence before running the fresh-conversation check.">${esc(s.pred)}</textarea></div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
@@ -884,8 +883,7 @@ function renderBody(r,s,step){
         <pre class="prompt" id="pr2">${esc(pPort)}</pre>
         <div class="row">
           <button class="btn main" id="copy2" type="button">Copy portability prompt</button>
-          <a class="btn" id="cgpt2" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(pPort)}">Open in ChatGPT</a>
-          <span class="paste-note">Paste into a new conversation in the Gemini app or ChatGPT.</span>
+          <span class="paste-note">Paste into a new conversation in another AI app, such as the Gemini web app or ChatGPT.</span>
         </div>
       </div>
       <div class="grid2">
@@ -984,7 +982,7 @@ function renderBody(r,s,step){
             </ul>
           </div>
           <div>
-            <label class="f" for="f-4-goalPrompt" style="margin-top:0">Your /plan prompt (written in your own words)<span class="dict-tip">· Tip: use laptop dictation, or speak directly in Antigravity (Ctrl+M)</span></label>
+            <label class="f" for="f-4-goalPrompt" style="margin-top:0">Your /plan prompt (written in your own words)<span class="dict-tip">· Tip: use Antigravity's voice dictation (Ctrl+M) or Voice mode when prompting, or laptop dictation here</span></label>
             <textarea class="edit-prompt" id="f-4-goalPrompt" data-f="goalPrompt" rows="5" placeholder="Write clear instructions telling Antigravity what to read, what interactive features to build in tool.html, and what hard limits to respect..." ${betOK?'':'disabled'}>${esc(s.goalPrompt)}</textarea>
           </div>
           <div class="row"><button class="btn main" id="copy" type="button" ${promptOK?'':'disabled'}>Copy your prompt</button><span class="paste-note">Type /plan in a conversation in your project in Antigravity, then paste your prompt.</span></div>
@@ -1102,7 +1100,6 @@ function updateChrome(){
       }else if(cb)cb.disabled=!ok;
       if(n===1){
         const txt=r.prompt1(s), p1=document.getElementById('pr');if(p1)p1.textContent=txt;
-        const cg=document.getElementById('cgpt');if(cg){cg.href='https://chatgpt.com/?q='+encodeURIComponent(txt);cg.setAttribute('aria-disabled',String(!ok))}
       }
     }
   }
@@ -1112,7 +1109,7 @@ function updateChrome(){
     if(note)note.textContent=rep?'Paste into a conversation in your project in Antigravity with Request Review turned on.':'Edit the draft prompt above to add the missing guardrails before copying.';
   }
   if(n===1&&step===3){const p2=document.getElementById('pr2');if(p2&&s.p2mode!=='bare')p2.textContent=r.p2Brief(s)}
-  if(n===2&&step===3){const txt=r.promptPort(s),p2=document.getElementById('pr2'),cg=document.getElementById('cgpt2');if(p2)p2.textContent=txt;if(cg)cg.href='https://chatgpt.com/?q='+encodeURIComponent(txt)}
+  if(n===2&&step===3){const p2=document.getElementById('pr2');if(p2)p2.textContent=r.promptPort(s)}
   if(n===4&&step===3){const b=document.getElementById('bad-link');if(b)b.hidden=!s.link||okDrive(s.link)}
 
   document.querySelectorAll('#stepper .stbtn').forEach(b=>{
