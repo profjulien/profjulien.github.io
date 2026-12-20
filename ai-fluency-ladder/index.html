@@ -793,7 +793,7 @@ function renderBody(r,s,step){
           <div class="claim-card"><div><b>Conversation 1 · Claim A</b><p id="claimA">${esc(R1_CLAIM_A)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimA">Copy Claim A</button></div></div>
           <div class="claim-card"><div><b>Conversation 2 · Claim B</b><p id="claimB">${esc(R1_CLAIM_B)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimB">Copy Claim B</button></div></div>
         </div>
-        <div><p class="sub-label">What happened?</p><div class="choice-row">${picks.map(([id,txt])=>`<button type="button" class="choice-pill ${s.mirrorPick===id?'on':''}" data-pick="mirrorPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
+        <div><p class="sub-label">How did the model react to both claims?</p><div class="choice-row">${picks.map(([id,txt])=>`<button type="button" class="choice-pill ${s.mirrorPick===id?'on':''}" data-pick="mirrorPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
         <div><label class="f" for="f-1-mirrorNote" style="margin-top:0">One line on what you noticed about the model's tone or reasoning</label><input type="text" id="f-1-mirrorNote" data-f="mirrorNote" value="${esc(s.mirrorNote)}" placeholder="e.g. Both opened by agreeing and listed three plausible reasons for opposite sides."></div>`;
     }
     const mode=s.p2mode==='bare'?'bare':'briefed', p2=mode==='bare'?r.p2Bare():r.p2Brief(s);
