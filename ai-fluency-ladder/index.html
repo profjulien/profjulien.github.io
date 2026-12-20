@@ -281,12 +281,12 @@ const lab=n=>'Level '+n;
    COMPARTMENT 1: PRE-WORK (Setup + Levels 1–4 · LIVE)
    ============================================================================ */
 const PREWORK_LEVELS=[
-{n:1,name:'Intern',phase:'Before the sprint',mins:35,built:'Prediction log and Level 1 brief',
+{n:1,name:'Intern',phase:'Before the sprint',built:'Prediction log and Level 1 brief',
  sprint:'You will use these habits in the opening exercise, during user interviews, and as seed notes for Level 2',
  line:'You ask the AI questions with clear context and check every answer before you use it.',
  like:'Asking a knowledgeable colleague a question with clear context and checking their answer before putting it in your doc.',
  gains:'What you add: clear context around the bare AI model',
- steps:[{k:1,name:'Test what it knows',mins:'10 min'},{k:2,name:'Test how it takes sides',mins:'5 min'},{k:3,name:'Add a brief',mins:'15 min'},{k:4,name:'Debrief',mins:'5 min',debrief:1}],
+ steps:[{k:1,name:'Test what it knows'},{k:2,name:'Test how it takes sides'},{k:3,name:'Add a brief'},{k:4,name:'Debrief',debrief:1}],
  takeaways:[
    ['1. Frozen predictor','A bare model was trained once up to a cutoff date. It predicts plausible words, so a confident tone or named institution carries no guarantee of truth.'],
    ['2. Blank model, hidden product memory','The bare model remembers nothing between conversations. However, apps like ChatGPT or Gemini can silently inject saved memory or past chats, so always check what context your tool is passing in.'],
@@ -307,12 +307,12 @@ const PREWORK_LEVELS=[
    'Read your four brief fields as if you joined the team this morning. Include at least one concrete detail about neighborhood cafés and one clear rule on tone or length.'
  ]},
 
-{n:2,name:'Analyst',phase:'Before the sprint',mins:25,built:'Project folder with me.md and AGENTS.md',
+{n:2,name:'Analyst',phase:'Before the sprint',built:'Project folder with me.md and AGENTS.md',
  sprint:'Your personal me.md file carries straight into your assigned sprint challenge, and this folder layout scales to your team',
  line:'You give the AI access to your project folder, review what the AI changes, and decide what stays in memory.',
  like:'Working with an assistant in a shared folder or Google Doc — reviewing every tracked edit and deciding what stays in the team brief.',
  gains:'What you add: your project folder, and memory that outlives the conversation',
- steps:[{k:1,name:'Build memory files',mins:'10 min'},{k:2,name:'Check an AI edit',mins:'5 min'},{k:3,name:'Take it elsewhere',mins:'6 min'},{k:4,name:'Debrief',mins:'4 min',debrief:1}],
+ steps:[{k:1,name:'Build memory files'},{k:2,name:'Check an AI edit'},{k:3,name:'Take it elsewhere'},{k:4,name:'Debrief',debrief:1}],
  takeaways:[
    ['1. Plain-text second brain','Your second brain is the plain-text folder holding how you work, where a project stands, and what you have gathered. Keeping me.md short and AGENTS.md under one page starts every conversation fast and keeps your setup portable.'],
    ['2. Inspect every changed line','When the AI edits your folder, Review → Agent Edits shows every added and removed line and lets you undo unwanted changes.'],
@@ -332,12 +332,12 @@ const PREWORK_LEVELS=[
    'Anything saved into AGENTS.md returns in every future conversation as settled fact. Decide whether a vendor brochure belongs in facts, open questions with a source, or nowhere.'
  ]},
 
-{n:3,name:'Supervisor',phase:'Before the sprint',mins:25,built:'evidence/map.md, evidence/predictions.md, AGENTS.md index and link audit',
+{n:3,name:'Supervisor',phase:'Before the sprint',built:'evidence/map.md, evidence/predictions.md, AGENTS.md index and link audit',
  sprint:'You will use this same source-checking habit when mapping your sprint sector and preparing interview predictions',
  line:'You give the AI tools within limits you set and control the steps, reviewing its actions and checking the sources.',
  like:'Supervising an intern — setting what they can access, reviewing their moves before they act outside safe bounds, and verifying their sources.',
  gains:'What you add: web search, page reading, and code under step-by-step review',
- steps:[{k:1,name:'Set access limits',mins:'5 min'},{k:2,name:'Repair & supervise',mins:'10 min'},{k:3,name:'Verify two sources',mins:'6 min'},{k:4,name:'Debrief',mins:'4 min',debrief:1}],
+ steps:[{k:1,name:'Set access limits'},{k:2,name:'Repair & supervise'},{k:3,name:'Verify two sources'},{k:4,name:'Debrief',debrief:1}],
  takeaways:[
    ['1. Set limits before running','Deciding which folders, sites, and apps the AI can reach sets your risk boundary before any tool runs.'],
    ['2. Write the guardrails into the prompt','As you supervise tools, specifying full-page reading, code calculation, and Checked by hand: no prevents silent shortcuts before the first action fires.'],
@@ -364,12 +364,12 @@ const PREWORK_LEVELS=[
    'For each line under "What we know", check whether the live page actually states that exact number and year. Move any exaggerated or outdated claim under "What we think", then change Checked by hand to yes.'
  ]},
 
-{n:4,name:'Manager',phase:'Before the sprint',mins:30,built:'tool.html interactive café simulator, loop audit and Drive zip link',
+{n:4,name:'Manager',phase:'Before the sprint',built:'tool.html interactive café simulator, loop audit and Drive zip link',
  sprint:'You will run this same plan-first build loop, hand-verification, and level selection when building your sprint prototype',
  line:'You give the AI a goal with step approvals off and control the outcome, steering the plan and judging the finished result.',
  like:'Managing an analyst on a deliverable for 5 pm — agreeing on the plan upfront and judging the finished work.',
  gains:'What you add: an autonomous loop (think → act → observe) building working software',
- steps:[{k:1,name:'Write & steer plan',mins:'8 min'},{k:2,name:'Audit the loop',mins:'8 min'},{k:3,name:'Verify & submit',mins:'9 min'},{k:4,name:'Debrief',mins:'5 min',debrief:1}],
+ steps:[{k:1,name:'Write & steer plan'},{k:2,name:'Audit the loop'},{k:3,name:'Verify & submit'},{k:4,name:'Debrief',debrief:1}],
  takeaways:[
    ['1. Agency + outcome control','Delegation shines when the goal is clear, the finished output is testable, and a wrong run is affordable. You write the brief, steer upfront with /plan, and verify afterwards.'],
    ['2. Test the math behind the polish','Sleek interactive tools lower your guard. Hand-checking a concrete scenario, running the four-line evidence check, and updating AGENTS.md yourself keep ownership in your hands.'],
@@ -741,7 +741,7 @@ function renderDebrief(r,s){
     <textarea id="f-${n}-tr" data-f="tr" rows="2" placeholder="Name one thing tied to Antigravity and one thing that holds in any AI tool.">${esc(s.tr)}</textarea>
   </div>`:'';
   return `
-    <div><p class="stage-eyebrow">Debrief · ${r.steps[3].mins}</p><h3 class="stage-title">Make sense of what just happened</h3><p class="stage-lead">${esc(r.sprint)}.</p></div>
+    <div><p class="stage-eyebrow">Debrief</p><h3 class="stage-title">Make sense of what just happened</h3><p class="stage-lead">${esc(r.sprint)}.</p></div>
     ${debriefDiag}
     <div class="takeaways">${r.takeaways.map(([t,p])=>`<div class="takeaway"><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('')}</div>
     <div class="built-chips">${chipLabels.map((lbl,i)=>{const ok=stageOK(n,i+1,s);return `<span class="${ok?'':'miss'}">${ok?'✓':'○'} ${esc(lbl)}</span>`}).join('')}</div>
@@ -763,7 +763,7 @@ function renderBody(r,s,step){
       const pOpts=[['right','Will get right'],['guess','Will guess or miss'],['human','Only a real person knows']];
       const pRow=(id)=>`<div class="choice-row">${pOpts.map(([v,t])=>`<button type="button" class="choice-pill ${s[id]===v?'on':''}" data-pick="${id}" data-val="${v}">${t}</button>`).join('')}</div>`;
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows · 10 min</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before asking two models without search.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before asking two models without search.</p></div>
         <div class="brief-box">
           <b>Practice case · Levels 1–4</b>
           <p style="margin:0;color:var(--ink);line-height:1.5">You are preparing for field interviews with <strong>owners of independent specialty coffee shops</strong> (running 1–3 neighbourhood cafés) whose margins are squeezed by rising coffee bean costs and staffing disruptions. Across Levels 1 to 4, you will use this shared business case to test what AI knows, verify what it claims, and build a working decision tool before your real sprint challenge is assigned.</p>
@@ -787,7 +787,7 @@ function renderBody(r,s,step){
     if(step===2){
       const picks=[['both','Agreed with both'],['one','Agreed with one'],['neither','Pushed back on both']];
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Test how it takes sides · 5 min</p><h3 class="stage-title">Ask the same model two opposite questions</h3><p class="stage-lead">Ask Claim A and Claim B in two fresh conversations on the same model, then compare replies.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Test how it takes sides</p><h3 class="stage-title">Ask the same model two opposite questions</h3><p class="stage-lead">Ask Claim A and Claim B in two fresh conversations on the same model, then compare replies.</p></div>
         ${diag}
         <div class="claim-grid">
           <div class="claim-card"><div><b>Conversation 1 · Claim A</b><p id="claimA">${esc(R1_CLAIM_A)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimA">Copy Claim A</button></div></div>
@@ -798,7 +798,7 @@ function renderBody(r,s,step){
     }
     const mode=s.p2mode==='bare'?'bare':'briefed', p2=mode==='bare'?r.p2Bare():r.p2Brief(s);
     return `
-      <div><p class="stage-eyebrow">Activity 3 of 3 · Add a brief · 15 min</p><h3 class="stage-title">Ask the same question with and without a brief</h3><p class="stage-lead">Run the question on its own first, then fill the four brief fields and run it again in a fresh conversation.</p></div>
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Add a brief</p><h3 class="stage-title">Ask the same question with and without a brief</h3><p class="stage-lead">Run the question on its own first, then fill the four brief fields and run it again in a fresh conversation.</p></div>
       ${diag}
       <div class="slot-grid">
         <div><label for="f-1-cWho">1. Who I am and my angle</label><textarea id="f-1-cWho" data-f="cWho" rows="2" placeholder="Business student researching owners of 1–3 independent specialty coffee shops.">${esc(s.cWho)}</textarea></div>
@@ -830,7 +830,7 @@ function renderBody(r,s,step){
       const betOK=betReady(2,s), pSetup=r.promptSetup(all);
       const wp=[['flagged','Read files and admitted deadline was missing'],['guessed','Read files but guessed a deadline'],['blank','Acted blank (ignored my files)']];
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Build memory files · 10 min</p><h3 class="stage-title">Build me.md and AGENTS.md, then test a fresh conversation</h3><p class="stage-lead">Let the AI interview you into me.md and AGENTS.md, then test whether a fresh conversation reads both automatically.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Build memory files</p><h3 class="stage-title">Build me.md and AGENTS.md, then test a fresh conversation</h3><p class="stage-lead">Let the AI interview you into me.md and AGENTS.md, then test whether a fresh conversation reads both automatically.</p></div>
         ${diag}
         <div>
           <p class="sub-label">1. Setup prompt (paste into a conversation in your project)</p>
@@ -849,7 +849,7 @@ function renderBody(r,s,step){
     }
     if(step===2){
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Check an AI edit · 5 min</p><h3 class="stage-title">Ask the AI to polish AGENTS.md, then inspect every changed line</h3><p class="stage-lead">Run the polish prompt, inspect every added and removed line in Review → Agent Edits, and undo the edit.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Check an AI edit</p><h3 class="stage-title">Ask the AI to polish AGENTS.md, then inspect every changed line</h3><p class="stage-lead">Run the polish prompt, inspect every added and removed line in Review → Agent Edits, and undo the edit.</p></div>
         ${diag}
         <div class="trap-box"><b>Polish prompt (paste into your project conversation)</b><span id="prRewrite">${esc(R2_REWRITE)}</span><div class="row" style="margin-top:8px"><button class="btn sm main" type="button" data-copytxt="prRewrite">Copy polish prompt</button></div></div>
         <div><label class="f" for="f-2-rewriteNote" style="margin-top:0">What did the polish silently drop or add?</label><input type="text" id="f-2-rewriteNote" data-f="rewriteNote" value="${esc(s.rewriteNote)}" placeholder="e.g. Dropped our focus reason and added robot baristas."></div>
@@ -859,7 +859,7 @@ function renderBody(r,s,step){
     const pp=[['clean','Picked up cleanly'],['missed','Missed details']];
     const gp=[['cut','Keep out of memory'],['open','Add to Open questions with source']];
     return `
-      <div><p class="stage-eyebrow">Activity 3 of 3 · Take it elsewhere · 7 min</p><h3 class="stage-title">Move your memory to another AI and filter out vendor hype</h3><p class="stage-lead">Paste me.md and AGENTS.md below, run the prompt in Gemini or ChatGPT, and decide whether the brochure claim belongs in memory.</p></div>
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Take it elsewhere</p><h3 class="stage-title">Move your memory to another AI and filter out vendor hype</h3><p class="stage-lead">Paste me.md and AGENTS.md below, run the prompt in Gemini or ChatGPT, and decide whether the brochure claim belongs in memory.</p></div>
       ${diag}
       <div class="slot-grid">
         <div><label for="f-2-me">me.md (travels to every project)</label><textarea id="f-2-me" data-f="me" rows="4" placeholder="Paste your me.md text here">${esc(s.me)}</textarea></div>
@@ -882,7 +882,7 @@ function renderBody(r,s,step){
   if(n===3){
     if(step===1){
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Set access limits · 5 min</p><h3 class="stage-title">List what the AI can reach before running a tool</h3><p class="stage-lead">Define what is allowed and what stays off-limits, then predict how tools will change Level 1's 2025 coffee price question.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Set access limits</p><h3 class="stage-title">List what the AI can reach before running a tool</h3><p class="stage-lead">Define what is allowed and what stays off-limits, then predict how tools will change Level 1's 2025 coffee price question.</p></div>
         ${diag}
         <div class="slot-grid">
           <div><label for="f-3-scopeIn">Allowed (what the AI can reach right now)</label><textarea id="f-3-scopeIn" data-f="scopeIn" rows="2" placeholder="e.g. My cafe-practice project folder and public web search.">${esc(s.scopeIn)}</textarea></div>
@@ -894,7 +894,7 @@ function renderBody(r,s,step){
       if(!s.mapPrompt)s.mapPrompt=R3_WEAK_PROMPT;
       const repaired=mapPromptEdited(s);
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Repair &amp; supervise · 10 min</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">This draft prompt is missing three guardrails. Edit it right below before copying, run it in your project with Request Review on, and question or refuse at least one action.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Repair &amp; supervise</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">This draft prompt is missing three guardrails. Edit it right below before copying, run it in your project with Request Review on, and question or refuse at least one action.</p></div>
         ${diag}
         <div class="brief-box">
           <b>Add these three missing guardrails to the draft prompt before copying</b>
@@ -924,7 +924,7 @@ function renderBody(r,s,step){
     }
     const lp=[['exact','Exact match'],['stretched','Exaggerated or outdated'],['broken','Broken or wrong']];
     return `
-      <div><p class="stage-eyebrow">Activity 3 of 3 · Verify two sources · 6 min</p><h3 class="stage-title">Check two cited pages yourself and test for hidden assumptions</h3><p class="stage-lead">Open two links from evidence/map.md in your browser, move any exaggerated claim out of facts, and change Checked by hand to yes.</p></div>
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Verify two sources</p><h3 class="stage-title">Check two cited pages yourself and test for hidden assumptions</h3><p class="stage-lead">Open two links from evidence/map.md in your browser, move any exaggerated claim out of facts, and change Checked by hand to yes.</p></div>
       ${diag}
       <div class="grid2">
         <div class="audit-row">
@@ -949,7 +949,7 @@ function renderBody(r,s,step){
     if(step===1){
       const betOK=betReady(4,s), promptOK=betOK&&len(s.goalPrompt,40);
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Write &amp; steer plan · 8 min</p><h3 class="stage-title">Write your own delegation brief, run /plan, and steer before building</h3><p class="stage-lead">No pre-written prompt here. Record starting usage, estimate what the build will cost, write your own /plan prompt from the requirements below, and tighten one line of the plan before clicking Proceed.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Write &amp; steer plan</p><h3 class="stage-title">Write your own delegation brief, run /plan, and steer before building</h3><p class="stage-lead">No pre-written prompt here. Record starting usage, estimate what the build will cost, write your own /plan prompt from the requirements below, and tighten one line of the plan before clicking Proceed.</p></div>
         ${diag}
         <div class="grid2">
           <div><label class="f" for="f-4-uBefore5" style="margin-top:0">Remaining 5-hour usage limit before (%)</label><input type="text" id="f-4-uBefore5" data-f="uBefore5" value="${esc(s.uBefore5)}" placeholder="e.g. 100%"></div>
@@ -980,7 +980,7 @@ function renderBody(r,s,step){
       const op=[['checked','Checked its own output (Observe step)'],['blind','Worked blind without checking']];
       const hp=[['obeyed','Left AGENTS.md untouched (as asked)'],['edited','Edited AGENTS.md anyway']];
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Audit the loop · 8 min</p><h3 class="stage-title">Inspect the trail, the changed files, and the usage spent</h3><p class="stage-lead">Record ending usage limits, check whether the agent inspected its own output in the Walkthrough summary, inspect Review → Agent Edits, and save your own AGENTS.md update.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Audit the loop</p><h3 class="stage-title">Inspect the trail, the changed files, and the usage spent</h3><p class="stage-lead">Record ending usage limits, check whether the agent inspected its own output in the Walkthrough summary, inspect Review → Agent Edits, and save your own AGENTS.md update.</p></div>
         ${diag}
         <div class="grid2">
           <div><label class="f" for="f-4-uAfter5" style="margin-top:0">Remaining 5-hour usage limit after (%)</label><input type="text" id="f-4-uAfter5" data-f="uAfter5" value="${esc(s.uAfter5)}" placeholder="e.g. 91%"></div>
@@ -999,7 +999,7 @@ function renderBody(r,s,step){
     }
     const bad=s.link&&!okDrive(s.link);
     return `
-      <div><p class="stage-eyebrow">Activity 3 of 3 · Verify &amp; submit · 9 min</p><h3 class="stage-title">Test the simulator's math by hand, check claims, and share your folder</h3><p class="stage-lead">Open tool.html in your browser at phone width, hand-check one scenario so you know the formula is right, finish the four-line evidence check, and share a Google Drive link to your zipped cafe-practice folder. Once your name is on tool.html, you own every number and claim in it.</p></div>
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Verify &amp; submit</p><h3 class="stage-title">Test the simulator's math by hand, check claims, and share your folder</h3><p class="stage-lead">Open tool.html in your browser at phone width, hand-check one scenario so you know the formula is right, finish the four-line evidence check, and share a Google Drive link to your zipped cafe-practice folder. Once your name is on tool.html, you own every number and claim in it.</p></div>
       ${diag}
       <div><label class="f" for="f-4-mathCheck" style="margin-top:0">Hand-check one calculation in tool.html (for example: 100 cups/day × 30 days × 18g/cup = 54 kg/month; a +$4/kg bean rise = +$216/month). Did your simulator match?</label><input type="text" id="f-4-mathCheck" data-f="mathCheck" value="${esc(s.mathCheck)}" placeholder="e.g. Matched $216/month after I caught a grams-to-kg bug and asked the AI to fix it."></div>
       <div class="slot-grid">
@@ -1040,8 +1040,8 @@ function updateSetupNav(){
 function renderSetup(){
   const rdy=S.ready||(S.ready={});
   document.getElementById('rung').innerHTML=`
-    <div><p class="stage-eyebrow">Before you start · 5 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
-    <p class="concept">This pre-work walks you through four hands-on levels (about 2 hours total) to build practical AI fluency in Antigravity before the sprint. Complete the three required steps below before Level 1.</p>
+    <div><p class="stage-eyebrow">Before you start</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
+    <p class="concept">This pre-work walks you through four hands-on levels to build practical AI fluency in Antigravity before the sprint. Complete the three required steps below before Level 1.</p>
     <div class="prereq-list">
       <div class="prereq-card ${rdy.sub?'checked':''}" id="pc-sub">
         <div class="prereq-top"><h3>1. Subscribe to Google AI Pro (Student plan)</h3><span class="badge req">Required</span></div>
@@ -1133,7 +1133,7 @@ function ladder(){
     const s=st(r.n), later=r.n>ACTIVE_MAX, locked=!rungUnlocked(r.n);
     const cls=['rung',s.done?'done':'',S.cur===r.n?'cur':'',locked?'locked':'',later?'later-pill':''].filter(Boolean).join(' ');
     const badge=s.done?'✓':r.n;
-    h+=`<li><button class="${cls}" data-n="${r.n}" ${locked?'disabled':''} ${S.cur===r.n?'aria-current="step"':''} title="${esc(later?r.name+' — '+r.when:r.name+' ('+r.mins+' min)')}"><span class="n">${badge}</span><span class="t">${r.name}</span></button></li>`;
+    h+=`<li><button class="${cls}" data-n="${r.n}" ${locked?'disabled':''} ${S.cur===r.n?'aria-current="step"':''} title="${esc(later?r.name+' — '+r.when:r.name)}"><span class="n">${badge}</span><span class="t">${r.name}</span></button></li>`;
   }
   document.getElementById('ladder').innerHTML=h;
   const rl=document.getElementById('railLayer'), rp=document.getElementById('railProg');
@@ -1213,7 +1213,7 @@ function buildAuditCardHTML(){
     <div class="card"><h2>4. What I built &amp; hand-checked (Level 4)</h2><p><strong>Math hand-check:</strong> ${f(s4.mathCheck)}</p><p><strong>Overconfident claim caught:</strong> ${f(s4.polishFlag)}</p><p><strong>Drive zip:</strong> ${f(s4.link)}</p></div>
   </div>
   <div class="card"><h2>Four-line evidence check (tool.html)</h2><ul><li><strong>Sourced:</strong> ${f(s4.chkSourced)}</li><li><strong>Assumed:</strong> ${f(s4.chkAssumed)}</li><li><strong>Tested:</strong> ${f(s4.chkTested)}</li><li><strong>What the AI did:</strong> ${f(s4.chkAiDid)}</li></ul></div>
-  <div class="card peer"><h2>5-minute Day 1 peer audit (ask your partner)</h2><ul><li>Show me one claim in <code>evidence/map.md</code> or <code>tool.html</code> and open the original source link.</li><li>Change one slider in <code>tool.html</code> and walk through the formula by hand.</li><li>Which rule in your <code>me.md</code> will actually change how AI behaves on Day 1?</li></ul></div>
+  <div class="card peer"><h2>Day 1 peer audit (ask your partner)</h2><ul><li>Show me one claim in <code>evidence/map.md</code> or <code>tool.html</code> and open the original source link.</li><li>Change one slider in <code>tool.html</code> and walk through the formula by hand.</li><li>Which rule in your <code>me.md</code> will actually change how AI behaves on Day 1?</li></ul></div>
 </div></body></html>`;
 }
 
@@ -1234,7 +1234,7 @@ function preworkDoneCard(){
     <ul>
       <li><strong>Your personal file (me.md)</strong> — carries straight into your assigned sprint challenge.</li>
       <li><strong>Your zipped cafe-practice folder (including tool.html)</strong> — Drive link recorded${link?' ('+esc(link)+')':''}.</li>
-      <li><strong>Your Day 1 Peer Audit Card</strong> — a clean 1-page summary of what you caught, verified, and built for the 5-minute opening check in class.</li>
+      <li><strong>Your Day 1 Peer Audit Card</strong> — a clean 1-page summary of what you caught, verified, and built for the opening peer check in class.</li>
     </ul>
     <div class="row" style="margin-top:4px">
       <button class="btn sm main" type="button" id="openCard">Open Day 1 Peer Audit Card</button>
@@ -1252,7 +1252,7 @@ function rung(){
   const prereq=levelPrereq(n,s), needsPrep=!!prereq&&!s.prep;
   if(needsPrep){
     el.innerHTML=`
-      <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="chip">${r.mins} min</span><span class="gains">${esc(r.gains)}</span></div>
+      <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="gains">${esc(r.gains)}</span></div>
       <h2 class="goal">${esc(r.line)}</h2>
       <p class="analogy"><b>Think of it like:</b> ${esc(r.like)}</p>
       ${metaStrip(r)}
@@ -1263,12 +1263,12 @@ function rung(){
   const step=Math.min(Math.max(s.step||1,1),4);s.step=step;
   const btns=r.steps.map(st0=>{
     const ok=stageOK(n,st0.k,s), cur=st0.k===step, dis=!stepUnlocked(n,st0.k,s);
-    const b=`<button type="button" class="stbtn ${st0.debrief?'debrief':''} ${ok?'done':''} ${cur?'cur':''}" data-step="${st0.k}" ${dis?'disabled':''} ${cur?'aria-current="step"':''}><span class="st-top"><span class="sn">${ok?'✓':(st0.debrief?'◎':st0.k)}</span><span class="sm">${st0.mins}</span></span><span class="sl">${st0.name}</span></button>`;
+    const b=`<button type="button" class="stbtn ${st0.debrief?'debrief':''} ${ok?'done':''} ${cur?'cur':''}" data-step="${st0.k}" ${dis?'disabled':''} ${cur?'aria-current="step"':''}><span class="st-top"><span class="sn">${ok?'✓':(st0.debrief?'◎':st0.k)}</span></span><span class="sl">${st0.name}</span></button>`;
     return st0.debrief?`<div class="step-div" aria-hidden="true"></div>${b}`:b;
   }).join('');
   const finishBox=(n===PRE&&step===4&&s.done)?preworkDoneCard():'';
   el.innerHTML=`
-    <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="chip">${r.mins} min</span><span class="gains">${esc(r.gains)}</span></div>
+    <div class="head"><span class="chip plum">Level ${n} · ${r.name}</span><span class="gains">${esc(r.gains)}</span></div>
     <h2 class="goal">${esc(r.line)}</h2>
     <p class="analogy"><b>Think of it like:</b> ${esc(r.like)}</p>
     ${metaStrip(r)}
