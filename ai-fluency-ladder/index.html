@@ -421,7 +421,7 @@ const AFTER_LEVELS=[
 
 const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
 
-const SAMPLE={v:6,cur:2,ready:{pro:1,tel:1,voice:1},r:{
+const SAMPLE={v:6,cur:2,ready:{pro:1,tel:1},r:{
  1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'human',res:'Models used: Model A (Antigravity) and ChatGPT.\nSurprise: ChatGPT gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
  2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
 
@@ -765,7 +765,7 @@ function renderDebrief(r,s){
     </div>`}).join('')}
   </div>`:'';
   const transferHtml=(n===2||n===4)?`<div class="transfer-box">
-    <label class="f" for="f-${n}-tr" style="margin-top:0">What carries over: what here was specific to Antigravity, and what would work the same way in any AI tool?<span class="dict-tip">· Speak it with voice input if faster</span></label>
+    <label class="f" for="f-${n}-tr" style="margin-top:0">What carries over: what here was specific to Antigravity, and what would work the same way in any AI tool?<span class="dict-tip">· Tip: dictate with laptop dictation if faster</span></label>
     <textarea id="f-${n}-tr" data-f="tr" rows="2" placeholder="Name one thing tied to Antigravity and one thing that holds in any AI tool.">${esc(s.tr)}</textarea>
   </div>`:'';
   return `
@@ -806,7 +806,7 @@ function renderBody(r,s,step){
             <a class="btn" id="cgpt" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(p1)}" aria-disabled="${!betOK}">Open in ChatGPT</a>
             <span class="paste-note">Paste into 2 fresh conversations in Antigravity (with no project folder open) on 2 different models. If your model menu shows only 1 model, use the Gemini app or ChatGPT for the second.</span>
           </div>
-          <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: dictate with <a href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Wispr Flow</a> or voice input</span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
+          <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: use laptop dictation or <a href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Wispr Flow</a></span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
           <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt in two fresh conversations across two models and compared the answers with my predictions.</span></label></div>
         </div>${coachBar(r,step)}`;
     }
@@ -861,7 +861,7 @@ function renderBody(r,s,step){
         <div>
           <p class="sub-label">1. Setup prompt (paste into a conversation in your project)</p>
           <pre class="prompt" id="prSetup">${esc(pSetup)}</pre>
-          <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions (voice input is fastest), then check both files it drafts.</span></div>
+          <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions (Antigravity's built-in mic button / Ctrl+M is fastest), then check both files it drafts.</span></div>
         </div>
         <div><label class="f" for="f-2-pred" style="margin-top:0">Your prediction before opening a fresh conversation: what will the AI know from your files, and how will it handle a missing interview deadline?</label><textarea id="f-2-pred" data-f="pred" rows="2" placeholder="Write one sentence before running the fresh-conversation check.">${esc(s.pred)}</textarea></div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
@@ -995,7 +995,7 @@ function renderBody(r,s,step){
             </ul>
           </div>
           <div>
-            <label class="f" for="f-4-goalPrompt" style="margin-top:0">Your /plan prompt (written in your own words)<span class="dict-tip">· Tip: dictate with voice input</span></label>
+            <label class="f" for="f-4-goalPrompt" style="margin-top:0">Your /plan prompt (written in your own words)<span class="dict-tip">· Tip: use laptop dictation, or speak directly in Antigravity (Ctrl+M)</span></label>
             <textarea class="edit-prompt" id="f-4-goalPrompt" data-f="goalPrompt" rows="5" placeholder="Write clear instructions telling Antigravity what to read, what interactive features to build in tool.html, and what hard limits to respect..." ${betOK?'':'disabled'}>${esc(s.goalPrompt)}</textarea>
           </div>
           <div class="row"><button class="btn main" id="copy" type="button" ${promptOK?'':'disabled'}>Copy your prompt</button><span class="paste-note">Type /plan in a conversation in your project in Antigravity, then paste your prompt.</span></div>
@@ -1054,18 +1054,18 @@ function metaStrip(r){
 
 function updateSetupNav(){
   const rdy=S.ready||(S.ready={}), ok=setupOK();
-  ['pro','tel','voice'].forEach(id=>{const c=document.getElementById('pc-'+id);if(c)c.classList.toggle('checked',!!rdy[id])});
+  ['pro','tel'].forEach(id=>{const c=document.getElementById('pc-'+id);if(c)c.classList.toggle('checked',!!rdy[id])});
   const nav=document.getElementById('stageNav');if(!nav)return;
   const miss=[];if(!rdy.pro)miss.push('Google AI Pro active in Settings → Account');if(!rdy.tel)miss.push('Enable telemetry switched off');
-  const msg=ok?(rdy.voice?'All technical prerequisites are ready.':'Required checks are ready. Voice input is still unchecked and is highly recommended before you begin.'):'Still needed before Level 1: '+miss.join(' and ')+'.';
+  const msg=ok?'Both technical prerequisites are ready.':'Still needed before Level 1: '+miss.join(' and ')+'.';
   nav.innerHTML=`<span class="status ${ok?'ok':''}">${msg}</span><div class="actions"><button class="btn plum" type="button" id="startR1" ${ok?'':'disabled'}>Start Level 1: Intern →</button></div>`;
 }
 
 function renderSetup(){
   const rdy=S.ready||(S.ready={});
   document.getElementById('rung').innerHTML=`
-    <div><p class="stage-eyebrow">Before you start · 5 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
-    <p class="concept">This pre-work walks you through four hands-on levels (about 2 hours total) to build practical AI fluency in Antigravity before the sprint. First, confirm the two required settings below; voice input is optional and highly recommended.</p>
+    <div><p class="stage-eyebrow">Before you start · 2 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
+    <p class="concept">This pre-work walks you through four hands-on levels (about 2 hours total) to build practical AI fluency in Antigravity before the sprint. First, confirm the two required settings below.</p>
     <div class="prereq-list">
       <div class="prereq-card ${rdy.pro?'checked':''}" id="pc-pro">
         <div class="prereq-top"><h3>1. Antigravity with Google AI Pro</h3><span class="badge req">Required</span></div>
@@ -1077,17 +1077,8 @@ function renderSetup(){
         <p>In <strong>Settings → Account</strong>, switch <strong>Enable telemetry</strong> off so your conversations are not shared for analytics or model training. Data rule: <strong>${esc(DATA_RULE)}</strong></p>
         <label class="prereq-check"><input type="checkbox" data-ready="tel" ${rdy.tel?'checked':''}> <span>Enable telemetry is switched off, and I will follow the data rule.</span></label>
       </div>
-      <div class="prereq-card rec ${rdy.voice?'checked':''}" id="pc-voice">
-        <div class="prereq-top"><h3>3. Voice input</h3><span class="badge rec">Highly recommended</span></div>
-        <p>Speaking open answers and prompts is faster and richer than typing. Try <strong>Wispr Flow</strong> (30-day free trial) or turn on your laptop's built-in voice dictation.</p>
-        <div class="row" style="margin-top:0">
-          <a class="btn sm plum" href="https://wisprflow.ai/r?JULIEN495" target="_blank" rel="noopener">Try Wispr Flow (30-day free trial) ↗</a>
-          <span class="paste-note">Instructor referral link; optional.</span>
-        </div>
-        <label class="prereq-check"><input type="checkbox" data-ready="voice" ${rdy.voice?'checked':''}> <span>Voice input is ready on my laptop.</span></label>
-      </div>
     </div>
-    <p class="sample" style="margin:0">Level-specific setup appears at the start of the level where you need it.</p>
+    <p class="sample" style="margin:0">Level-specific setup appears at the start of the level where you need it. Tip: use Antigravity's built-in microphone button (Ctrl+M) to speak prompts directly, or laptop dictation for browser fields.</p>
     <div class="stage-nav" id="stageNav"></div>`;
   updateSetupNav();
 }
