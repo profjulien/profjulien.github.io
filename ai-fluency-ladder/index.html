@@ -63,8 +63,13 @@ a{color:var(--plum)}
 .rung.later-pill:hover{opacity:1;background:var(--panel);color:var(--ink)}
 .rung.later-pill.cur{opacity:1;border-style:solid;background:color-mix(in srgb,var(--plum) 10%,var(--paper));border-color:var(--plum);color:var(--ink)}
 .rung .t{font-weight:500;white-space:nowrap}
-.foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:16px;margin-top:8px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
-.foot-left,.foot-right{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;justify-content:space-between;padding-top:16px;margin-top:8px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.foot-left{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.foot-menu{text-align:right}
+.foot-menu summary{cursor:pointer;list-style:none;color:var(--muted);text-decoration:underline;user-select:none}
+.foot-menu summary::-webkit-details-marker{display:none}
+.foot-menu summary:hover{color:var(--ink)}
+.foot-actions{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;margin-top:8px}
 .prereq-list{display:flex;flex-direction:column;gap:12px}
 .prereq-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .prereq-card.rec{background:color-mix(in srgb,var(--plum) 5%,var(--paper));border-color:color-mix(in srgb,var(--plum) 38%,var(--rule))}
@@ -231,17 +236,18 @@ label.f{display:block;font-size:14px;font-weight:500;margin:8px 0 4px}
   <main><section id="rung" aria-live="polite"></section></main>
   <footer class="foot">
     <div class="foot-left">
-      <span>Designed by <a href="https://profjulien.ai" target="_blank" rel="noopener">Prof Julien Salanave</a></span>
-      <span>·</span>
-      <span id="savestate">Saved in this browser.</span>
-      <button class="ghost" id="reset" type="button">Start fresh</button>
+      <span id="savestate">Saved automatically in this browser.</span>
       <button class="ghost" id="resample" type="button" hidden>Preview filled example</button>
     </div>
-    <div class="foot-right">
-      <button class="btn sm subtle" id="dlprog" type="button">Download my progress</button>
-      <button class="btn sm subtle" id="ldprog" type="button">Load progress</button>
-      <input type="file" id="ldfile" accept=".json,application/json" hidden>
-    </div>
+    <details class="foot-menu">
+      <summary>Backup or reset</summary>
+      <div class="foot-actions">
+        <button class="ghost" id="dlprog" type="button">Download backup</button>
+        <button class="ghost" id="ldprog" type="button">Load backup</button>
+        <button class="ghost" id="reset" type="button">Start fresh</button>
+        <input type="file" id="ldfile" accept=".json,application/json" hidden>
+      </div>
+    </details>
   </footer>
 </div>
 <script>
@@ -1327,7 +1333,7 @@ main.addEventListener('click',e=>{
     return;
   }
   if(e.target.id==='done'){if(s.done)go(S.cur+1);else if(canDone(S.cur)){s.done=1;save();ladder();rung()}}});
-document.getElementById('reset').onclick=()=>{S=freshState();save();setSave('Saved in this browser.');go(0)};
+document.getElementById('reset').onclick=()=>{S=freshState();save();setSave('Saved automatically in this browser.');go(0)};
 document.getElementById('resample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));save();setSave('Sample student loaded.');go(S.cur)};
 document.getElementById('dlprog').onclick=()=>{
   const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
