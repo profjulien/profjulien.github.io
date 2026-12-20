@@ -421,7 +421,7 @@ const AFTER_LEVELS=[
 
 const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
 
-const SAMPLE={v:6,cur:2,ready:{pro:1,tel:1},r:{
+const SAMPLE={v:6,cur:2,ready:{sub:1,pro:1,tel:1},r:{
  1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'human',res:'Models used: Model A (Antigravity) and ChatGPT.\nSurprise: ChatGPT gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
  2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
 
@@ -434,6 +434,7 @@ const migrateState=d=>{
   if(typeof d.v!=='number'||d.v<MIN_V||d.v>V)return null;
   d.v=V;
   if(!d.ready||typeof d.ready!=='object')d.ready={};
+  if(d.ready.pro&&d.ready.tel&&d.ready.sub==null)d.ready.sub=1;
   return d;
 };
 const load=()=>{let d=null;try{d=migrateState(JSON.parse(localStorage.getItem(KEY)))}catch(e){}S=d||freshState()};
@@ -449,7 +450,7 @@ const ckOK=n=>{
   return mcOK&&jgOK;
 };
 const mapPromptEdited=s=>len(s.mapPrompt,120)&&(s.mapPrompt||'').trim()!==R3_WEAK_PROMPT.trim();
-const setupOK=()=>!!(S.ready&&S.ready.pro&&S.ready.tel);
+const setupOK=()=>!!(S.ready&&S.ready.sub&&S.ready.pro&&S.ready.tel);
 const rungUnlocked=n=>n===0||n>ACTIVE_MAX||(n===1?(setupOK()||doneTo()>=1):n<=doneTo()+1);
 
 const betReady=(n,s)=>{
@@ -1054,26 +1055,35 @@ function metaStrip(r){
 
 function updateSetupNav(){
   const rdy=S.ready||(S.ready={}), ok=setupOK();
-  ['pro','tel'].forEach(id=>{const c=document.getElementById('pc-'+id);if(c)c.classList.toggle('checked',!!rdy[id])});
+  ['sub','pro','tel'].forEach(id=>{const c=document.getElementById('pc-'+id);if(c)c.classList.toggle('checked',!!rdy[id])});
   const nav=document.getElementById('stageNav');if(!nav)return;
-  const miss=[];if(!rdy.pro)miss.push('Google AI Pro active in Settings → Account');if(!rdy.tel)miss.push('Enable telemetry switched off');
-  const msg=ok?'Both technical prerequisites are ready.':'Still needed before Level 1: '+miss.join(' and ')+'.';
+  const miss=[];
+  if(!rdy.sub)miss.push('Google AI Pro student subscription (SGD 7.28)');
+  if(!rdy.pro)miss.push('Google AI Pro active in Antigravity');
+  if(!rdy.tel)miss.push('Enable telemetry switched off');
+  const msg=ok?'All three technical prerequisites are ready.':'Still needed before Level 1: '+miss.join(', ')+'.';
   nav.innerHTML=`<span class="status ${ok?'ok':''}">${msg}</span><div class="actions"><button class="btn plum" type="button" id="startR1" ${ok?'':'disabled'}>Start Level 1: Intern →</button></div>`;
 }
 
 function renderSetup(){
   const rdy=S.ready||(S.ready={});
   document.getElementById('rung').innerHTML=`
-    <div><p class="stage-eyebrow">Before you start · 2 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
-    <p class="concept">This pre-work walks you through four hands-on levels (about 2 hours total) to build practical AI fluency in Antigravity before the sprint. First, confirm the two required settings below.</p>
+    <div><p class="stage-eyebrow">Before you start · 5 min</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
+    <p class="concept">This pre-work walks you through four hands-on levels (about 2 hours total) to build practical AI fluency in Antigravity before the sprint. Complete the three required steps below before Level 1.</p>
     <div class="prereq-list">
+      <div class="prereq-card ${rdy.sub?'checked':''}" id="pc-sub">
+        <div class="prereq-top"><h3>1. Subscribe to Google AI Pro (Student plan)</h3><span class="badge req">Required</span></div>
+        <p>Sign up at <a href="https://one.google.com/ai-student" target="_blank" rel="noopener">one.google.com/ai-student</a> with your <strong>personal Google account</strong> (verify student status with your school email) and pay <strong>SGD 7.28</strong> individually for the Google AI Pro plan.</p>
+        <p><strong>Reimbursement:</strong> Show your proof of purchase or receipt to the programme team (<strong>Karin or Eunice</strong>) to be reimbursed via <strong>cash or PayNow</strong>. Remember to cancel before renewal — no further reimbursement will be provided if you forget to cancel.</p>
+        <label class="prereq-check"><input type="checkbox" data-ready="sub" ${rdy.sub?'checked':''}> <span>I have subscribed to Google AI Pro (SGD 7.28) and saved my receipt for reimbursement.</span></label>
+      </div>
       <div class="prereq-card ${rdy.pro?'checked':''}" id="pc-pro">
-        <div class="prereq-top"><h3>1. Antigravity with Google AI Pro</h3><span class="badge req">Required</span></div>
-        <p>Open the Antigravity app, go to <strong>Settings → Account</strong>, and confirm that your Google AI Pro plan is active.</p>
-        <label class="prereq-check"><input type="checkbox" data-ready="pro" ${rdy.pro?'checked':''}> <span>Google AI Pro is active in Settings → Account.</span></label>
+        <div class="prereq-top"><h3>2. Open Antigravity &amp; confirm your plan</h3><span class="badge req">Required</span></div>
+        <p>Download or open the <a href="https://antigravity.google" target="_blank" rel="noopener">Antigravity</a> app, sign in with that same personal Google account, and check <strong>Settings → Account</strong> to confirm Google AI Pro is active.</p>
+        <label class="prereq-check"><input type="checkbox" data-ready="pro" ${rdy.pro?'checked':''}> <span>Antigravity is installed and Google AI Pro is active in Settings → Account.</span></label>
       </div>
       <div class="prereq-card ${rdy.tel?'checked':''}" id="pc-tel">
-        <div class="prereq-top"><h3>2. Privacy settings &amp; data rule</h3><span class="badge req">Required</span></div>
+        <div class="prereq-top"><h3>3. Privacy settings &amp; data rule</h3><span class="badge req">Required</span></div>
         <p>In <strong>Settings → Account</strong>, switch <strong>Enable telemetry</strong> off so your conversations are not shared for analytics or model training. Data rule: <strong>${esc(DATA_RULE)}</strong></p>
         <label class="prereq-check"><input type="checkbox" data-ready="tel" ${rdy.tel?'checked':''}> <span>Enable telemetry is switched off, and I will follow the data rule.</span></label>
       </div>
