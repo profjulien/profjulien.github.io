@@ -774,11 +774,11 @@ function renderBody(r,s,step){
           <div class="q-card"><span class="q-head">Question 3</span><p class="q-text">Add a question that only a real café owner could answer through an interview.</p><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time a barista called in sick before the morning rush?" aria-label="Question 3: a question that only a real café owner could answer through an interview"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
         </div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
-          <p class="sub-label">${betOK?'Prompt unlocked · ask two different models with no web search':'Add Question 3 and tap a prediction for all three questions above to unlock the prompt'}</p>
+          <p style="margin:0;font-weight:500;color:var(--ink)">Paste into 2 fresh conversations in Antigravity (with no project folder open), choosing 2 different models from the model menu.</p>
           <pre class="prompt" id="pr">${esc(p1)}</pre>
           <div class="row">
             <button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy prompt</button>
-            <span class="paste-note">Paste into 2 fresh conversations in Antigravity (with no project folder open), choosing 2 different models from the model menu.</span>
+            <span class="paste-note" id="r1CopyNote">${betOK?'':'Finish Question 3 and pick a prediction for each question above to enable copying.'}</span>
           </div>
           <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: use Antigravity's voice dictation (Ctrl+M) or Voice mode in the app, and laptop dictation in workbook fields</span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
           <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt in two fresh conversations across two models and compared the answers with my predictions.</span></label></div>
@@ -1078,7 +1078,8 @@ function updateChrome(){
     if(blk){
       blk.classList.toggle('locked',!ok);
       const lbl=blk.querySelector('.sub-label');
-      if(lbl)lbl.textContent=ok?(n===1?'Prompt unlocked · ask two different models with no web search':n===2?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Write your own /plan prompt meeting every requirement below'):(n===1?'Add Question 3 and tap a prediction for all three questions above to unlock the prompt':n===2?'Write your prediction above to unlock the fresh-conversation check':'Confirm Auto setup, record starting usage, and write your estimate above to unlock the build brief');
+      if(lbl&&n!==1)lbl.textContent=ok?(n===2?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Write your own /plan prompt meeting every requirement below'):(n===2?'Write your prediction above to unlock the fresh-conversation check':'Confirm Auto setup, record starting usage, and write your estimate above to unlock the build brief');
+      if(n===1){const cn=document.getElementById('r1CopyNote');if(cn)cn.textContent=ok?'':'Finish Question 3 and pick a prediction for each question above to enable copying.';}
       const cb=document.getElementById('copy');
       if(n===4){
         const gp=document.getElementById('f-4-goalPrompt');if(gp)gp.disabled=!ok;
