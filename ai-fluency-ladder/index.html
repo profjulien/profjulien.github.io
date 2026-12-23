@@ -314,18 +314,18 @@ const PREWORK_LEVELS=[
    'Read your four brief fields as if you joined the team this morning. Include at least one concrete detail about neighborhood cafés and one clear rule on tone or length.'
  ]},
 
-{n:2,name:'Analyst',phase:'Before the sprint',built:'Project folder with me.md and AGENTS.md',
- sprint:'Your personal me.md file carries straight into your assigned sprint challenge, and this folder layout scales to your team',
+{n:2,name:'Analyst',phase:'Before the sprint',built:'Shared ai-projects/me.md and cafe-practice/AGENTS.md',
+ sprint:'Your shared ai-projects/me.md file carries straight into your assigned sprint challenge folder, and this layout scales to your team',
  line:'You give the AI access to your project folder, review what the AI changes, and decide what stays in memory.',
  like:'Working with an assistant in a shared folder or Google Doc — reviewing every tracked edit and deciding what stays in the team brief.',
  gains:'What you add: your project folder, and memory that outlives the conversation',
  steps:[{k:1,name:'Build memory files'},{k:2,name:'Check an AI edit'},{k:3,name:'Debrief',debrief:1}],
  takeaways:[
-   ['1. Plain-text second brain','Your second brain is the plain-text folder holding how you work, where a project stands, and what you have gathered. Keeping me.md short and AGENTS.md under one page starts every conversation fast and keeps your setup portable.'],
+   ['1. Plain-text second brain','Your second brain splits cleanly into layers: a shared me.md in your parent ai-projects folder (how you work across every project) and a short AGENTS.md inside each project folder (under one page) so every session starts fast and stays portable.'],
    ['2. Inspect every changed line','When the AI edits your folder, Review → Agent Edits shows every added and removed line and lets you undo unwanted changes.'],
    ['3. You approve what stays','Every line saved to AGENTS.md returns in every later conversation. Unverified marketing claims stay out until a real user confirms them.']
  ],
- promptSetup:all=>`Create two plain-text files directly inside this project folder:\n- me.md: how I work; applies across every project.\n- AGENTS.md: rules and context specific to this project (under one page), starting with "Read me.md before answering."\n\nRead my notes below, then ask me 3–5 short questions (one at a time) about my working style, goal, and boundaries before drafting either file. Do not invent facts or deadlines.\n\nNotes from Level 1:\n${all.ctx||'(paste your notes from Level 1 here)'}`,
+ promptSetup:all=>`Help me create two plain-text memory files in the right folders:\n- ../me.md (in my parent ai-projects folder, one level up, so every future project can share the same file): how I work; applies across every project.\n- AGENTS.md (inside this cafe-practice project folder, under one page): rules and context specific to this project, starting with "Read ../me.md before answering."\n\nRead my notes below, then ask me 3–5 short questions (one at a time) about my working style, goal, and boundaries before drafting either file. Do not invent facts or deadlines.\n\nNotes from Level 1:\n${all.ctx||'(paste your notes from Level 1 here)'}`,
  checks:[
    {q:'You asked the AI to tighten AGENTS.md. It replies: "I kept all your decisions and made the wording clearer." What is the right next move?',
     o:[['Accept the edit since the AI confirmed your decisions stayed intact',0,'Models routinely misreport their own edits when summarising them. The summary is never the record.'],['Open Review → Agent Edits to inspect every added and removed line before deciding what to keep',1,'Yes. Inspecting the actual changed lines is the only way to catch silent deletions or smuggled additions.'],['Ask the AI in a follow-up message to list every sentence it removed',0,'Asking the same model to audit its own change can still miss silent drops. Check the file record yourself.']]},
@@ -431,7 +431,7 @@ const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
 
 const SAMPLE={v:6,cur:2,ready:{sub:1,pro:1,tel:1},r:{
  1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'guess',res:'Models used: two different models from Antigravity\'s model menu.\nSurprise: Both found global Arabica figures, yet Model B smoothly invented an estimated monthly café bill jump without knowing cup volume or roaster pricing. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
- 2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
+ 2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read ../me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Public benchmarks do not tell us what a local café actually pays; models mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
 
 let S;
 const setSave=(t,err)=>{const el=document.getElementById('savestate');el.textContent=t;el.className=err?'save-err':''};
@@ -585,13 +585,13 @@ function diagramSVG(n,k){
 
   if(n===2&&k===1)return `<svg viewBox="0 0 640 162" fill="none">
     <rect x="12" y="12" width="234" height="64" rx="11" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.3"/>
-    <text x="24" y="31" fill="var(--green)" font-size="12.5" font-weight="600">me.md</text>
+    <text x="24" y="31" fill="var(--green)" font-size="12" font-weight="600">ai-projects/me.md (meta)</text>
     <text x="24" y="48" fill="var(--ink)" font-size="11.5">Captures how you work.</text>
-    <text x="24" y="63" fill="var(--ink2)" font-size="11.5">Applies across every project.</text>
+    <text x="24" y="63" fill="var(--ink2)" font-size="11.5">Shared across every project.</text>
     <rect x="12" y="86" width="234" height="64" rx="11" fill="var(--paper)" stroke="var(--plum)" stroke-width="1.4"/>
-    <text x="24" y="105" fill="var(--plum)" font-size="12.5" font-weight="600">AGENTS.md</text>
-    <text x="24" y="122" fill="var(--ink)" font-size="11.5">Rules and context for this project.</text>
-    <text x="24" y="137" fill="var(--ink2)" font-size="11.5">Loads automatically every session.</text>
+    <text x="24" y="105" fill="var(--plum)" font-size="12" font-weight="600">cafe-practice/AGENTS.md</text>
+    <text x="24" y="122" fill="var(--ink)" font-size="11.5">Rules &amp; context for this project.</text>
+    <text x="24" y="137" fill="var(--ink2)" font-size="11.5">Auto-loads; points to ../me.md.</text>
     <path d="M248 44 C264 44 264 74 280 74" stroke="var(--sage)" stroke-width="1.8"/>
     <path d="M248 118 C264 118 264 88 280 88" stroke="var(--plum)" stroke-width="1.8"/>
     <rect x="282" y="38" width="166" height="86" rx="13" fill="var(--ink)"/>
@@ -749,7 +749,7 @@ const AG_GUIDE={
   '1-1':['No folder open','1 chat at a time','fresh','Run the prompt on Model 1 first and read its reply. Then click New conversation, switch to Model 2 in the model menu, and paste the same prompt again.'],
   '1-2':['No folder open','1 chat at a time','fresh','Click New conversation and send Claim A. After reading its reply, click New conversation on the same model and send Claim B.'],
   '1-3':['No folder open','1 chat at a time','fresh','First, click New conversation and run tab 1 (Question only). Then click New conversation again and run tab 2 (With your brief).'],
-  '2-1a':['Folder: cafe-practice','1st conversation','fresh','Paste the setup prompt below into a conversation in cafe-practice, and answer the AI\'s interview questions until me.md and AGENTS.md appear.'],
+  '2-1a':['Folder: cafe-practice','1st conversation','fresh','Paste the setup prompt below into a conversation in cafe-practice, and answer the AI\'s interview questions. When Antigravity asks permission to create ../me.md in your parent ai-projects folder, approve it.'],
   '2-1b':['Folder: cafe-practice','Click New conversation','fresh','Start 1 new conversation in cafe-practice and paste nothing except the check prompt below.'],
   '2-2':['Folder: cafe-practice','Stay in your current chat','stay','Do not open a new chat. Paste the polish prompt below, then click "1 file changed" under the reply (or Review → Agent Edits) to inspect every changed line and undo.'],
   '3-1':['Folder: cafe-practice · Request Review','Start 1 new chat','fresh','Edit the draft prompt below to add the three guardrails, click New conversation in cafe-practice, paste your edited prompt, and inspect each permission pop-up before approving.'],
@@ -863,7 +863,7 @@ function renderBody(r,s,step){
           <div class="row"><button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy check prompt</button></div>
           <div><p class="sub-label">What happened in the fresh conversation?</p><div class="choice-row">${wp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.wakePick===id?'on':''}" data-pick="wakePick" data-val="${id}">${txt}</button>`).join('')}</div></div>
           <div><label class="f" for="f-2-splitNote" style="margin-top:0">Name one rule you kept in me.md (every project) and one fact in AGENTS.md (this project)</label><input type="text" id="f-2-splitNote" data-f="splitNote" value="${esc(s.splitNote)}" placeholder="e.g. me.md: show sources; AGENTS.md: focus on 1–3 independent cafés."></div>
-          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>me.md and AGENTS.md are saved directly inside my project folder.</span></label></div>
+          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>me.md is saved in my parent ai-projects folder, and AGENTS.md (starting with "Read ../me.md before answering.") is saved inside cafe-practice.</span></label></div>
         </div>`;
     }
     return `
@@ -1123,9 +1123,9 @@ function ladder(){
 
 function levelPrereq(n,s){
   if(n===2)return `<div class="prereq-inline ${s.prep?'checked':''}" id="prepBox">
-    <span class="pi-head">Prerequisite · Local project folder</span>
-    <p>Create an empty <strong>cafe-practice</strong> folder on your laptop (outside Google Drive or iCloud, so cloud sync does not conflict with AI edits) and open it as a local project in Antigravity.</p>
-    <label><input type="checkbox" data-f="prep" ${s.prep?'checked':''}> <span>My local cafe-practice folder is open as a project in Antigravity.</span></label>
+    <span class="pi-head">Prerequisite · Shared meta folder &amp; project folder</span>
+    <p>Create a parent folder called <strong>ai-projects</strong> on your laptop (outside Google Drive or iCloud, so cloud sync does not conflict with AI edits) and create an empty <strong>cafe-practice</strong> folder inside it. Open <strong>cafe-practice</strong> as a local project in Antigravity.</p>
+    <label><input type="checkbox" data-f="prep" ${s.prep?'checked':''}> <span>My local ai-projects/cafe-practice folder is open as a project in Antigravity.</span></label>
   </div>`;
   if(n===3)return `<div class="prereq-inline ${s.prep?'checked':''}" id="prepBox">
     <span class="pi-head">Prerequisite · Step review</span>
@@ -1206,7 +1206,7 @@ function preworkDoneCard(){
     <h3>Pre-work complete (4 of 4 levels)</h3>
     <p>You are ready for the sprint. Bring these three items ready for Day 1:</p>
     <ul>
-      <li><strong>Your personal file (me.md)</strong> — carries straight into your assigned sprint challenge.</li>
+      <li><strong>Your personal file (ai-projects/me.md)</strong> — shared straight across your assigned sprint challenge folder without copying it.</li>
       <li><strong>Your zipped cafe-practice folder (including tool.html)</strong> — Drive link recorded${link?' ('+esc(link)+')':''}.</li>
       <li><strong>Your Day 1 Peer Audit Card</strong> — a clean 1-page summary of what you caught, verified, and built for the opening peer check in class.</li>
     </ul>
