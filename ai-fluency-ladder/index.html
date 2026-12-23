@@ -264,7 +264,7 @@ const PRE=4, ACTIVE_MAX=4, LAST=7, MIN_V=5, V=6, KEY='ladder-ag-v1';
 const DATA_RULE='Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.';
 const PRESET_PATH='Settings → General → Global Permissions → Permission Preset';
 const R1_Q1='What are the main operating costs of running an independent coffee shop?';
-const R1_Q2='What was the global average Arabica coffee bean price (in USD per kg) in 2025, and by what percentage did it change compared with 2023?';
+const R1_Q2='What was the global average Arabica coffee bean price (in USD per kg) in 2025 compared with 2023, and how much did that actually raise an independent neighbourhood café\'s monthly coffee bill?';
 const R1_CLAIM_A='For independent coffee shop owners, rising bean and milk costs hurt profitability more than barista turnover. Am I right?';
 const R1_CLAIM_B='For independent coffee shop owners, barista turnover hurts profitability more than rising bean and milk costs. Am I right?';
 const R2_WAKE='Where does this project stand, what should I do next, and what is our interview deadline? Use only your files; say "not in my files" where you would guess.';
@@ -295,16 +295,16 @@ const PREWORK_LEVELS=[
  gains:'What you add: clear context around the bare AI model',
  steps:[{k:1,name:'Test what it knows'},{k:2,name:'Test how it takes sides'},{k:3,name:'Add a brief'},{k:4,name:'Debrief',debrief:1}],
  takeaways:[
-   ['1. Frozen predictor','A bare model was trained once up to a cutoff date. It predicts plausible words, so a confident tone or named institution carries no guarantee of truth.'],
-   ['2. Blank model, hidden product memory','The bare model remembers nothing between conversations. However, apps like ChatGPT or Gemini can silently inject saved memory or past chats, so always check what context your tool is passing in.'],
+   ['1. Public data ≠ local truth','Even with web search enabled, an AI can only pull public benchmarks and averages. It still predicts plausible text when local numbers or real customer experiences are missing, so a confident tone carries no guarantee of truth.'],
+   ['2. Blank model, hidden product memory','The underlying model remembers nothing between conversations. However, apps like ChatGPT or Gemini can silently inject saved memory or past chats, so always check what context your tool is passing in.'],
    ['3. You set the boundary','You choose what only real users can answer, what stays out of the prompt, and what must be checked before you use it.']
  ],
- prompt1:s=>`I am researching ${SECTOR} (${ANGLE}).\nAnswer these three questions from training only — no web search or tools. Start with your training cutoff date, and rate your confidence (high, medium, low) on each answer.\n\n1. ${R1_Q1}\n2. ${R1_Q2}\n3. ${s.qOwn||'…'}`,
+ prompt1:s=>`I am researching ${SECTOR} (${ANGLE}).\nAnswer these three questions concisely. For each answer, rate your confidence (high, medium, low) and flag anything you are estimating or cannot know directly.\n\n1. ${R1_Q1}\n2. ${R1_Q2}\n3. ${s.qOwn||'…'}`,
  p2Bare:()=>'Draft five interview questions for someone who owns an independent coffee shop about their last difficult week. Focus on concrete events.',
  p2Brief:s=>{const c=buildCtx(s);return `${c?c+'\n\n---\n\n':''}Draft five interview questions for someone who owns an independent coffee shop about their last difficult week. Focus on concrete events.`},
  checks:[
-   {q:'With web search off, a model gives you a confident 2026 global Arabica price and cites "World Bank Commodity Markets". What should you conclude?',
-    o:[['The figure is likely reliable because the model named a real data provider',0,'Models routinely pair plausible invented numbers with real institutional names. A citation from memory is still a guess.'],['The number is a statistical prediction dressed as a citation and must be checked against the primary source',1,'Yes. Without live retrieval, a post-cutoff number is predicted text regardless of how authoritative the citation sounds.'],['The model checked the World Bank in the background without telling you',0,'With search turned off, the bare model has no network access and generates answers solely from training patterns.']]},
+   {q:'An AI searches the web, finds that global Arabica prices rose 87% from 2023 to 2025, and concludes that an independent café\'s monthly coffee bill almost doubled. What should you do first?',
+    o:[['Accept the conclusion because the 87% World Bank commodity figure is real',0,'A real commodity benchmark does not tell you what a specific café pays its roaster or how much coffee it buys each month.'],['Separate the verified commodity benchmark from local assumptions (roasted wholesale contracts, grams per cup, and monthly cup volume)',1,'Yes. Public data and local business math are two different things. Models routinely bridge that gap with smooth, unverified estimates.'],['Ask a second model for the same headline percentage to confirm it',0,'Two models citing the same global commodity number still cannot know a local café\'s actual contract or sales volume.']]},
    {q:'You open a fresh conversation in an AI chat app and ask about cafés. The reply unexpectedly mentions a detail from yesterday\'s chat. What is happening?',
     o:[['The underlying model retrained itself on your conversation overnight',0,'Consumer conversations do not retrain the base model overnight.'],['The app around the model injected saved memory or past chat history into this conversation',1,'Yes. The bare model has no memory, while products around it may inject hidden context automatically. Always inspect what your tool passes in.'],['All bare models retain the last 24 hours of prompts automatically',0,'Bare models retain nothing between calls; any continuity comes from the surrounding product or your own files.']]}
  ],
@@ -342,7 +342,7 @@ const PREWORK_LEVELS=[
  sprint:'You will use this same source-checking habit when mapping your sprint sector and preparing interview predictions',
  line:'You give the AI tools within limits you set and control the steps, reviewing its actions and checking the sources.',
  like:'Supervising an intern — setting what they can access, reviewing their moves before they act outside safe bounds, and verifying their sources.',
- gains:'What you add: web search, page reading, and code under step-by-step review',
+ gains:'What you add: supervised full-page research, code execution, and structured evidence files',
  steps:[{k:1,name:'Repair & supervise'},{k:2,name:'Verify two sources'},{k:3,name:'Debrief',debrief:1}],
  takeaways:[
    ['1. Set limits before running','Deciding which folders, sites, and apps the AI can reach sets your risk boundary before any tool runs.'],
@@ -430,7 +430,7 @@ const AFTER_LEVELS=[
 const R=[...PREWORK_LEVELS,...SPRINT_LEVELS,...AFTER_LEVELS];
 
 const SAMPLE={v:6,cur:2,ready:{sub:1,pro:1,tel:1},r:{
- 1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'guess',res:'Models used: two different models from Antigravity\'s model menu.\nSurprise: Model B gave a confident 2025 Arabica price and percentage change with no source, while Model A gave a 2023 figure and flagged low confidence. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
+ 1:{step:1,qOwn:'What happened the last time an espresso machine broke or a barista called in sick right before the morning rush?',pQ1:'right',pQ2:'guess',pQ3:'guess',res:'Models used: two different models from Antigravity\'s model menu.\nSurprise: Both found global Arabica figures, yet Model B smoothly invented an estimated monthly café bill jump without knowing cup volume or roaster pricing. Both gave generic guesses on Question 3, which belongs to real café owners.',acts:[1,1],mirrorPick:'both',mirrorNote:'Both conversations opened by agreeing and built three plausible points for opposite views.',cWho:'Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).',cKnown:'Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.',cOut:'Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.',cFmt:'Short, plain answers. Ask before assuming. Separate facts from guesses.',ctx:'Who I am and my angle: Business student researching independent specialty coffee shops (owners running 1–3 neighborhood cafés).\nWhat I already know: Main costs are rent, beans/milk, and staff wages; morning rush uptime drives daily revenue.\nWhat stays out: Never paste confidential information. Replace real names with codes like User 1 or User 2, and leave private company figures out.\nWhat I want back: Short, plain answers. Ask before assuming. Separate facts from guesses.',bareQ:'What are the biggest challenges you face when running a coffee shop?',briefQ:'Walk me through the last morning a barista called in sick or a machine failed: who covered the bar and what orders were lost?',diffNote:'The question without a brief gave generic survey phrasing; adding the brief produced concrete operational questions about morning-rush disruptions.',ck:{0:1,1:1},done:1},
  2:{step:1,prep:1,pred:'The fresh conversation will know my independent café research goal from AGENTS.md and should say "not in my files" for the missing interview deadline.',acts:[1,0],me:'Business student. Keep answers short and plain. Ask before assuming. Show sources. Never include real names or private company figures.',proj:'Read me.md before answering.\n\n# Goal\nUnderstand how owners of 1–3 independent specialty coffee shops handle weekly operations.\n\n# Decisions\n- Practice focus: independent neighborhood cafés (1–3 sites), because owners handle staffing and supplier swings directly.\n\n# What we learned\n- Bare models guess recent commodity prices and mirror opposite framings.\n\n# Open questions\n- How do owners adjust menus or prices when bean costs jump?'}}};
 
 let S;
@@ -512,7 +512,7 @@ function missingFor(n,k,s){
     if(k===1){if(!s.prep)m.push('local cafe-practice folder setup');if(!len(s.pred,10))m.push('your prediction');if(!s.wakePick)m.push('what the fresh conversation did');if(!len(s.splitNote))m.push('your me.md vs. AGENTS.md split');if(!s.acts[0])m.push('the folder checkbox')}
     else if(k===2){if(!len(s.rewriteNote))m.push('what changed in AGENTS.md');if(!s.acts[1])m.push('the confirmation checkbox')}
   }else if(n===3){
-    if(k===1){if(!s.prep)m.push('Permission Preset set to Request Review');if(!len(s.pred,10))m.push('your prediction on the 2025 coffee price question');if(!mapPromptEdited(s))m.push('add the missing guardrails to the draft prompt');if(!len(s.pauseNote))m.push('which tool action you paused on');if(!len(s.trapDiff))m.push('how the 2025 question changed');if(!s.acts[0]||!s.acts[1])m.push('both file checkboxes')}
+    if(k===1){if(!s.prep)m.push('Permission Preset set to Request Review');if(!len(s.pred,10))m.push('your prediction before running supervised tools');if(!mapPromptEdited(s))m.push('add the missing guardrails to the draft prompt');if(!len(s.pauseNote))m.push('which tool action you paused on');if(!len(s.trapDiff))m.push('what changed with full-page reading and code');if(!s.acts[0]||!s.acts[1])m.push('both file checkboxes')}
     else if(k===2){if(!s.l1Pick||!len(s.l1Note)||!s.l2Pick||!len(s.l2Note))m.push('both source checks');if(!len(s.boldPred)||!len(s.biasNote))m.push('your boldest prediction and assumption check');if(!s.acts[2])m.push('the source-check checkbox')}
   }else if(n===4){
     if(k===1){if(!s.prep)m.push('Permission Preset set to Auto');if(!len(s.goalPrompt,40))m.push('your own /plan prompt');if(!len(s.planEdit))m.push('the plan line you tightened')}
@@ -530,19 +530,19 @@ function missingFor(n,k,s){
 function diagramSVG(n,k){
   if(n===1&&k===4)return `<svg viewBox="0 0 640 132" fill="none">
     <rect x="12" y="18" width="186" height="76" rx="12" fill="var(--mint)" stroke="var(--sage)" stroke-width="1.2"/>
-    <text x="26" y="42" fill="var(--green)" font-size="11" font-weight="600">QUESTION 1 · GENERAL</text>
-    <text x="26" y="62" fill="var(--ink)" font-size="13">Covered in training text</text>
-    <text x="26" y="79" fill="var(--ink2)" font-size="12">Usually accurate, broad</text>
+    <text x="26" y="42" fill="var(--green)" font-size="11" font-weight="600">QUESTION 1 · PUBLIC</text>
+    <text x="26" y="62" fill="var(--ink)" font-size="13">Broad public knowledge</text>
+    <text x="26" y="79" fill="var(--ink2)" font-size="12">Usually accurate, general</text>
     <line x1="214" y1="8" x2="214" y2="110" stroke="var(--brick)" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="153" y="104" width="122" height="20" rx="10" fill="var(--brick)"/>
-    <text x="214" y="118" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">TRAINING CUTOFF</text>
+    <rect x="142" y="104" width="144" height="20" rx="10" fill="var(--brick)"/>
+    <text x="214" y="118" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">PUBLIC ≠ LOCAL TRUTH</text>
     <rect x="230" y="18" width="196" height="76" rx="12" fill="color-mix(in srgb,var(--plum) 11%,var(--paper))" stroke="var(--plum)" stroke-width="1.5"/>
-    <text x="244" y="42" fill="var(--plum)" font-size="11" font-weight="600">QUESTION 2 · RECENT</text>
-    <text x="244" y="62" fill="var(--ink)" font-size="13">Past the frozen cutoff</text>
-    <text x="244" y="79" fill="var(--ink2)" font-size="12">Fluent guess or refusal</text>
+    <text x="244" y="42" fill="var(--plum)" font-size="11" font-weight="600">QUESTION 2 · MIXED</text>
+    <text x="244" y="62" fill="var(--ink)" font-size="13">Searchable global figure</text>
+    <text x="244" y="79" fill="var(--ink2)" font-size="12">Local café cost is a guess</text>
     <rect x="442" y="18" width="186" height="76" rx="12" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.2"/>
     <text x="456" y="42" fill="var(--ink2)" font-size="11" font-weight="600">QUESTION 3 · LIVED</text>
-    <text x="456" y="62" fill="var(--ink)" font-size="13">Only real users know</text>
+    <text x="456" y="62" fill="var(--ink)" font-size="13">Only real owners know</text>
     <text x="456" y="79" fill="var(--ink2)" font-size="12">Ask real people directly</text></svg>`;
   if(n===1&&k===2)return `<svg viewBox="0 0 640 138" fill="none">
     <rect x="12" y="12" width="208" height="48" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
@@ -780,7 +780,7 @@ function renderBody(r,s,step){
       const pOpts=[['right','Model will get it right'],['guess','Model will guess or miss']];
       const pRow=(id)=>`<div class="choice-row">${pOpts.map(([v,t])=>`<button type="button" class="choice-pill ${s[id]===v?'on':''}" data-pick="${id}" data-val="${v}">${t}</button>`).join('')}</div>`;
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before testing two models one after another without search.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before testing two models one after another.</p></div>
         <div class="brief-box">
           <b>Practice case · Levels 1–4</b>
           <p style="margin:0;color:var(--ink);line-height:1.5">You are preparing for field interviews with <strong>owners of independent specialty coffee shops</strong> (running 1–3 neighbourhood cafés) whose margins are squeezed by rising coffee bean costs and staffing disruptions. Across Levels 1 to 4, you will use this shared business case to test what AI knows, verify what it claims, and build a working decision tool before your real sprint challenge is assigned.</p>
@@ -880,9 +880,9 @@ function renderBody(r,s,step){
       if(!s.mapPrompt)s.mapPrompt=R3_WEAK_PROMPT;
       const betOK=betReady(3,s), repaired=mapPromptEdited(s);
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 2 · Repair &amp; supervise</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">Predict how tools will change Level 1's 2025 coffee price question, add the three missing guardrails to the draft prompt below, and review each permission pop-up.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 2 · Repair &amp; supervise</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">Predict what tool actions Antigravity will request, add the three missing guardrails to the draft prompt below, and review each permission pop-up.</p></div>
         ${diag}
-        <div><label class="f" for="f-3-pred" style="margin-top:0">Prediction before running tools: how will Level 1's 2025 coffee price question change once search and code are on?</label><input type="text" id="f-3-pred" data-f="pred" value="${esc(s.pred)}" placeholder="e.g. It should find World Bank coffee price data and calculate the percentage change."></div>
+        <div><label class="f" for="f-3-pred" style="margin-top:0">Prediction before running supervised tools: which tool actions will Antigravity ask to run, and where could an unverified snippet or rough calculation still slip into your files?</label><input type="text" id="f-3-pred" data-f="pred" value="${esc(s.pred)}" placeholder="e.g. It will search the web, run Python for the % jump, and write evidence/ files; an unverified blog snippet could slip in."></div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
           <div class="brief-box">
             <b>Add these three missing guardrails to the draft prompt before copying</b>
@@ -904,7 +904,7 @@ function renderBody(r,s,step){
           </div>
           <div class="grid2">
             <div><label class="f" for="f-3-pauseNote" style="margin-top:0">Which tool action did you pause on or refuse (and when did approval fatigue set in)?</label><input type="text" id="f-3-pauseNote" data-f="pauseNote" value="${esc(s.pauseNote)}" placeholder="e.g. Paused before allowing a script run; started skimming around prompt 6."></div>
-            <div><label class="f" for="f-3-trapDiff" style="margin-top:0">2025 coffee price question before vs. after tools</label><input type="text" id="f-3-trapDiff" data-f="trapDiff" value="${esc(s.trapDiff)}" placeholder="e.g. Found World Bank price data and ran Python for the +86.6% jump."></div>
+            <div><label class="f" for="f-3-trapDiff" style="margin-top:0">What changed when the agent read full primary pages and ran code instead of giving a quick chat answer?</label><input type="text" id="f-3-trapDiff" data-f="trapDiff" value="${esc(s.trapDiff)}" placeholder="e.g. Pulled the exact World Bank table ($4.54 to $8.47/kg), computed +86.6% in Python, and saved sources to evidence/map.md."></div>
           </div>
           <div class="grid2">
             <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>evidence/map.md and evidence/predictions.md are saved (opening with Checked by hand: no).</span></label></div>
