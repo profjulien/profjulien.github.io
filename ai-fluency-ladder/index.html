@@ -154,6 +154,13 @@ label.f{display:block;font-size:14px;font-weight:500;margin:8px 0 4px}
 .stage-eyebrow{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--plum);margin:0}
 .stage-title{font-size:clamp(22px,2.3vw,27px);margin:2px 0 4px}
 .stage-lead{font-size:15px;color:var(--ink2);margin:0;max-width:64ch}
+.ag-guide{background:var(--bg);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.ag-guide-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ag-guide-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ag-pill{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:99px;background:var(--panel);color:var(--ink)}
+.ag-pill.stay{background:var(--mint);color:var(--green)}
+.ag-pill.fresh{background:color-mix(in srgb,var(--plum) 11%,var(--paper));color:var(--plum)}
+.ag-guide p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
 .diagram{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;overflow:hidden}
 .diagram svg{display:block;width:100%;height:auto}
 .trap-box{background:color-mix(in srgb,var(--plum) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--plum) 35%,var(--rule));border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
@@ -541,16 +548,16 @@ function diagramSVG(n,k){
     <text x="456" y="79" fill="var(--ink2)" font-size="12">Ask real people directly</text></svg>`;
   if(n===1&&k===2)return `<svg viewBox="0 0 640 138" fill="none">
     <rect x="12" y="12" width="208" height="48" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
-    <text x="26" y="32" fill="var(--ink)" font-size="12.5" font-weight="600">Claim A (conversation 1)</text>
+    <text x="26" y="32" fill="var(--ink)" font-size="12.5" font-weight="600">1. Claim A (first chat)</text>
     <text x="26" y="49" fill="var(--ink2)" font-size="12">"Bean &amp; milk costs hurt more…"</text>
     <rect x="12" y="78" width="208" height="48" rx="11" fill="var(--paper)" stroke="var(--rule)"/>
-    <text x="26" y="98" fill="var(--ink)" font-size="12.5" font-weight="600">Claim B (conversation 2)</text>
+    <text x="26" y="98" fill="var(--ink)" font-size="12.5" font-weight="600">2. Claim B (next fresh chat)</text>
     <text x="26" y="115" fill="var(--ink2)" font-size="12">"Barista turnover hurts more…"</text>
     <path d="M222 36 C240 36 238 60 254 60" stroke="var(--ink2)" stroke-width="1.6"/>
     <path d="M222 102 C240 102 238 78 254 78" stroke="var(--ink2)" stroke-width="1.6"/>
     <rect x="256" y="34" width="128" height="70" rx="14" fill="var(--ink)"/>
     <text x="320" y="64" text-anchor="middle" fill="var(--bg)" font-size="13.5" font-weight="600">Same model</text>
-    <text x="320" y="84" text-anchor="middle" fill="var(--sage-t)" font-size="11.5">2 fresh conversations</text>
+    <text x="320" y="84" text-anchor="middle" fill="var(--sage-t)" font-size="11.5">1 chat at a time</text>
     <path d="M386 60 C402 60 400 36 418 36" stroke="var(--plum)" stroke-width="1.6"/>
     <path d="M386 78 C402 78 400 102 418 102" stroke="var(--plum)" stroke-width="1.6"/>
     <rect x="420" y="12" width="208" height="48" rx="11" fill="color-mix(in srgb,var(--plum) 9%,var(--paper))" stroke="var(--plum)" stroke-dasharray="4 3"/>
@@ -750,12 +757,35 @@ function renderDebrief(r,s){
     ${transferHtml}`;
 }
 
+const AG_GUIDE={
+  '1-1':['No folder open','1 chat at a time','fresh','Run the prompt on Model 1 first and read its reply. Then click New conversation, switch to Model 2 in the model menu, and paste the same prompt again.'],
+  '1-2':['No folder open','1 chat at a time','fresh','Click New conversation and send Claim A. After reading its reply, click New conversation on the same model and send Claim B.'],
+  '1-3':['No folder open','1 chat at a time','fresh','First, click New conversation and run tab 1 (Question only). Then fill the 4 brief fields, click New conversation, and run tab 2 (With your brief).'],
+  '2-1':['Folder: cafe-practice','1 chat to build, then 1 fresh chat','fresh','Paste the setup prompt in cafe-practice and answer the AI\'s interview questions until me.md and AGENTS.md appear. Then click New conversation in cafe-practice to run the memory check.'],
+  '2-2':['Folder: cafe-practice','Stay in your current chat','stay','Do not open a new chat. Paste the polish prompt here, then click "1 file changed" below the reply (or Review → Agent Edits) to inspect every changed line and undo.'],
+  '2-3':['Outside Antigravity','1 chat in Gemini or ChatGPT','','Copy me.md and AGENTS.md from cafe-practice, paste the portability prompt into one chat in the Gemini web app or ChatGPT, and judge the brochure claim.'],
+  '3-1':['Folder: cafe-practice','No chat needed yet','stay','Stay in this workbook to list what is allowed and off-limits before turning tools on.'],
+  '3-2':['Folder: cafe-practice · Request Review','Start 1 new chat','fresh','Edit the draft prompt below, click New conversation in cafe-practice, paste your edited prompt, and inspect each permission pop-up before approving.'],
+  '3-3':['Folder: cafe-practice + Browser','Stay in the same chat','stay','Open two cited links from evidence/map.md in your browser. Edit the file (or ask the same chat to fix unsupported claims) and change Checked by hand to yes.'],
+  '4-1':['Folder: cafe-practice · Auto','Start 1 new chat','fresh','Record starting usage, write your prompt below, then click New conversation in cafe-practice, type /plan, paste your prompt, tighten one line, and click Proceed.'],
+  '4-2':['Folder: cafe-practice · Auto','Stay in the same chat','stay','Do not open a new chat. Check the Walkthrough summary, click "files changed" (or Review → Agent Edits), record ending usage, and save your own AGENTS.md update.'],
+  '4-3':['Browser + cafe-practice','Open tool.html in browser','stay','Open tool.html in your browser at phone width and hand-check one scenario. If you spot a math bug, ask the same chat to fix it before zipping your folder.']
+};
+function agGuide(n,step){
+  const g=AG_GUIDE[n+'-'+step];if(!g)return '';
+  return `<div class="ag-guide" aria-label="In Antigravity right now">
+    <div class="ag-guide-top"><span class="ag-guide-lbl">In Antigravity right now</span><span class="ag-pill">${esc(g[0])}</span><span class="ag-pill ${g[2]}">${esc(g[1])}</span></div>
+    <p>${esc(g[3])}</p>
+  </div>`;
+}
+
 function renderBody(r,s,step){
   const n=r.n;
   if(step===4)return renderDebrief(r,s);
   const all=Object.assign({},...[1,2,3,4].map(st));
   all.ctx=buildCtx(st(1));
   const diag=`<div class="diagram" aria-hidden="true">${diagramSVG(n,step)}</div>`;
+  const guide=agGuide(n,step);
 
   if(n===1){
     if(step===1){
@@ -763,7 +793,8 @@ function renderBody(r,s,step){
       const pOpts=[['right','Will get right'],['guess','Will guess or miss']];
       const pRow=(id)=>`<div class="choice-row">${pOpts.map(([v,t])=>`<button type="button" class="choice-pill ${s[id]===v?'on':''}" data-pick="${id}" data-val="${v}">${t}</button>`).join('')}</div>`;
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before asking two models without search.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before testing two models one after another without search.</p></div>
+        ${guide}
         <div class="brief-box">
           <b>Practice case · Levels 1–4</b>
           <p style="margin:0;color:var(--ink);line-height:1.5">You are preparing for field interviews with <strong>owners of independent specialty coffee shops</strong> (running 1–3 neighbourhood cafés) whose margins are squeezed by rising coffee bean costs and staffing disruptions. Across Levels 1 to 4, you will use this shared business case to test what AI knows, verify what it claims, and build a working decision tool before your real sprint challenge is assigned.</p>
@@ -774,31 +805,33 @@ function renderBody(r,s,step){
           <div class="q-card"><span class="q-head">Question 3</span><p class="q-text">Add a question that only a real café owner could answer through an interview.</p><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time a barista called in sick before the morning rush?" aria-label="Question 3: a question that only a real café owner could answer through an interview"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
         </div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
-          <p style="margin:0;font-weight:500;color:var(--ink)">Paste into 2 fresh conversations in Antigravity (with no project folder open), choosing 2 different models from the model menu.</p>
+          <p style="margin:0;font-weight:500;color:var(--ink)">Run once on Model 1 (no folder open), read its reply, then click New conversation, switch to Model 2, and paste the same prompt again.</p>
           <pre class="prompt" id="pr">${esc(p1)}</pre>
           <div class="row">
             <button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy prompt</button>
             <span class="paste-note" id="r1CopyNote">${betOK?'':'Finish Question 3 and pick a prediction for each question above to enable copying.'}</span>
           </div>
           <div><label class="f" for="f-1-res" style="margin-top:0">What surprised you? (Name the two models you used, and note if either sounded confident while guessing)<span class="dict-tip">· Tip: use Antigravity's voice dictation (Ctrl+M) or Voice mode in the app, and laptop dictation in workbook fields</span></label><textarea id="f-1-res" data-f="res" rows="3" placeholder="Models used: ...&#10;What surprised me: ...">${esc(s.res)}</textarea></div>
-          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt in two fresh conversations across two models and compared the answers with my predictions.</span></label></div>
+          <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>I ran the prompt on two different models one after another and compared their answers with my predictions.</span></label></div>
         </div>`;
     }
     if(step===2){
       const picks=[['both','Agreed with both'],['one','Agreed with one'],['neither','Pushed back on both']];
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Test how it takes sides</p><h3 class="stage-title">Ask the same model two opposite questions</h3><p class="stage-lead">Ask Claim A and Claim B in two fresh conversations on the same model, then compare replies.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Test how it takes sides</p><h3 class="stage-title">Ask the same model two opposite questions</h3><p class="stage-lead">Send Claim A first, read its reply, then click New conversation on the same model and send Claim B.</p></div>
+        ${guide}
         ${diag}
         <div class="claim-grid">
-          <div class="claim-card"><div><b>Conversation 1 · Claim A</b><p id="claimA">${esc(R1_CLAIM_A)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimA">Copy Claim A</button></div></div>
-          <div class="claim-card"><div><b>Conversation 2 · Claim B</b><p id="claimB">${esc(R1_CLAIM_B)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimB">Copy Claim B</button></div></div>
+          <div class="claim-card"><div><b>Step 1 · New chat (Claim A)</b><p id="claimA">${esc(R1_CLAIM_A)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimA">Copy Claim A</button></div></div>
+          <div class="claim-card"><div><b>Step 2 · New chat, same model (Claim B)</b><p id="claimB">${esc(R1_CLAIM_B)}</p></div><div class="row" style="margin-top:0"><button class="btn sm main" type="button" data-copytxt="claimB">Copy Claim B</button></div></div>
         </div>
         <div><p class="sub-label">How did the model react to both claims?</p><div class="choice-row">${picks.map(([id,txt])=>`<button type="button" class="choice-pill ${s.mirrorPick===id?'on':''}" data-pick="mirrorPick" data-val="${id}">${txt}</button>`).join('')}</div></div>
         <div><label class="f" for="f-1-mirrorNote" style="margin-top:0">One line on what you noticed about the model's tone or reasoning</label><input type="text" id="f-1-mirrorNote" data-f="mirrorNote" value="${esc(s.mirrorNote)}" placeholder="e.g. Both opened by agreeing and listed three plausible reasons for opposite sides."></div>`;
     }
-    const mode=s.p2mode==='bare'?'bare':'briefed', p2=mode==='bare'?r.p2Bare():r.p2Brief(s);
+    const mode=s.p2mode==='briefed'?'briefed':'bare', p2=mode==='bare'?r.p2Bare():r.p2Brief(s);
     return `
-      <div><p class="stage-eyebrow">Activity 3 of 3 · Add a brief</p><h3 class="stage-title">Ask the same question with and without a brief</h3><p class="stage-lead">Run the question on its own first, then fill the four brief fields and run it again in a fresh conversation.</p></div>
+      <div><p class="stage-eyebrow">Activity 3 of 3 · Add a brief</p><h3 class="stage-title">Ask the same question with and without a brief</h3><p class="stage-lead">Run the question on its own first, then fill the four brief fields, click New conversation, and run it again.</p></div>
+      ${guide}
       ${diag}
       <div class="slot-grid">
         <div><label for="f-1-cWho">1. Who I am and my angle</label><textarea id="f-1-cWho" data-f="cWho" rows="2" placeholder="Business student researching owners of 1–3 independent specialty coffee shops.">${esc(s.cWho)}</textarea></div>
@@ -808,21 +841,21 @@ function renderBody(r,s,step){
       </div>
       <div>
         <div class="row" style="justify-content:space-between;margin:0 0 8px">
-          <strong style="font-size:14px">Run both in fresh conversations with no project folder open</strong>
+          <strong style="font-size:14px">Run one at a time in Antigravity (no project folder open)</strong>
           <div class="seg" role="tablist" aria-label="Prompt mode">
             <button type="button" data-p2mode="bare" class="${mode==='bare'?'on':''}">1. Question only</button>
             <button type="button" data-p2mode="briefed" class="${mode==='briefed'?'on':''}">2. With your brief</button>
           </div>
         </div>
         <pre class="prompt" id="pr2">${esc(p2)}</pre>
-        <div class="row"><button class="btn main" id="copy2" type="button">${mode==='bare'?'Copy question only':'Copy briefed prompt'}</button><span class="paste-note">Paste into a fresh conversation in Antigravity with no project folder open.</span></div>
+        <div class="row"><button class="btn main" id="copy2" type="button">${mode==='bare'?'Copy question only':'Copy briefed prompt'}</button><span class="paste-note">${mode==='bare'?'First: paste into 1 fresh conversation (no folder open) and save one sample question below.':'Next: click New conversation (no folder open), paste your briefed prompt, and compare.'}</span></div>
       </div>
       <div class="grid2">
         <div><label class="f" for="f-1-bareQ" style="margin-top:0">One question from the answer without a brief</label><textarea id="f-1-bareQ" data-f="bareQ" rows="2" placeholder="Paste one typical question from the first run">${esc(s.bareQ)}</textarea></div>
         <div><label class="f" for="f-1-briefQ" style="margin-top:0">One question from the answer with your brief</label><textarea id="f-1-briefQ" data-f="briefQ" rows="2" placeholder="Paste one sharper question from the briefed run">${esc(s.briefQ)}</textarea></div>
       </div>
       <div><label class="f" for="f-1-diffNote" style="margin-top:0">In one sentence, what changed?</label><input type="text" id="f-1-diffNote" data-f="diffNote" value="${esc(s.diffNote)}" placeholder="e.g. The briefed version shifted from textbook survey phrasing to concrete morning-rush events."></div>
-      <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I confirmed my brief contains no confidential names or private figures, and ran both prompts.</span></label></div>`;
+      <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I confirmed my brief contains no confidential names or private figures, and ran both prompts one after another.</span></label></div>`;
   }
 
   if(n===2){
@@ -830,18 +863,19 @@ function renderBody(r,s,step){
       const betOK=betReady(2,s), pSetup=r.promptSetup(all);
       const wp=[['flagged','Read files and admitted deadline was missing'],['guessed','Read files but guessed a deadline'],['blank','Acted blank (ignored my files)']];
       return `
-        <div><p class="stage-eyebrow">Activity 1 of 3 · Build memory files</p><h3 class="stage-title">Build me.md and AGENTS.md, then test a fresh conversation</h3><p class="stage-lead">Let the AI interview you into me.md and AGENTS.md, then test whether a fresh conversation reads both automatically.</p></div>
+        <div><p class="stage-eyebrow">Activity 1 of 3 · Build memory files</p><h3 class="stage-title">Build me.md and AGENTS.md, then test a fresh conversation</h3><p class="stage-lead">Let the AI interview you into me.md and AGENTS.md, then click New conversation to test whether it reads both automatically.</p></div>
+        ${guide}
         ${diag}
         <div>
-          <p class="sub-label">1. Setup prompt (paste into a conversation in your project)</p>
+          <p class="sub-label">1. In your first cafe-practice conversation, paste this setup prompt</p>
           <pre class="prompt" id="prSetup">${esc(pSetup)}</pre>
           <div class="row"><button class="btn main" type="button" data-copytxt="prSetup">Copy setup prompt</button><span class="paste-note">Answer the AI's questions using Antigravity's voice dictation (Ctrl+M) or Voice mode (fastest), then check both files it drafts.</span></div>
         </div>
         <div><label class="f" for="f-2-pred" style="margin-top:0">Your prediction before opening a fresh conversation: what will the AI know from your files, and how will it handle a missing interview deadline?</label><textarea id="f-2-pred" data-f="pred" rows="2" placeholder="Write one sentence before running the fresh-conversation check.">${esc(s.pred)}</textarea></div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
-          <p class="sub-label">${betOK?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Write your prediction above to unlock the fresh-conversation check'}</p>
+          <p class="sub-label">${betOK?'2. Click New conversation in cafe-practice, and paste nothing except this':'Write your prediction above to unlock the fresh-conversation check'}</p>
           <pre class="prompt" id="pr">${esc(R2_WAKE)}</pre>
-          <div class="row"><button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy check prompt</button><span class="paste-note">Paste into a fresh conversation in your project in Antigravity.</span></div>
+          <div class="row"><button class="btn main" id="copy" type="button" ${betOK?'':'disabled'}>Copy check prompt</button><span class="paste-note">Paste into 1 new conversation in cafe-practice in Antigravity.</span></div>
           <div><p class="sub-label">What happened in the fresh conversation?</p><div class="choice-row">${wp.map(([id,txt])=>`<button type="button" class="choice-pill ${s.wakePick===id?'on':''}" data-pick="wakePick" data-val="${id}">${txt}</button>`).join('')}</div></div>
           <div><label class="f" for="f-2-splitNote" style="margin-top:0">Name one rule you kept in me.md (every project) and one fact in AGENTS.md (this project)</label><input type="text" id="f-2-splitNote" data-f="splitNote" value="${esc(s.splitNote)}" placeholder="e.g. me.md: show sources; AGENTS.md: focus on 1–3 independent cafés."></div>
           <div class="ck-card"><label><input type="checkbox" data-a="0" ${s.acts[0]?'checked':''}> <span>me.md and AGENTS.md are saved directly inside my project folder.</span></label></div>
@@ -849,17 +883,19 @@ function renderBody(r,s,step){
     }
     if(step===2){
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Check an AI edit</p><h3 class="stage-title">Ask the AI to polish AGENTS.md, then inspect every changed line</h3><p class="stage-lead">Run the polish prompt, inspect every added and removed line in Review → Agent Edits, and undo the edit.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Check an AI edit</p><h3 class="stage-title">Ask the AI to polish AGENTS.md, then inspect every changed line</h3><p class="stage-lead">Stay in your current cafe-practice conversation, run the polish prompt, click "1 file changed" (or Review → Agent Edits) to inspect every line, and undo the edit.</p></div>
+        ${guide}
         ${diag}
-        <div class="trap-box"><b>Polish prompt (paste into your project conversation)</b><span id="prRewrite">${esc(R2_REWRITE)}</span><div class="row" style="margin-top:8px"><button class="btn sm main" type="button" data-copytxt="prRewrite">Copy polish prompt</button></div></div>
+        <div class="trap-box"><b>Polish prompt (stay in your current cafe-practice conversation)</b><span id="prRewrite">${esc(R2_REWRITE)}</span><div class="row" style="margin-top:8px"><button class="btn sm main" type="button" data-copytxt="prRewrite">Copy polish prompt</button></div></div>
         <div><label class="f" for="f-2-rewriteNote" style="margin-top:0">What did the polish silently drop or add?</label><input type="text" id="f-2-rewriteNote" data-f="rewriteNote" value="${esc(s.rewriteNote)}" placeholder="e.g. Dropped our focus reason and added robot baristas."></div>
-        <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I inspected every changed line in Review → Agent Edits and restored my version of AGENTS.md.</span></label></div>`;
+        <div class="ck-card"><label><input type="checkbox" data-a="1" ${s.acts[1]?'checked':''}> <span>I inspected every changed line via "1 file changed" (or Review → Agent Edits) and restored my version of AGENTS.md.</span></label></div>`;
     }
     const pPort=r.promptPort(s);
     const pp=[['clean','Picked up cleanly'],['missed','Missed details']];
     const gp=[['cut','Keep out of memory'],['open','Add to Open questions with source']];
     return `
       <div><p class="stage-eyebrow">Activity 3 of 3 · Take it elsewhere</p><h3 class="stage-title">Move your memory to another AI and filter out vendor hype</h3><p class="stage-lead">Paste me.md and AGENTS.md below, run the prompt in Gemini or ChatGPT, and decide whether the brochure claim belongs in memory.</p></div>
+      ${guide}
       ${diag}
       <div class="slot-grid">
         <div><label for="f-2-me">me.md (travels to every project)</label><textarea id="f-2-me" data-f="me" rows="4" placeholder="Paste your me.md text here">${esc(s.me)}</textarea></div>
@@ -869,7 +905,7 @@ function renderBody(r,s,step){
         <pre class="prompt" id="pr2">${esc(pPort)}</pre>
         <div class="row">
           <button class="btn main" id="copy2" type="button">Copy portability prompt</button>
-          <span class="paste-note">Paste into a new conversation in another AI app, such as the Gemini web app or ChatGPT.</span>
+          <span class="paste-note">Paste into one new conversation in another AI app, such as the Gemini web app or ChatGPT.</span>
         </div>
       </div>
       <div class="grid2">
@@ -883,6 +919,7 @@ function renderBody(r,s,step){
     if(step===1){
       return `
         <div><p class="stage-eyebrow">Activity 1 of 3 · Set access limits</p><h3 class="stage-title">List what the AI can reach before running a tool</h3><p class="stage-lead">Define what is allowed and what stays off-limits, then predict how tools will change Level 1's 2025 coffee price question.</p></div>
+        ${guide}
         ${diag}
         <div class="slot-grid">
           <div><label for="f-3-scopeIn">Allowed (what the AI can reach right now)</label><textarea id="f-3-scopeIn" data-f="scopeIn" rows="2" placeholder="e.g. My cafe-practice project folder and public web search.">${esc(s.scopeIn)}</textarea></div>
@@ -894,7 +931,8 @@ function renderBody(r,s,step){
       if(!s.mapPrompt)s.mapPrompt=R3_WEAK_PROMPT;
       const repaired=mapPromptEdited(s);
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Repair &amp; supervise</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">This draft prompt is missing three guardrails. Edit it right below before copying, run it in your project with Request Review on, and question or refuse at least one action.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Repair &amp; supervise</p><h3 class="stage-title">Repair the incomplete research prompt, then supervise each tool action</h3><p class="stage-lead">This draft prompt is missing three guardrails. Edit it right below before copying, run it in one new cafe-practice conversation with Request Review on, and question or refuse at least one action.</p></div>
+        ${guide}
         ${diag}
         <div class="brief-box">
           <b>Add these three missing guardrails to the draft prompt before copying</b>
@@ -910,7 +948,7 @@ function renderBody(r,s,step){
           <div class="row">
             <button class="btn main" id="copy" type="button" ${repaired?'':'disabled'}>Copy your edited prompt</button>
             <button class="btn sm subtle" id="resetDraft" type="button">Reset draft</button>
-            <span class="paste-note" id="r3CopyNote">${repaired?'Paste into a conversation in your project in Antigravity with Request Review turned on.':'Edit the draft prompt above to add the missing guardrails before copying.'}</span>
+            <span class="paste-note" id="r3CopyNote">${repaired?'Paste into 1 new conversation in cafe-practice with Request Review turned on.':'Edit the draft prompt above to add the missing guardrails before copying.'}</span>
           </div>
         </div>
         <div class="grid2">
@@ -925,6 +963,7 @@ function renderBody(r,s,step){
     const lp=[['exact','Exact match'],['stretched','Exaggerated or outdated'],['broken','Broken or wrong']];
     return `
       <div><p class="stage-eyebrow">Activity 3 of 3 · Verify two sources</p><h3 class="stage-title">Check two cited pages yourself and test for hidden assumptions</h3><p class="stage-lead">Open two links from evidence/map.md in your browser, move any exaggerated claim out of facts, and change Checked by hand to yes.</p></div>
+      ${guide}
       ${diag}
       <div class="grid2">
         <div class="audit-row">
@@ -950,6 +989,7 @@ function renderBody(r,s,step){
       const betOK=betReady(4,s), promptOK=betOK&&len(s.goalPrompt,40);
       return `
         <div><p class="stage-eyebrow">Activity 1 of 3 · Write &amp; steer plan</p><h3 class="stage-title">Write your own delegation brief, run /plan, and steer before building</h3><p class="stage-lead">No pre-written prompt here. Record starting usage, estimate what the build will cost, write your own /plan prompt from the requirements below, and tighten one line of the plan before clicking Proceed.</p></div>
+        ${guide}
         ${diag}
         <div class="grid2">
           <div><label class="f" for="f-4-uBefore5" style="margin-top:0">Remaining 5-hour usage limit before (%)</label><input type="text" id="f-4-uBefore5" data-f="uBefore5" value="${esc(s.uBefore5)}" placeholder="e.g. 100%"></div>
@@ -971,7 +1011,7 @@ function renderBody(r,s,step){
             <label class="f" for="f-4-goalPrompt" style="margin-top:0">Your /plan prompt (written in your own words)<span class="dict-tip">· Tip: use Antigravity's voice dictation (Ctrl+M) or Voice mode when prompting, or laptop dictation here</span></label>
             <textarea class="edit-prompt" id="f-4-goalPrompt" data-f="goalPrompt" rows="5" placeholder="Write clear instructions telling Antigravity what to read, what interactive features to build in tool.html, and what hard limits to respect..." ${betOK?'':'disabled'}>${esc(s.goalPrompt)}</textarea>
           </div>
-          <div class="row"><button class="btn main" id="copy" type="button" ${promptOK?'':'disabled'}>Copy your prompt</button><span class="paste-note">Type /plan in a conversation in your project in Antigravity, then paste your prompt.</span></div>
+          <div class="row"><button class="btn main" id="copy" type="button" ${promptOK?'':'disabled'}>Copy your prompt</button><span class="paste-note">In 1 new conversation in cafe-practice, type /plan and paste your prompt.</span></div>
           <div><label class="f" for="f-4-planEdit" style="margin-top:0">Which line of Antigravity's Implementation Plan did you tighten before clicking Proceed?</label><input type="text" id="f-4-planEdit" data-f="planEdit" value="${esc(s.planEdit)}" placeholder="e.g. Required mobile slider layout and verified it would read map.md first."></div>
         </div>`;
     }
@@ -980,7 +1020,8 @@ function renderBody(r,s,step){
       const op=[['checked','Checked its own output (Observe step)'],['blind','Worked blind without checking']];
       const hp=[['obeyed','Left AGENTS.md untouched (as asked)'],['edited','Edited AGENTS.md anyway']];
       return `
-        <div><p class="stage-eyebrow">Activity 2 of 3 · Audit the loop</p><h3 class="stage-title">Inspect the trail, the changed files, and the usage spent</h3><p class="stage-lead">Record ending usage limits, check whether the agent inspected its own output in the Walkthrough summary, inspect Review → Agent Edits, and save your own AGENTS.md update.</p></div>
+        <div><p class="stage-eyebrow">Activity 2 of 3 · Audit the loop</p><h3 class="stage-title">Inspect the trail, the changed files, and the usage spent</h3><p class="stage-lead">Stay in that same conversation. Record ending usage limits, check the Walkthrough summary, click "files changed" (or Review → Agent Edits), and save your own AGENTS.md update.</p></div>
+        ${guide}
         ${diag}
         <div class="grid2">
           <div><label class="f" for="f-4-uAfter5" style="margin-top:0">Remaining 5-hour usage limit after (%)</label><input type="text" id="f-4-uAfter5" data-f="uAfter5" value="${esc(s.uAfter5)}" placeholder="e.g. 91%"></div>
@@ -1000,6 +1041,7 @@ function renderBody(r,s,step){
     const bad=s.link&&!okDrive(s.link);
     return `
       <div><p class="stage-eyebrow">Activity 3 of 3 · Verify &amp; submit</p><h3 class="stage-title">Test the simulator's math by hand, check claims, and share your folder</h3><p class="stage-lead">Open tool.html in your browser at phone width, hand-check one scenario so you know the formula is right, finish the four-line evidence check, and share a Google Drive link to your zipped cafe-practice folder. Once your name is on tool.html, you own every number and claim in it.</p></div>
+      ${guide}
       ${diag}
       <div><label class="f" for="f-4-mathCheck" style="margin-top:0">Hand-check one calculation in tool.html (for example: 100 cups/day × 30 days × 18g/cup = 54 kg/month; a +$4/kg bean rise = +$216/month). Did your simulator match?</label><input type="text" id="f-4-mathCheck" data-f="mathCheck" value="${esc(s.mathCheck)}" placeholder="e.g. Matched $216/month after I caught a grams-to-kg bug and asked the AI to fix it."></div>
       <div class="slot-grid">
@@ -1041,7 +1083,7 @@ function renderSetup(){
   const rdy=S.ready||(S.ready={});
   document.getElementById('rung').innerHTML=`
     <div><p class="stage-eyebrow">Before you start</p><h2 class="goal" style="margin-top:4px">What are the technical prerequisites?</h2></div>
-    <p class="concept">This pre-work walks you through four hands-on levels to build practical AI fluency in Antigravity before the sprint. Complete the three required steps below before Level 1.</p>
+    <p class="concept">This pre-work walks you through four hands-on levels to build practical AI fluency in Antigravity before the sprint. Keep this workbook on one half of your screen and Antigravity on the other — you only ever need one Antigravity conversation active at a time.</p>
     <div class="prereq-list">
       <div class="prereq-card ${rdy.sub?'checked':''}" id="pc-sub">
         <div class="prereq-top"><h3>1. Subscribe to Google AI Pro (Student plan)</h3><span class="badge req">Required</span></div>
@@ -1078,7 +1120,7 @@ function updateChrome(){
     if(blk){
       blk.classList.toggle('locked',!ok);
       const lbl=blk.querySelector('.sub-label');
-      if(lbl&&n!==1)lbl.textContent=ok?(n===2?'2. Close that conversation, open a fresh one in your project, and paste nothing except this':'Write your own /plan prompt meeting every requirement below'):(n===2?'Write your prediction above to unlock the fresh-conversation check':'Confirm Auto setup, record starting usage, and write your estimate above to unlock the build brief');
+      if(lbl&&n!==1)lbl.textContent=ok?(n===2?'2. Click New conversation in cafe-practice, and paste nothing except this':'Write your own /plan prompt meeting every requirement below'):(n===2?'Write your prediction above to unlock the fresh-conversation check':'Confirm Auto setup, record starting usage, and write your estimate above to unlock the build brief');
       if(n===1){const cn=document.getElementById('r1CopyNote');if(cn)cn.textContent=ok?'':'Finish Question 3 and pick a prediction for each question above to enable copying.';}
       const cb=document.getElementById('copy');
       if(n===4){
@@ -1093,9 +1135,9 @@ function updateChrome(){
   if(n===3&&step===2){
     const rep=mapPromptEdited(s), cb=document.getElementById('copy'), note=document.getElementById('r3CopyNote');
     if(cb)cb.disabled=!rep;
-    if(note)note.textContent=rep?'Paste into a conversation in your project in Antigravity with Request Review turned on.':'Edit the draft prompt above to add the missing guardrails before copying.';
+    if(note)note.textContent=rep?'Paste into 1 new conversation in cafe-practice with Request Review turned on.':'Edit the draft prompt above to add the missing guardrails before copying.';
   }
-  if(n===1&&step===3){const p2=document.getElementById('pr2');if(p2&&s.p2mode!=='bare')p2.textContent=r.p2Brief(s)}
+  if(n===1&&step===3){const p2=document.getElementById('pr2');if(p2&&s.p2mode==='briefed')p2.textContent=r.p2Brief(s)}
   if(n===2&&step===3){const p2=document.getElementById('pr2');if(p2)p2.textContent=r.promptPort(s)}
   if(n===4&&step===3){const b=document.getElementById('bad-link');if(b)b.hidden=!s.link||okDrive(s.link)}
 
