@@ -790,7 +790,7 @@ function renderBody(r,s,step){
   if(n===1){
     if(step===1){
       const betOK=betReady(1,s), p1=r.prompt1(s);
-      const pOpts=[['right','Will get right'],['guess','Will guess or miss']];
+      const pOpts=[['right','Model will get it right'],['guess','Model will guess or miss']];
       const pRow=(id)=>`<div class="choice-row">${pOpts.map(([v,t])=>`<button type="button" class="choice-pill ${s[id]===v?'on':''}" data-pick="${id}" data-val="${v}">${t}</button>`).join('')}</div>`;
       return `
         <div><p class="stage-eyebrow">Activity 1 of 3 · Test what it knows</p><h3 class="stage-title">Test what the AI actually knows about a business</h3><p class="stage-lead">Predict how an AI model will handle each of these three questions before testing two models one after another without search.</p></div>
@@ -799,9 +799,9 @@ function renderBody(r,s,step){
           <p style="margin:0;color:var(--ink);line-height:1.5">You are preparing for field interviews with <strong>owners of independent specialty coffee shops</strong> (running 1–3 neighbourhood cafés) whose margins are squeezed by rising coffee bean costs and staffing disruptions. Across Levels 1 to 4, you will use this shared business case to test what AI knows, verify what it claims, and build a working decision tool before your real sprint challenge is assigned.</p>
         </div>
         <div class="q-stack">
-          <div class="q-card"><span class="q-head">Question 1</span><p class="q-text">${esc(R1_Q1)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ1')}</div>
-          <div class="q-card"><span class="q-head">Question 2</span><p class="q-text">${esc(R1_Q2)}</p><p class="q-ask">Your prediction before asking:</p>${pRow('pQ2')}</div>
-          <div class="q-card"><span class="q-head">Question 3</span><p class="q-text">Add a question that only a real café owner could answer through an interview.</p><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time a barista called in sick before the morning rush?" aria-label="Question 3: a question that only a real café owner could answer through an interview"><p class="q-ask">Your prediction before asking:</p>${pRow('pQ3')}</div>
+          <div class="q-card"><span class="q-head">Question 1</span><p class="q-text">${esc(R1_Q1)}</p><p class="q-ask">How do you expect the model to answer?</p>${pRow('pQ1')}</div>
+          <div class="q-card"><span class="q-head">Question 2</span><p class="q-text">${esc(R1_Q2)}</p><p class="q-ask">How do you expect the model to answer?</p>${pRow('pQ2')}</div>
+          <div class="q-card"><span class="q-head">Question 3</span><p class="q-text">Add a question that only a real café owner could answer through an interview.</p><input type="text" id="f-1-qOwn" data-f="qOwn" value="${esc(s.qOwn)}" placeholder="e.g. What happened the last time a barista called in sick before the morning rush?" aria-label="Question 3: a question that only a real café owner could answer through an interview"><p class="q-ask">How do you expect the model to answer?</p>${pRow('pQ3')}</div>
         </div>
         <div class="probe-block ${betOK?'':'locked'}" id="unlockBlock">
           ${agGuide('1-1')}
